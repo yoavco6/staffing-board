@@ -20,6 +20,8 @@
   --stB-bg:#d6ccfa; --stB-edge:#6a4ce2; --stB-ink:#33208f;
   --away:#5b3fd0;
   --abs-bg:#fde8f0; --abs-edge:#d6457f; --abs-ink:#8f1d4c;
+  --rot-bg:#e3f3ef; --rot-edge:#8ccbbb; --rot-ink:#0f5a4c;
+  --rext-bg:#ffefdf; --rext-edge:#ef8a26; --rext-ink:#8a4300;
   --crit:#dc3c3d; --warn:#b77900; --good:#006c10;
   --sel:#257de0; --sel-wash:rgba(37,125,224,.08);
   --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; --c8:#ec4647;
@@ -39,6 +41,8 @@
     --stB-bg:#3b2f78; --stB-edge:#9887ef; --stB-ink:#ece8ff;
     --away:#a898f3;
     --abs-bg:#3a1828; --abs-edge:#e24d8b; --abs-ink:#ffc2da;
+    --rot-bg:#12302a; --rot-edge:#2f7a69; --rot-ink:#9fe0d0;
+    --rext-bg:#3a2410; --rext-edge:#e07a1f; --rext-ink:#ffc48a;
     --crit:#eb6263; --warn:#f2b445; --good:#53c556;
     --sel:#338ced; --sel-wash:rgba(51,140,237,.12);
     --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
@@ -57,6 +61,8 @@
     --stB-bg:#3b2f78; --stB-edge:#9887ef; --stB-ink:#ece8ff;
     --away:#a898f3;
     --abs-bg:#3a1828; --abs-edge:#e24d8b; --abs-ink:#ffc2da;
+    --rot-bg:#12302a; --rot-edge:#2f7a69; --rot-ink:#9fe0d0;
+    --rext-bg:#3a2410; --rext-edge:#e07a1f; --rext-ink:#ffc48a;
     --crit:#eb6263; --warn:#f2b445; --good:#53c556;
     --sel:#338ced; --sel-wash:rgba(51,140,237,.12);
     --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
@@ -177,9 +183,13 @@ body.resizing,body.resizing *{cursor:ew-resize!important;user-select:none}
 
 .g-foot{position:sticky;z-index:7;background:var(--surface)}
 .g-foot .g-label,.g-foot .g-track{min-height:24px}
-.g-foot.f1 .g-label,.g-foot.f1 .g-track{border-top:1px solid var(--axis)}
-.g-foot.f1{bottom:120px}.g-foot.f2{bottom:96px}.g-foot.f3{bottom:72px}.g-foot.f4{bottom:48px}.g-foot.f5{bottom:24px}.g-foot.f6{bottom:0}
+.g-foot.first .g-label,.g-foot.first .g-track{border-top:1px solid var(--axis)}
+.g-foot.posts .g-label,.g-foot.posts .g-track{box-shadow:inset 0 1px 0 var(--axis)}
 .g-count.absn{color:var(--abs-ink)}
+.g-count.rotn{color:var(--rext-ink)}
+.g-count.forp{font-weight:800}
+.g-count.need{color:var(--ink-2)}
+.g-count.gap.neg{color:var(--crit);font-weight:800}.g-count.gap.pos{color:var(--good)}
 .g-count{direction:ltr;grid-row:1;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;border-inline-start:1px solid var(--grid);font-weight:600}
 .g-count.zero{color:var(--ink-3);font-weight:400}
 .g-count.down{color:var(--warn)}
@@ -220,6 +230,23 @@ body.resizing,body.resizing *{cursor:ew-resize!important;user-select:none}
 .bar.gone:hover{opacity:.9}
 .bar.hire.swap{outline:1.5px dashed color-mix(in srgb,var(--on,#fff) 80%,transparent);outline-offset:-4px}
 .g-row.drop-abs .g-track{background:color-mix(in srgb,var(--abs-edge) 8%,transparent)}
+/* rotations: a thin strip under the resident's bar */
+.g-track.has-rot{grid-template-rows:repeat(var(--lanes,1),var(--lane)) 16px}
+.bar.rot{--h:15px;--gs:1px;--ge:1px;top:calc(3px + var(--L,0) * var(--lane));z-index:2;border-radius:3px;font-size:11px;font-weight:600;padding:0 4px;background:var(--rot-bg);color:var(--rot-ink);border:1px solid var(--rot-edge)}
+.bar.rot.r-ext{background:var(--rext-bg);color:var(--rext-ink);border-color:var(--rext-edge);font-weight:700}
+.bar.rot.out{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,currentColor 16%,transparent) 5px 7px)}
+.bar.rot:hover{z-index:6}
+.sw.rot{background:var(--rot-bg);border:1px solid var(--rot-edge)}
+.sw.rext{background:var(--rext-bg);border:1px solid var(--rext-edge)}
+.tgl{cursor:pointer;user-select:none}
+.pt{width:100%;border-collapse:collapse;font-size:12.5px}
+.pt td{padding:3px 2px;border-bottom:1px solid var(--grid);vertical-align:top}
+.pt td:last-child{text-align:left;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt small{color:var(--ink-3);font-size:11px}
+.pt tr.off td{color:var(--ink-3)}
+.pt tr.tot td{border-bottom:0;border-top:1.5px solid var(--axis);font-weight:700}
+.row4{display:grid;grid-template-columns:2fr .9fr 1.3fr 1.3fr;gap:8px}
+dialog.wide{width:min(720px,94vw)}
 
 .snap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
 .snap-grid div{background:var(--surface-2);border-radius:8px;padding:6px 2px;text-align:center}
@@ -227,6 +254,9 @@ body.resizing,body.resizing *{cursor:ew-resize!important;user-select:none}
 .snap-grid span{font-size:10.5px;color:var(--ink-2)}
 .snap-grid .aw b{color:var(--away)}
 .snap-grid .ab b{color:var(--abs-ink)}
+.snap-grid .ro b{color:var(--rext-ink)}
+.snap-grid.g4{grid-template-columns:repeat(4,1fr);margin-top:0}
+.snap-grid .neg b{color:var(--crit)}.snap-grid .pos b{color:var(--good)}
 .snap-nav{display:flex;gap:4px;margin-inline-start:auto}
 .snap-nav button{padding:2px 8px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px}
@@ -288,6 +318,7 @@ dialog::backdrop{background:rgba(0,0,0,.3)}
     <label>אופק מ־ <input type="month" id="hStart"></label>
     <label>למשך <select id="hLen" aria-label="אורך האופק בשנים"></select></label>
     <button data-act="settings" title="משכי יציאה לשלב א׳ / ב׳">⚙ הגדרות</button>
+    <button data-act="posts" title="עמדות ביום וניכוי התורנים">▦ עמדות</button>
     <span class="sep"></span>
     <button data-act="undo" title="Ctrl+Z">↶ בטל</button>
     <button data-act="export" title="שמירת כל התרחישים לקובץ JSON">ייצוא</button>
@@ -309,9 +340,11 @@ dialog::backdrop{background:rgba(0,0,0,.3)}
       <span class="lg"><span class="sw hire"></span>מועמד בתקן פנוי</span>
       <span class="lg"><span class="sw repl"></span>חילוף ראש בראש</span>
       <span class="lg"><span class="sw gone"></span>הוחלף (לא נספר)</span>
+      <span class="lg"><span class="sw rot"></span>רוטציה במחלקה</span>
+      <span class="lg"><span class="sw rext"></span>רוטציית חוץ – בחוץ</span>
       <span class="lg"><span class="sw abs"></span>היעדרות</span>
       <span class="lg"><b style="color:var(--crit)">⚠</b>התנגשות</span>
-      <span class="tools"><button data-act="add-slot" style="padding:3px 9px">＋ תקן</button></span>
+      <span class="tools"><label class="lg tgl" title="הצגה / הסתרה של פסי הרוטציות (החישוב לא משתנה)"><input type="checkbox" id="showRot" checked> רוטציות</label><button data-act="rot-import" style="padding:3px 9px" title="עדכון הרוטציות מהעתקה של הגיליון ״תוכנית התמחות״">רוטציות מהגיליון</button><button data-act="add-slot" style="padding:3px 9px">＋ תקן</button></span>
     </div>
     <div class="abs-pal" id="absPal"></div>
     <div class="board" id="board"></div>
@@ -319,6 +352,7 @@ dialog::backdrop{background:rgba(0,0,0,.3)}
   <aside class="side">
     <section class="card panel" id="poolPanel"></section>
     <section class="card panel" id="snapPanel"></section>
+    <section class="card panel" id="postsPanel"></section>
     <section class="card panel" id="insPanel"></section>
   </aside>
 </div>
@@ -326,12 +360,12 @@ dialog::backdrop{background:rgba(0,0,0,.3)}
 <input type="file" id="file" accept=".json,application/json" hidden="">
 <div id="tip"></div>
 <div id="toast"></div>
-<script id="board-data" type="application/json">{"v":6,"savedAt":"2026-12-24T18:42:22.871Z","store":{"current":"תרחיש בסיס","scenarios":{"תרחיש בסיס":{"v":6,"horizonStart":"2027-01","horizonMonths":24,"prepA":4,"prepB":6,"slots":[{"id":"1lzfaw7x","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"jyxshb0v","kind":"resident","name":"עמרי","full":"עמרי אשכנזי","began":null,"start":null,"end":null,"estimated":false,"notes":"סיים סטאז׳ 09/26 · לא מופיע עדיין בתוכנית ההתמחות","stages":[],"absences":[]}]},{"id":"sozj16p5","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"xif9mc68","kind":"resident","name":"צדוק","full":"צדוק יונה","began":"2026-10-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"2exw19eo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"h83kj7cp","kind":"resident","name":"בן","full":"בן גולדשטיין","began":"2026-08-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"5lwanswt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"emgtxfsl","kind":"resident","name":"גל","full":"גל פרומרמן","began":"2026-02-01","start":null,"end":"2032-01-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2031-03-31","est":true}],"absences":[]}]},{"id":"3mf6hb1n","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t9bljwqq","kind":"resident","name":"איתי","full":"איתי רון","began":"2025-11-01","start":null,"end":"2031-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"5s3hjso6","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"rb5bybnf","kind":"resident","name":"עדי","full":"עדי שלום","began":"2025-07-01","start":null,"end":"2031-06-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"r5w8u2ni","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"8b1wlio7","kind":"resident","name":"הייניג","full":"עופר הייניג","began":"2025-02-01","start":null,"end":"2031-01-31","estimated":false,"notes":"מדעי יסוד 12/26–05/27","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true}],"absences":[{"id":"6yej8j73","type":"sci","from":"2027-01-01","to":"2027-06-30","extend":false,"notes":""}]}]},{"id":"g2qdp0ze","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"03p90jjh","kind":"resident","name":"ותד","full":"מוחמד ותד","began":"2025-01-01","start":null,"end":"2030-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true}],"absences":[]}]},{"id":"ttp0y4wo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"6d9x8wx9","kind":"resident","name":"נעם","full":"נעם נגל","began":"2024-01-01","start":null,"end":"2029-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"u3dyxhev","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"9834zk0o","kind":"resident","name":"דור","full":"דור גלבוע","began":"2023-12-01","start":null,"end":"2029-10-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"vpkrqljl","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t3f59cpq","kind":"resident","name":"מיכל","full":"מיכל סעידיאן","began":"2023-10-13","start":null,"end":"2029-04-12","estimated":true,"notes":"לבדוק דחייה בהתאם למשך חופשת הלידה","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2028-11-30","est":false}],"absences":[{"id":"h7c1ei8u","type":"mat","from":"2027-01-01","to":"2027-05-08","extend":true,"notes":""}]}]},{"id":"qr1gn6vt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"vw85gq5e","kind":"resident","name":"יונתן","full":"יונתן אדר","began":"2023-10-01","start":null,"end":"2029-09-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"q0oi2g00","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fnnmunmq","kind":"resident","name":"שלבי","full":"מוחמד שלבי","began":"2023-06-01","start":null,"end":"2029-05-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"8hn5zfgo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"3ue8fkpr","kind":"resident","name":"יואב","full":"יואב קומאי","began":"2023-05-01","start":null,"end":"2029-04-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"rjrx0zgj","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"tncal0li","kind":"resident","name":"אילן","full":"אילן מיצ׳ניק","began":"2022-11-01","start":null,"end":"2028-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"5b8nm9if","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fdm7qz8l","kind":"resident","name":"נג׳יב","full":"נג׳יב שקר","began":"2022-10-01","start":null,"end":"2028-10-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"n8dff4j7","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"p750zqn0","kind":"resident","name":"בן סירה","full":"יובל בן סירה","began":"2022-04-01","start":null,"end":"2028-04-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2024-09-30","est":true},{"type":"B","exam":"2027-03-24","est":false}],"absences":[]}]},{"id":"cgcds3id","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"n2tjudgf","kind":"resident","name":"סלאח","full":"סלאח חטיב","began":"2021-03-01","start":null,"end":"2027-02-28","estimated":false,"notes":"פברואר 2027 – חודש אחרון","stages":[{"type":"A","exam":"2024-06-30","est":true},{"type":"B","exam":"2026-03-31","est":true}],"absences":[]}]},{"id":"ea9wbjku","name":"תקן עיסא","cooling":3,"openFrom":null,"assignments":[{"id":"rr5tmu84","kind":"other","name":"עיסא","full":"אחמד עיסא","began":"2020-08-01","start":null,"end":"2027-06-30","estimated":true,"notes":"סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)","stages":[],"absences":[]}]}],"candidates":[{"id":"jt0dkx25","name":"דני","full":"דניאל ברומשטיין","rating":5,"availableFrom":"2027-04-01","target":"2027-04-01","notes":"עוזר רופא בשמיר · מעורב במחקר · סטאז׳ שמיר עד 31.3.27 · אלקטיב 11/26","colorIdx":0},{"id":"4dastlj9","name":"טופיק","full":"טאופיק סרסור","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"תורן חוץ בבילינסון · מעורב במחקר · סטאז׳ בילינסון עד 04/26 · אלקטיב 03/26","colorIdx":1},{"id":"rxhmky0c","name":"נתן","full":"נתן שם טוב","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 09/26 · אלקטיב 09/26","colorIdx":2},{"id":"4b5w24l8","name":"אלון","full":"אלון ברנע","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 11/26 · אלקטיב 10/26","colorIdx":3}],"availA":0.7}}},"site":"github-pages"}</script>
+<script id="board-data" type="application/json">{"v":6,"savedAt":"2026-12-24T18:42:22.871Z","store":{"current":"תרחיש בסיס","scenarios":{"תרחיש בסיס":{"v":6,"horizonStart":"2027-01","horizonMonths":24,"prepA":4,"prepB":6,"slots":[{"id":"1lzfaw7x","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"jyxshb0v","kind":"resident","name":"עמרי","full":"עמרי אשכנזי","began":null,"start":null,"end":null,"estimated":false,"notes":"סיים סטאז׳ 09/26 · לא מופיע עדיין בתוכנית ההתמחות","stages":[],"absences":[]}]},{"id":"sozj16p5","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"xif9mc68","kind":"resident","name":"צדוק","full":"צדוק יונה","began":"2026-10-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"2exw19eo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"h83kj7cp","kind":"resident","name":"בן","full":"בן גולדשטיין","began":"2026-08-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"5lwanswt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"emgtxfsl","kind":"resident","name":"גל","full":"גל פרומרמן","began":"2026-02-01","start":null,"end":"2032-01-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2031-03-31","est":true}],"absences":[]}]},{"id":"3mf6hb1n","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t9bljwqq","kind":"resident","name":"איתי","full":"איתי רון","began":"2025-11-01","start":null,"end":"2031-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"5s3hjso6","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"rb5bybnf","kind":"resident","name":"עדי","full":"עדי שלום","began":"2025-07-01","start":null,"end":"2031-06-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"r5w8u2ni","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"8b1wlio7","kind":"resident","name":"הייניג","full":"עופר הייניג","began":"2025-02-01","start":null,"end":"2031-01-31","estimated":false,"notes":"מדעי יסוד 12/26–05/27","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true,"prep":2}],"absences":[{"id":"6yej8j73","type":"sci","from":"2027-01-01","to":"2027-06-30","extend":false,"notes":""}]}]},{"id":"g2qdp0ze","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"03p90jjh","kind":"resident","name":"ותד","full":"מוחמד ותד","began":"2025-01-01","start":null,"end":"2030-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true}],"absences":[]}]},{"id":"ttp0y4wo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"6d9x8wx9","kind":"resident","name":"נעם","full":"נעם נגל","began":"2024-01-01","start":null,"end":"2029-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"u3dyxhev","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"9834zk0o","kind":"resident","name":"דור","full":"דור גלבוע","began":"2023-12-01","start":null,"end":"2029-10-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"vpkrqljl","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t3f59cpq","kind":"resident","name":"מיכל","full":"מיכל סעידיאן","began":"2023-10-13","start":null,"end":"2029-04-12","estimated":true,"notes":"לבדוק דחייה בהתאם למשך חופשת הלידה","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2028-11-30","est":false,"prep":2}],"absences":[{"id":"h7c1ei8u","type":"mat","from":"2027-01-01","to":"2027-05-08","extend":true,"notes":""}]}]},{"id":"qr1gn6vt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"vw85gq5e","kind":"resident","name":"יונתן","full":"יונתן אדר","began":"2023-10-01","start":null,"end":"2029-09-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"q0oi2g00","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fnnmunmq","kind":"resident","name":"שלבי","full":"מוחמד שלבי","began":"2023-06-01","start":null,"end":"2029-05-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"8hn5zfgo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"3ue8fkpr","kind":"resident","name":"יואב","full":"יואב קומאי","began":"2023-05-01","start":null,"end":"2029-04-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"rjrx0zgj","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"tncal0li","kind":"resident","name":"אילן","full":"אילן מיצ׳ניק","began":"2022-11-01","start":null,"end":"2028-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"5b8nm9if","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fdm7qz8l","kind":"resident","name":"נג׳יב","full":"נג׳יב שקר","began":"2022-10-01","start":null,"end":"2028-10-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"n8dff4j7","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"p750zqn0","kind":"resident","name":"בן סירה","full":"יובל בן סירה","began":"2022-04-01","start":null,"end":"2028-04-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2024-09-30","est":true},{"type":"B","exam":"2027-03-24","est":false}],"absences":[]}]},{"id":"cgcds3id","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"n2tjudgf","kind":"resident","name":"סלאח","full":"סלאח חטיב","began":"2021-03-01","start":null,"end":"2027-02-28","estimated":false,"notes":"פברואר 2027 – חודש אחרון","stages":[{"type":"A","exam":"2024-06-30","est":true},{"type":"B","exam":"2026-03-31","est":true}],"absences":[]}]},{"id":"ea9wbjku","name":"תקן עיסא","cooling":3,"openFrom":null,"assignments":[{"id":"rr5tmu84","kind":"other","name":"עיסא","full":"אחמד עיסא","began":"2020-08-01","start":null,"end":"2027-06-30","estimated":true,"notes":"סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)","stages":[],"absences":[]}]}],"candidates":[{"id":"jt0dkx25","name":"דני","full":"דניאל ברומשטיין","rating":5,"availableFrom":"2027-04-01","target":"2027-04-01","notes":"עוזר רופא בשמיר · מעורב במחקר · סטאז׳ שמיר עד 31.3.27 · אלקטיב 11/26","colorIdx":0},{"id":"4dastlj9","name":"טופיק","full":"טאופיק סרסור","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"תורן חוץ בבילינסון · מעורב במחקר · סטאז׳ בילינסון עד 04/26 · אלקטיב 03/26","colorIdx":1},{"id":"rxhmky0c","name":"נתן","full":"נתן שם טוב","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 09/26 · אלקטיב 09/26","colorIdx":2},{"id":"4b5w24l8","name":"אלון","full":"אלון ברנע","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 11/26 · אלקטיב 10/26","colorIdx":3}],"availA":0.7}}},"site":"github-pages"}</script>
 <script>
 'use strict';
 /* ---------- constants & helpers ---------- */
 const STORE_KEY = 'hotc-staffing-board-v1';
-const DATA_VERSION = 6;
+const DATA_VERSION = 7;
 const TITLE = 'בורד תקנים וקליטה להתמחות 2027';
 const MONTHS   = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const MONTHS_S = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
@@ -380,6 +414,33 @@ const ABS_TYPES = {
   oth:  { label: 'אחר',                dur: 1, extend: false }
 };
 const absLabel = x => (ABS_TYPES[x.type] || ABS_TYPES.oth).label;
+/* rotations from "תוכנית התמחות" (copy of 9.12.26; quarters → exact dates). "מחלקה" quarters and the exam
+   quarters (שלב א/ב – drawn as stage bars) are left out, and so is basic science:
+   it is part of the Stage B exit (user 24.12.26). Only rotations outside the department count as out. */
+const ROT_SRC = '9.12.26';
+const ROT_PROGRAM = {"סלאח":[["ילדים (חוץ 1.6)","2026-07-01","2026-09-30"]],"בן סירה":[["כף רגל (חוץ)","2026-01-01","2026-03-31"],["כף רגל","2027-04-01","2027-06-30"]],"נג׳יב":[["ספורט","2026-07-01","2026-09-30"],["מפרקים","2027-01-01","2027-03-31"],["עמ״ש","2028-04-01","2028-06-30"]],"אילן":[["כף יד","2026-01-01","2026-03-31"],["מפרקים","2026-07-01","2026-09-30"],["ספורט","2028-01-01","2028-03-31"]],"יואב":[["ט.נ","2026-01-01","2026-03-31"],["כף רגל","2027-07-01","2027-09-30"],["כף יד (חוץ)","2028-01-01","2028-03-31"]],"שלבי":[["ט.נ","2026-01-01","2026-03-31"],["כף רגל","2027-01-01","2027-03-31"],["מפרקים","2027-04-01","2027-06-30"],["עמ״ש","2027-10-01","2027-12-31"]],"יונתן":[["ט.נ","2026-01-01","2026-03-31"],["כף יד","2026-10-01","2026-12-31"],["ילדים","2027-01-01","2027-03-31"],["ספורט","2027-07-01","2027-09-30"],["כף רגל","2027-10-01","2027-12-31"]],"מיכל":[["ט.נ","2026-04-01","2026-06-30"],["כף יד","2027-07-01","2027-09-30"],["מפרקים","2028-01-01","2028-03-31"],["כף יד (חוץ)","2028-04-01","2028-06-30"],["כף רגל","2028-07-01","2028-09-30"]],"דור":[["כף יד","2026-07-01","2026-09-30"],["ספורט","2026-10-01","2026-12-31"],["ט.נ","2027-01-01","2027-03-31"],["ספורט (חוץ)","2027-10-01","2027-12-31"],["כף רגל","2028-01-01","2028-03-31"]],"נעם":[["ילדים","2026-04-01","2026-06-30"],["מפרקים","2026-10-01","2026-12-31"],["ט.נ","2027-01-01","2027-03-31"],["עמ״ש","2027-07-01","2027-09-30"],["כף יד","2028-01-01","2028-03-31"],["כף רגל","2029-04-01","2029-06-30"]],"ותד":[["ילדים","2026-01-01","2026-03-31"],["טראומה","2026-07-01","2026-09-30"],["כף יד","2027-01-01","2027-03-31"],["ספורט","2027-10-01","2027-12-31"],["ט.נ","2028-01-01","2028-03-31"],["מפרקים","2029-04-01","2029-06-30"],["עמ״ש","2030-04-01","2030-06-30"]],"הייניג":[["טראומה","2026-04-01","2026-06-30"],["ילדים","2026-07-01","2026-09-30"],["ט.נ","2028-01-01","2028-03-31"],["אונקולוגיה (חוץ)","2028-10-01","2028-12-31"],["כף יד","2029-01-01","2029-03-31"],["עמ״ש","2029-07-01","2029-09-30"]],"עדי":[["טראומה","2026-10-01","2026-12-31"],["ילדים","2027-10-01","2027-12-31"],["ט.נ","2028-01-01","2028-03-31"],["מפרקים","2028-07-01","2028-09-30"],["כף יד","2028-10-01","2028-12-31"],["כף רגל","2029-07-01","2029-09-30"],["עמ״ש","2030-01-01","2030-03-31"]],"איתי":[["טראומה","2027-01-01","2027-03-31"],["ילדים","2028-01-01","2028-03-31"],["מפרקים","2028-10-01","2028-12-31"],["ט.נ","2029-01-01","2029-03-31"],["אלקטיב","2029-07-01","2029-09-30"],["כף יד","2029-10-01","2029-12-31"],["עמ״ש","2031-01-01","2031-03-31"]],"גל":[["טראומה","2027-04-01","2027-06-30"],["ילדים","2028-04-01","2028-06-30"],["ט.נ","2029-01-01","2029-03-31"],["מפרקים","2029-07-01","2029-09-30"],["אלקטיב","2029-10-01","2029-12-31"],["כף יד","2030-01-01","2030-03-31"],["עמ״ש","2031-04-01","2031-06-30"]],"בן":[],"צדוק":[]};
+const ROT_TYPES = { in: 'רוטציה במחלקה', ext: 'רוטציית חוץ' };
+/* Hebrew abbreviations: עמ"ש → עמ״ש, נג'יב → נג׳יב */
+const heQ = s => String(s || '').replace(/([א-ת])"(?=[א-ת])/g, '$1״').replace(/([א-ת])'/g, '$1׳').replace(/\s+/g, ' ').trim();
+function rotType(label) {
+  const s = String(label || '');
+  if (/מדעי\s*ה?יסוד/.test(s)) return 'sci';
+  if (/חוץ|טיפול נמרץ|אלקטיב|פי?לושיפ|אונקולוגיה/.test(s) || /(^|[\s(])ט\.?\s*נ\.?(?=$|[\s)])/.test(s)) return 'ext';
+  return 'in';
+}
+function rotFromProgram(n) { return (ROT_PROGRAM[n] || []).filter(([label]) => rotType(label) !== 'sci').map(([label, from, to]) => ({ id: uid(), label, from, to, type: rotType(label) })); }
+/* positions (עמדות) to staff on a working day (Sun–Thu), counted from the weekly schedules 13.12.26 + 20.12.26 (10 days)
+   by the user's definition (24.12.26): מיון 1, מיון 2, אורתו א, אורתו ב, everyone in the OR, everyone in the clinics.
+   94 in 10 days, 83 of them residents. קופ"ח and post-call are in the daily deduction instead; חיזוק מיון is not counted. */
+const POSTS_SRC = 'הסידורים השבועיים 13.12.26 + 20.12.26 (א׳–ה׳, 10 ימים)';
+const DEFAULT_POSTS = [
+  { name: 'מחלקה – אורתו א׳ + ב׳', per: 2, notes: 'כל יום' },
+  { name: 'מיון 1 + מיון 2', per: 2, notes: 'כל יום · מיון 1 אויש ע״י אטנדינג ב־3 מתוך 10 הימים' },
+  { name: 'חדר ניתוח – כל מי שבח״נ', per: 2.4, notes: '24 ב־10 ימים · עוד 8 חדרים רצו בלי מתמחה' },
+  { name: 'מרפאות – כל מי שבמרפאות', per: 3, notes: '30 ב־10 ימים: 22 מתמחים, 4 סטודנט, 4 עיסא · עוד 3 מרפאות בלי שם' }
+];
+const DEFAULT_DEDUCT = 4;   // user 24.12.26: every day 3 post-call + 1 in קופ"ח
+function defaultPosts() { return DEFAULT_POSTS.map(p => ({ id: uid(), ...p, from: null, to: null })); }
 const HORIZONS = [1, 2, 3, 4, 5, 6];
 const yearsLabel = y => y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : `${y} שנים`;
 const N_COLORS = 8;
@@ -409,6 +470,7 @@ const fmtT = t => isFinite(t) ? fmtD(dOfT(t)) : '';            // a start time
 const fmtE = t => isFinite(t) ? fmtD(dOfT(t - 1e-6)) : '';     // an end time (shows the last day)
 const fmtN = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
 const fmt1 = x => String(Math.round(x * 10) / 10);
+const sgn = x => { const r = Math.round(x * 10) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + fmtN(Math.abs(r)); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const candColor = c => `--cc:var(--c${(c.colorIdx % N_COLORS) + 1});--on:${(c.colorIdx % N_COLORS) === 3 ? '#0b0b0b' : '#ffffff'}`;
 
@@ -423,14 +485,14 @@ function residentAssignment(n) {
   const p = PROGRAM[n] || {};
   return { id: uid(), kind: 'resident', name: n, full: p.full || '', began: p.began || null, start: null,
     end: p.end || null, estimated: !!p.est,
-    notes: n === 'סלאח' ? 'פברואר 2027 – חודש אחרון' : (p.note || ''), stages: programStages(p), absences: [] };
+    notes: n === 'סלאח' ? 'פברואר 2027 – חודש אחרון' : (p.note || ''), stages: programStages(p), absences: [], rotations: rotFromProgram(n) };
 }
 function defaultScenario() {
   const slots = RESIDENTS.map(n => ({ id: uid(), name: '', cooling: 3, openFrom: null, assignments: [residentAssignment(n)] }));
   slots.push({ id: uid(), name: 'תקן עיסא', cooling: 3, openFrom: null,
     assignments: [{ id: uid(), kind: 'other', name: 'עיסא', full: 'אחמד עיסא', began: '2020-08-01', start: null, end: '2027-06-30', estimated: true,
-      notes: 'סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)', stages: [], absences: [] }] });
-  return { v: DATA_VERSION, horizonStart: '2027-01', horizonMonths: 24, prepA: 4, prepB: 6, availA: 0.7, slots, candidates: buildCandidates() };
+      notes: 'סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)', stages: [], absences: [], rotations: [] }] });
+  return { v: DATA_VERSION, horizonStart: '2027-01', horizonMonths: 24, prepA: 4, prepB: 6, availA: 0.7, deduct: DEFAULT_DEDUCT, posts: defaultPosts(), slots, candidates: buildCandidates() };
 }
 function migrate(st) {
   Object.values(st.scenarios).forEach(sc => {
@@ -439,8 +501,16 @@ function migrate(st) {
     if (sc.v < 4) migrateV4(sc);
     if (sc.v < 5) migrateV5(sc);
     if (sc.v < 6) migrateV6(sc);
+    if (sc.v < 7) migrateV7(sc);
   });
   return st;
+}
+function migrateV7(sc) {
+  // rotations from the program sheet (only rotations outside the department count as out) + positions per day
+  sc.slots.forEach(s => s.assignments.forEach(a => { if (!Array.isArray(a.rotations)) a.rotations = a.kind === 'resident' ? rotFromProgram(a.name) : []; }));
+  if (!Array.isArray(sc.posts)) sc.posts = defaultPosts();
+  if (sc.deduct == null) sc.deduct = DEFAULT_DEDUCT;
+  sc.v = 7;
 }
 function migrateV6(sc) {
   // months → exact dates (start-type fields → 1st of the month, end-type fields → last day), exact program dates,
@@ -529,7 +599,7 @@ const EMB = (() => { try { const t = ((document.getElementById('board-data') || 
 const UI_KEEP = (() => { try { const u = JSON.parse(sessionStorage.getItem('hotc-ui') || 'null'); sessionStorage.removeItem('hotc-ui'); return u && Date.now() - u.at < 120000 ? u : null; } catch (e) { return null; } })();
 let store = load();
 let undoStack = (UI_KEEP && Array.isArray(UI_KEEP.undo)) ? UI_KEEP.undo : [];
-const ui = { sel: UI_KEEP && UI_KEEP.sel != null ? UI_KEEP.sel : null };
+const ui = { sel: UI_KEEP && UI_KEEP.sel != null ? UI_KEEP.sel : null, showRot: (() => { try { return localStorage.getItem(STORE_KEY + '-rot') !== '0'; } catch (e) { return true; } })() };
 function load() {
   let s = null;
   if (!IN_ARTIFACT && !STATIC_SITE) { try { const x = JSON.parse(localStorage.getItem(STORE_KEY)); if (x && x.scenarios && x.current && x.scenarios[x.current]) s = x; } catch (e) {} }
@@ -630,9 +700,9 @@ function availAOf(d) { const v = d && d.availA != null && d.availA !== '' ? +d.a
    Stage B: fully out for the whole period. */
 function stageWins(a, d) {
   return (a.stages || []).filter(s => s.exam).map(s => {
-    const p = Math.max(1, prepOf(d, s.type)), from = tS(addDaysD(addMonthsD(s.exam, -p), 1)), to = tE(s.exam);
+    const own = +s.prep > 0, p = Math.max(1, own ? +s.prep : prepOf(d, s.type)), from = tS(addDaysD(addMonthsD(s.exam, -p), 1)), to = tE(s.exam);   // s.prep: this resident's own exit length
     const fullFrom = s.type === 'A' ? Math.max(from, tS(addDaysD(addMonthsD(s.exam, -1), 1))) : from;
-    return { type: s.type, from, to, fullFrom, exam: s.exam, est: s.est !== false };
+    return { type: s.type, from, to, fullFrom, exam: s.exam, est: s.est !== false, prep: p, own };
   });
 }
 const absList = a => Array.isArray(a.absences) ? a.absences : [];
@@ -642,12 +712,23 @@ const absDays = x => x.from ? daysBetween(x.from, x.to && x.to >= x.from ? x.to 
 function extDays(a) { return a.end ? absList(a).filter(x => x.extend && x.from && x.from <= a.end).reduce((s, x) => s + absDays(x), 0) : 0; }
 const effEndD = a => a.end ? addDaysD(a.end, extDays(a)) : null;
 const effEnd = a => a.end ? tE(effEndD(a)) : Infinity;
+const rotList = a => Array.isArray(a.rotations) ? a.rotations : [];
+function rotWin(x) { const f = tS(x.from); if (f == null) return null; return { from: f, to: Math.max(tE(x.to || x.from), tE(x.from)) }; }
+/* in the department = available. Outside (ICU, "חוץ", electives) = out */
+const rotOut = x => x.type === 'ext';
+const postsOf = d => Array.isArray(d.posts) ? d.posts : DEFAULT_POSTS;
+function deductOf(d) { const v = d && d.deduct != null && d.deduct !== '' ? +d.deduct : NaN; return Number.isFinite(v) && v >= 0 ? v : DEFAULT_DEDUCT; }
+/* positions per working day, averaged over [lo,hi) – a dated line counts only for the part of the month it covers */
+function postsAt(d, lo, hi) {
+  return postsOf(d).reduce((s, p) => { const f = p.from ? tS(p.from) : -Infinity, t = p.to ? tE(p.to) : Infinity, ov = Math.min(t, hi) - Math.max(f, lo); return s + (ov > 0 ? (+p.per || 0) * ov / (hi - lo) : 0); }, 0);
+}
 /* why (and how much) someone is out of the department: list of time ranges with weight 0.5 / 1 */
 function outReasons(a, d) {
   const r = [];
   const partOut = 1 - availAOf(d);
   if (a.kind !== 'other') stageWins(a, d).forEach(w => { r.push({ k: 'st', w, from: w.from, to: w.fullFrom, wt: partOut }); r.push({ k: 'st', w, from: w.fullFrom, to: w.to, wt: 1 }); });
   absList(a).forEach(x => { const w = absWin(x); if (w) r.push({ k: 'abs', x, from: w.from, to: w.to, wt: 1 }); });
+  if (a.kind !== 'other') rotList(a).forEach(x => { if (!rotOut(x, d)) return; const w = rotWin(x); if (w) r.push({ k: 'rot', x, from: w.from, to: w.to, wt: 1 }); });
   return r.filter(q => q.to > q.from);
 }
 /* person-months out over [lo,hi): the larger weight wins where reasons overlap */
@@ -655,13 +736,14 @@ function monthOut(rs, lo, hi) {
   const pts = new Set([lo, hi]);
   rs.forEach(q => { if (q.from > lo && q.from < hi) pts.add(q.from); if (q.to > lo && q.to < hi) pts.add(q.to); });
   const xs = [...pts].sort((p, q) => p - q);
-  let out = 0, st = 0, ab = 0;
+  let out = 0, st = 0, ab = 0, ro = 0;
   for (let i = 0; i < xs.length - 1; i++) {
-    const a = xs[i], b = xs[i + 1], mid = (a + b) / 2; let w = 0, ws = 0, wa = 0;
-    rs.forEach(q => { if (mid >= q.from && mid < q.to) { w = Math.max(w, q.wt); if (q.k === 'st') ws = Math.max(ws, q.wt); else wa = Math.max(wa, q.wt); } });
-    out += w * (b - a); st += ws * (b - a); ab += wa * (b - a);
+    const a = xs[i], b = xs[i + 1], mid = (a + b) / 2; let w = 0, ws = 0, wa = 0, wr = 0;
+    rs.forEach(q => { if (mid >= q.from && mid < q.to) { w = Math.max(w, q.wt); if (q.k === 'st') ws = Math.max(ws, q.wt); else if (q.k === 'rot') wr = Math.max(wr, q.wt); else wa = Math.max(wa, q.wt); } });
+    // one reason per moment, so the footer rows add up to the out count: absence first, then rotation, then stage
+    const dt = w * (b - a); out += dt; if (wa >= w) ab += dt; else if (wr >= w) ro += dt; else st += dt;
   }
-  return { out, st, ab };
+  return { out, st, ab, ro };
 }
 
 function analyzeSlot(slot, d) {
@@ -736,7 +818,7 @@ function calc() {
   const counts = [];
   for (let k = 0; k < n; k++) {
     const m = h0 + k, lo = m, hi = m + 1;
-    const c = { m, res: 0, hire: 0, other: 0, out: 0, st: 0, ab: 0, away: [], abs: [], cool: [], vac: [], swaps: [], starts: [], ends: [] };
+    const c = { m, res: 0, hire: 0, other: 0, out: 0, st: 0, ab: 0, ro: 0, away: [], abs: [], rots: [], cool: [], vac: [], swaps: [], starts: [], ends: [] };
     slotInfo.forEach(si => si.segs.forEach(g => {
       const ov = Math.min(g.to, hi) - Math.max(g.from, lo); if (ov <= 1e-9) return;
       if (g.type === 'occ') {
@@ -748,13 +830,15 @@ function calc() {
         c.res += ov; if (a.kind === 'hire') c.hire += ov;
         const rs = outReasons(a, d); if (!rs.length) return;
         const lo2 = Math.max(g.from, lo), hi2 = Math.min(g.to, hi), o = monthOut(rs, lo2, hi2);
-        c.out += o.out; c.st += o.st; c.ab += o.ab;
+        c.out += o.out; c.st += o.st; c.ab += o.ab; c.ro += o.ro;
         if (o.st > 1e-9) { const w = stageWins(a, d).find(w => w.from < hi2 && w.to > lo2); c.away.push({ si, a, w, v: o.st }); }
         if (o.ab > 1e-9) { const x = absList(a).find(x => { const w = absWin(x); return w && w.from < hi2 && w.to > lo2; }); c.abs.push({ si, a, ab: x, v: o.ab }); }
+        if (o.ro > 1e-9) { const x = rotList(a).find(x => { const w = rotOut(x, d) && rotWin(x); return w && w.from < hi2 && w.to > lo2; }); c.rots.push({ si, a, x, v: o.ro }); }
       } else if (g.type === 'cool') c.cool.push({ si, v: ov });
       else if (g.type === 'vac') c.vac.push({ si, v: ov });
     }));
     c.avail = c.res - c.out;
+    c.ded = deductOf(d); c.forPosts = c.avail - c.ded; c.posts = postsAt(d, lo, hi); c.gap = c.forPosts - c.posts;
     counts.push(c);
   }
   return { d, h0, n, h1, slotInfo, counts };
@@ -862,7 +946,7 @@ function newAbsenceFor(aid) {
 function render() {
   const C = calc();
   if (ui.sel == null || ui.sel < C.h0 || ui.sel > C.h1) ui.sel = C.h0;
-  renderControls(C); renderKpis(C); renderAbsPal(); const lgA = document.getElementById('lgA'); if (lgA) lgA.textContent = `שלב א׳ – ${fmt1(availAOf(C.d))} זמין`; renderGantt(C); renderPool(C); renderSnap(C); renderInsights(C);
+  renderControls(C); renderKpis(C); renderAbsPal(); const lgA = document.getElementById('lgA'); if (lgA) lgA.textContent = `שלב א׳ – ${fmt1(availAOf(C.d))} זמין`; renderGantt(C); renderPool(C); renderSnap(C); renderPosts(C); renderInsights(C);
 }
 function renderAbsPal() {
   $('#absPal').innerHTML = `<b style="color:var(--ink)">היעדרויות:</b><span>גררו לשורה של מתמחה, לחודש שבו זה מתחיל (תאריכים מדויקים – בלחיצה על הפס)</span>`
@@ -871,6 +955,7 @@ function renderAbsPal() {
 function renderControls(C) {
   $('#scn').innerHTML = Object.keys(store.scenarios).map(n => `<option ${n === store.current ? 'selected' : ''}>${esc(n)}</option>`).join('');
   $('#hStart').value = C.d.horizonStart;
+  const sr = $('#showRot'); if (sr) sr.checked = !!ui.showRot;
   $('#hLen').innerHTML = HORIZONS.map(y => `<option value="${y * 12}" ${y * 12 === C.n ? 'selected' : ''}>${yearsLabel(y)}</option>`).join('');
 }
 function renderKpis(C) {
@@ -879,12 +964,14 @@ function renderKpis(C) {
   const total = C.d.candidates.length, assigned = C.d.candidates.filter(c => hireOf(c.id)).length;
   const freeWins = wins.filter(w => w.g.to === Infinity);
   let minC = C.counts[0]; C.counts.forEach(c => { if (c.avail < minC.avail - 1e-9) minC = c; });
+  let minG = C.counts[0]; C.counts.forEach(c => { if (c.gap < minG.gap - 1e-9) minG = c; });
   const dd = last.res - first.res;
   $('#kpis').innerHTML = [
     kpi(`מתמחים ב־${fmt(C.h0)}`, fmtN(first.res), `${C.d.slots.length} תקנים${first.other > 0.05 ? ` · ${fmt1(first.other)} מאויש ע״י לא־מתמחה` : ''}`),
     kpi('חלונות קליטה באופק', wins.length, wins.length ? wins.map(w => `${slotLabel(w.si.slot)} ${fmtT(Math.max(w.g.from, C.h0))}`).join(' · ') : 'אין תקנים שנפתחים'),
     kpi('מועמדים משובצים', `${assigned}/${total}`, `${total - assigned} ממתינים · ${freeWins.length} חלונות פתוחים`, total - assigned > freeWins.length ? 'warn' : ''),
-    kpi('מינימום זמינים במחלקה', fmtN(minC.avail), `${fmtL(minC.m)} · ${fmt1(minC.st)} בשלבים${minC.ab > 0.05 ? ` · ${fmt1(minC.ab)} בהיעדרות` : ''}`, minC.out > 0.05 ? 'warn' : ''),
+    kpi('מינימום זמינים במחלקה', fmtN(minC.avail), `${fmtL(minC.m)} · ${fmt1(minC.st)} בשלבים${minC.ro > 0.05 ? ` · ${fmt1(minC.ro)} ברוטציות חוץ` : ''}${minC.ab > 0.05 ? ` · ${fmt1(minC.ab)} בהיעדרות` : ''}`, minC.out > 0.05 ? 'warn' : ''),
+    kpi('פער לעמדות – החודש הקשה', sgn(minG.gap), `${fmtL(minG.m)} · ${fmt1(minG.forPosts)} פנויים מול ${fmt1(minG.posts)} עמדות ביום`, minG.gap < -0.05 ? 'warn' : ''),
     kpi(`מתמחים ב־${fmt(C.h1)}`, fmtN(last.res), dd > 0.25 ? `${fmt1(dd)} יותר מתחילת האופק` : dd < -0.25 ? `${fmt1(-dd)} פחות מתחילת האופק` : 'ללא שינוי נטו')
   ].join('');
   function kpi(l, v, s, cls = '') { return `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s ${cls}">${esc(s)}</div></div>`; }
@@ -914,9 +1001,10 @@ function renderGantt(C) {
     if (first && first.kind !== 'hire') { const x = extDays(first); sub = [first.began ? `מ־${fmtD(first.began)}` : '', first.end ? `סיום ${first.estimated ? '≈' : ''}${fmtD(effEndD(first))}${x ? ` (+${x} י׳)` : ''}` : ''].filter(Boolean).join(' · '); }
     if (si.cool !== 3) sub += `${sub ? ' · ' : ''}צינון ${si.cool}`;
     const lanes = si.gone.length ? 2 : 1;
+    const hasRot = ui.showRot && s.assignments.some(a => a.kind !== 'other' && rotList(a).some(x => { const w = rotWin(x); return w && w.to > h0 && w.from < H; }));
     h += `<div class="g-row" data-row="${s.id}"><div class="g-label" draggable="true" data-slot-label="${s.id}" title="${esc((first && first.full ? first.full + ' · ' : '') + 'לחצו לעריכת התקן · גררו לשינוי סדר')}">`
        + `<span class="badge ${kind}" title="${esc(badgeTitle)}">${badge}</span><span class="nmw"><span class="nm">${esc(slotLabel(s))}</span>${sub ? `<span class="ls">${esc(sub)}</span>` : ''}</span></div>`
-       + `<div class="g-track" data-track="${s.id}" style="--lanes:${lanes}">${cells()}`;
+       + `<div class="g-track ${hasRot ? 'has-rot' : ''}" data-track="${s.id}" style="--lanes:${lanes}">${cells()}`;
 
     si.segs.forEach(g => {
       const p = clip(g.from, g.to); if (!p) return;
@@ -962,6 +1050,14 @@ function renderGantt(C) {
           const t = `${nm} · ${absLabel(x)} ${fmtD(x.from)}–${fmtD(x.to || x.from)} (${absDays(x)} ימים)${x.extend ? ' · מאריך את ההתמחות' : ''}${x.notes ? ' · ' + x.notes : ''} · גררו להזזה · לחצו לעריכה`;
           h += `<div class="bar abs ${oc(ap)}" draggable="true" data-abs="${a.id}|${x.id}" style="--L:0;${ap.pos}" title="${esc(t)}"><span class="tx">${px >= 56 ? esc(absLabel(x)) : px >= 26 ? esc(absLabel(x).slice(0, 3)) : ''}</span><span class="h-end" data-abs-end="${a.id}|${x.id}" title="גררו לשינוי תאריך הסיום"></span></div>`;
         });
+        // rotations: thin strip under the bar; only rotations outside the department count as out
+        if (hasRot && a.kind !== 'other') rotList(a).forEach(x => {
+          const w = rotWin(x); if (!w) return;
+          const rp = clip(Math.max(w.from, g.from), Math.min(w.to, g.to)); if (!rp) return;
+          const px = rp.w * cw, out = rotOut(x, d);
+          const t = `${nm} · ${x.label} ${fmtD(x.from)}–${fmtD(x.to || x.from)} · ${ROT_TYPES[x.type] || ''}${out ? ' · מחוץ למחלקה – לא נספר/ת בזמינים' : ' · במחלקה – נספר/ת כזמין/ה'} · לחצו לעריכה`;
+          h += `<div class="bar rot r-${x.type} ${out ? 'out' : ''} ${oc(rp)}" data-rot="${a.id}|${x.id}" style="--L:${lanes};${rp.pos}" title="${esc(t)}"><span class="tx">${px >= 30 ? esc(x.label) : ''}</span></div>`;
+        });
       } else if (g.type === 'cool') {
         h += `<div class="bar cool ${oc(p)}" data-cool="${s.id}" style="--L:0;${p.pos}" title="צינון ${fmtT(g.from)}–${fmtE(g.to)}${g.est ? ' (משוער)' : ''} · לחצו לשינוי משך הצינון"><span class="tx">צינון${p.w * cw >= 120 ? ` <span class="dt">${fmtT(g.from)}–${fmtE(g.to)}</span>` : ''}</span></div>`;
       } else if (g.type === 'vac') {
@@ -980,19 +1076,26 @@ function renderGantt(C) {
   });
 
   const base = C.counts[0].res;
-  const footRow = (cls, label, fn) => `<div class="g-row g-foot ${cls}"><div class="g-label">${label}</div><div class="g-track">${C.counts.map((c, k) => fn(c, k)).join('')}</div></div>`;
+  const frows = [];
+  const footRow = (cls, label, fn, tip = '') => frows.push({ cls, label, tip, html: C.counts.map((c, k) => fn(c, k)).join('') });
   const selC = c => c.m === ui.sel ? 'sel' : '';
   const fN = narrow ? (x => String(Math.round(x))) : fmtN;
+  const sgnN = x => { const r = narrow ? Math.round(x) : Math.round(x * 10) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + fN(Math.abs(r)); };
   const cnt = (cls, c, k, v, title) => `<div class="g-count ${cls} ${v < 0.05 ? 'zero' : ''} ${selC(c)}" style="grid-column:${k + 1}" title="${esc(title)}">${v < 0.05 ? '–' : fN(v)}</div>`;
-  h += footRow('f1', 'מתמחים בתקן', (c, k) => {
+  footRow('first', 'מתמחים בתקן', (c, k) => {
     const dir = c.res < base - 0.25 ? 'down' : c.res > base + 0.25 ? 'up' : '';
     return `<div class="g-count ${dir} ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.res)} מתמחים בתקן${c.hire > 0.05 ? ` (מתוכם ${fmt1(c.hire)} חדשים)` : ''}">${fN(c.res)}${narrow ? '' : dir === 'down' ? ' ▼' : dir === 'up' ? ' ▲' : ''}</div>`;
   });
-  h += footRow('f2', 'ביציאה לשלב א׳/ב׳', (c, k) => cnt('away', c, k, c.st, `${fmtL(c.m)}: ${fmt1(c.st)} · ${c.away.map(x => `${nameOf(x.a)} – ${STAGE_NAME[x.w.type]} ${fmt1(x.v)}`).join(', ')}`));
-  h += footRow('f3', 'בהיעדרות', (c, k) => cnt('absn', c, k, c.ab, `${fmtL(c.m)}: ${fmt1(c.ab)} · ${c.abs.map(x => `${nameOf(x.a)} – ${x.ab ? absLabel(x.ab) : ''} ${fmt1(x.v)}`).join(', ')}`));
-  h += footRow('f4', 'זמינים במחלקה', (c, k) => `<div class="g-count avail ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.avail)} זמינים (${fmt1(c.res)} בתקן פחות ${fmt1(c.out)} שלא במחלקה)">${fN(c.avail)}</div>`);
-  h += footRow('f5', 'בצינון', (c, k) => cnt('', c, k, c.cool.reduce((s, x) => s + x.v, 0), c.cool.map(x => slotLabel(x.si.slot)).join(', ')));
-  h += footRow('f6', 'פנוי לקליטה', (c, k) => cnt('up', c, k, c.vac.reduce((s, x) => s + x.v, 0), c.vac.map(x => slotLabel(x.si.slot)).join(', ')));
+  footRow('', 'ביציאה לשלב א׳/ב׳', (c, k) => cnt('away', c, k, c.st, `${fmtL(c.m)}: ${fmt1(c.st)} · ${c.away.map(x => `${nameOf(x.a)} – ${STAGE_NAME[x.w.type]} ${fmt1(x.v)}`).join(', ')}`));
+  footRow('', 'ברוטציית חוץ', (c, k) => cnt('rotn', c, k, c.ro, `${fmtL(c.m)}: ${fmt1(c.ro)} · ${c.rots.map(x => `${nameOf(x.a)} – ${x.x ? x.x.label : ''} ${fmt1(x.v)}`).join(', ')}`), 'רוטציות מחוץ למחלקה (ט.נ, ״חוץ״, אלקטיב) – לא נספרים בזמינים');
+  footRow('', 'בהיעדרות', (c, k) => cnt('absn', c, k, c.ab, `${fmtL(c.m)}: ${fmt1(c.ab)} · ${c.abs.map(x => `${nameOf(x.a)} – ${x.ab ? absLabel(x.ab) : ''} ${fmt1(x.v)}`).join(', ')}`));
+  footRow('', 'זמינים במחלקה', (c, k) => `<div class="g-count avail ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.avail)} זמינים (${fmt1(c.res)} בתקן פחות ${fmt1(c.out)} שלא במחלקה)">${fN(c.avail)}</div>`);
+  footRow('posts', 'פנויים לעמדות', (c, k) => `<div class="g-count forp ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.forPosts)} = ${fmt1(c.avail)} זמינים פחות ${fmt1(c.ded)} ביום (3 אחרי תורנות + קופ״ח)">${fN(c.forPosts)}</div>`, `זמינים במחלקה פחות ${fmt1(deductOf(d))} ביום – 3 אחרי תורנות ואחד בקופ״ח`);
+  footRow('', 'עמדות ביום', (c, k) => cnt('need', c, k, c.posts, `${fmtL(c.m)}: ${fmt1(c.posts)} עמדות ביום (≈${fmt1(c.posts * 5)} בשבוע)`), `ממוצע ליום עבודה לפי ${POSTS_SRC} · לעריכה: ▦ עמדות`);
+  footRow('', 'פער מול עמדות', (c, k) => `<div class="g-count gap ${c.gap < -0.05 ? 'neg' : c.gap > 0.05 ? 'pos' : ''} ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.forPosts)} פנויים מול ${fmt1(c.posts)} עמדות → ${sgn(c.gap)}">${sgnN(c.gap)}</div>`, 'פנויים לעמדות פחות עמדות ביום · אדום = חסרים מתמחים');
+  footRow('', 'בצינון', (c, k) => cnt('', c, k, c.cool.reduce((s, x) => s + x.v, 0), c.cool.map(x => slotLabel(x.si.slot)).join(', ')));
+  footRow('', 'פנוי לקליטה', (c, k) => cnt('up', c, k, c.vac.reduce((s, x) => s + x.v, 0), c.vac.map(x => slotLabel(x.si.slot)).join(', ')));
+  frows.forEach((r, i) => { h += `<div class="g-row g-foot ${r.cls}" style="bottom:${(frows.length - 1 - i) * 24}px"><div class="g-label" ${r.tip ? `title="${esc(r.tip)}"` : ''}>${r.label}</div><div class="g-track">${r.html}</div></div>`; });
   h += `</div>`;
   const board = $('#board'), sl = board.scrollLeft, st = board.scrollTop;
   board.innerHTML = h;
@@ -1026,14 +1129,36 @@ function renderSnap(C) {
   if (c.starts.length) lines.push(`<div><b>נכנסים:</b> ${c.starts.map(x => `${esc(nameOf(x.a))} (${fmtT(x.t)})`).join(', ')}</div>`);
   if (c.ends.length) lines.push(`<div><b>יום אחרון:</b> ${c.ends.map(x => `${esc(nameOf(x.a))} (${x.est ? '≈' : ''}${fmtE(x.t)})`).join(', ')}</div>`);
   if (c.away.length) lines.push(`<div><b>ביציאה לשלב:</b> ${c.away.map(x => `${esc(nameOf(x.a))} (${x.w.type === 'A' ? 'א׳' : 'ב׳'} · ${fmt1(x.v)})`).join(', ')}</div>`);
+  if (c.rots.length) lines.push(`<div><b>ברוטציית חוץ:</b> ${c.rots.map(x => `${esc(nameOf(x.a))} (${esc(x.x ? x.x.label : '')} · ${fmt1(x.v)})`).join(', ')}</div>`);
+  const inRot = new Map();
+  C.slotInfo.forEach(si => si.segs.forEach(g => {
+    if (g.type !== 'occ' || g.a.kind === 'other') return;
+    const lo = Math.max(g.from, ui.sel), hi = Math.min(g.to, ui.sel + 1); if (hi <= lo) return;
+    rotList(g.a).forEach(x => { if (rotOut(x, C.d)) return; const w = rotWin(x); if (!w || w.to <= lo || w.from >= hi) return; if (!inRot.has(x.label)) inRot.set(x.label, []); inRot.get(x.label).push(nameOf(g.a)); });
+  }));
+  if (inRot.size) lines.push(`<div><b>ברוטציה במחלקה:</b> ${[...inRot.entries()].map(([l, ns]) => `${esc(l)} – ${esc(ns.join(', '))}`).join(' · ')}</div>`);
   if (c.abs.length) lines.push(`<div><b>בהיעדרות:</b> ${c.abs.map(x => `${esc(nameOf(x.a))} (${esc(x.ab ? absLabel(x.ab) : '')} · ${fmt1(x.v)})`).join(', ')}</div>`);
   if (c.swaps.length) lines.push(`<div><b>חילוף ראש בראש:</b> ${c.swaps.map(x => `${esc(nameOf(x.a))} במקום ${esc(nameOf(x.of))} (מ־${fmtT(x.from)})`).join(', ')}</div>`);
   if (c.cool.length) lines.push(`<div><b>בצינון:</b> ${c.cool.map(x => esc(slotLabel(x.si.slot))).join(', ')}</div>`);
   if (c.vac.length) lines.push(`<div><b>פנוי לקליטה:</b> ${c.vac.map(x => esc(slotLabel(x.si.slot))).join(', ')}</div>`);
   if (!lines.length) lines.push(`<div class="muted">אין שינויים בחודש זה.</div>`);
   $('#snapPanel').innerHTML = `<div class="ph"><h3>צילום מצב · ${fmtL(ui.sel)}</h3><span class="snap-nav"><button data-act="sel-prev" title="חודש קודם">→</button><button data-act="sel-next" title="חודש הבא">←</button></span></div>`
-    + `<div class="snap-grid"><div><b>${fmtN(c.res)}</b><span>בתקן</span></div><div class="aw"><b>${fmtN(c.st)}</b><span>שלבים</span></div><div class="ab"><b>${fmtN(c.ab)}</b><span>היעדרות</span></div><div><b>${fmtN(c.avail)}</b><span>זמינים</span></div><div><b>${fmtN(vsum(c.vac))}</b><span>פנויים</span></div></div>`
-    + `<div class="snap-lines">${lines.join('')}</div><p class="tiny" style="margin:8px 0 0">ממוצע לחודש לפי ימים. שלב א׳: ${fmt1(availAOf(C.d))} זמין בחודשי ההכנה, ובחודש האחרון מחוץ ללו״ז.</p>`;
+    + `<div class="snap-grid"><div><b>${fmtN(c.res)}</b><span>בתקן</span></div><div class="aw"><b>${fmtN(c.st)}</b><span>שלבים</span></div><div class="ro"><b>${fmtN(c.ro)}</b><span>רוט׳ חוץ</span></div><div class="ab"><b>${fmtN(c.ab)}</b><span>היעדרות</span></div><div><b>${fmtN(c.avail)}</b><span>זמינים</span></div></div>`
+    + `<div class="snap-grid g4"><div><b>${fmtN(c.forPosts)}</b><span>לעמדות</span></div><div><b>${fmtN(c.posts)}</b><span>עמדות</span></div><div class="${c.gap < -0.05 ? 'neg' : 'pos'}"><b>${sgn(c.gap)}</b><span>פער</span></div><div><b>${fmtN(vsum(c.vac))}</b><span>פנוי לקליטה</span></div></div>`
+    + `<div class="snap-lines">${lines.join('')}</div><p class="tiny" style="margin:8px 0 0">ממוצע לחודש לפי ימים. שלב א׳: ${fmt1(availAOf(C.d))} זמין בחודשי ההכנה, ובחודש האחרון מחוץ ללו״ז. פנויים לעמדות = זמינים פחות ${fmt1(deductOf(C.d))} ביום (אחרי תורנות + קופ״ח).</p>`;
+}
+function renderPosts(C) {
+  const d = C.d, c = C.counts[ui.sel - C.h0], lo = ui.sel, hi = ui.sel + 1;
+  const rows = postsOf(d).map(p => {
+    const on = postsAt({ posts: [p] }, lo, hi) > 1e-9, dated = p.from || p.to;
+    return `<tr class="${on ? '' : 'off'}"><td>${esc(p.name)}${dated ? ` <small>(${p.from ? 'מ־' + fmtD(p.from) : ''}${p.from && p.to ? ' ' : ''}${p.to ? 'עד ' + fmtD(p.to) : ''})</small>` : ''}${p.notes ? `<br><small>${esc(p.notes)}</small>` : ''}</td><td>${fmt1(+p.per || 0)}</td></tr>`;
+  }).join('');
+  $('#postsPanel').innerHTML = `<div class="ph"><h3>עמדות ביום · ${fmtL(ui.sel)}</h3><button data-act="posts">עריכה</button></div>`
+    + `<table class="pt">${rows}<tr class="tot"><td>סה״כ ביום עבודה</td><td>${fmt1(c.posts)}</td></tr></table>`
+    + `<div class="snap-lines" style="margin-top:8px"><div>≈ <b>${fmt1(c.posts * 5)}</b> עמדות בשבוע (א׳–ה׳, בלי קופ״ח)</div>`
+    + `<div>פנויים לעמדות: <b>${fmt1(c.forPosts)}</b> = ${fmt1(c.avail)} זמינים − ${fmt1(c.ded)} (3 אחרי תורנות + קופ״ח)</div>`
+    + `<div>פער: <b style="color:${c.gap < -0.05 ? 'var(--crit)' : 'var(--good)'}">${sgn(c.gap)}</b>${c.gap < -0.05 ? ' – חסרים מתמחים לעמדות' : ''}</div></div>`
+    + `<p class="tiny" style="margin:8px 0 0">ברירת המחדל נספרה מ${POSTS_SRC}: מיון 1, מיון 2, אורתו א׳, אורתו ב׳, כל מי שבחדר הניתוח וכל מי שבמרפאות – 9.4 ביום. מתוכם 8.3 מתמחים, 0.8 סטודנט או עיסא ו־0.3 אטנדינג במיון 1. קופ״ח וחיזוק מיון לא נספרים. באותם ימים יצאו עוד כ־3 מתמחים ביום לחופש, לחלופי תורנות או לספרייה – זה לא מנוכה כאן.</p>`;
 }
 function renderInsights(C) {
   const d = C.d, items = [];
@@ -1060,7 +1185,7 @@ function renderInsights(C) {
     if (g.type !== 'occ' || g.a.kind === 'other') return;
     stageWins(g.a, d).forEach(w => {
       if (w.to <= Math.max(C.h0, g.from) || w.from >= Math.min(C.h1 + 1, g.to)) return;
-      const k = w.type + w.exam;
+      const k = `${w.type}${w.exam}|${w.from}`;
       if (!groups.has(k)) groups.set(k, { w, names: [] });
       groups.get(k).names.push(nameOf(g.a));
     });
@@ -1068,9 +1193,23 @@ function renderInsights(C) {
   const gl = [...groups.values()].sort((a, b) => a.w.from - b.w.from);
   if (gl.length) sec(`יציאה לשלבים (א׳: ${prepOf(d, 'A')} ח׳ – זמינות ${fmt1(availAOf(d))} ואז חודש אחרון בחוץ · ב׳: ${prepOf(d, 'B')} ח׳ בחוץ)`);
   gl.forEach(({ w, names }) => {
-    const det = w.type === 'A' ? `זמינות ${fmt1(availAOf(d))} מ־${fmtT(w.from)} · בחוץ מ־${fmtT(w.fullFrom)}` : `בחוץ מ־${fmtT(w.from)}`;
+    const det = (w.type === 'A' ? `זמינות ${fmt1(availAOf(d))} מ־${fmtT(w.from)} · בחוץ מ־${fmtT(w.fullFrom)}` : `בחוץ מ־${fmtT(w.from)}`) + (w.own ? ` · יציאה אישית של ${w.prep} ח׳` : '');
     items.push(`<li><span class="ico away">◆</span><div><b>${STAGE_NAME[w.type]}</b> · ${esc(names.join(', '))}<br><small>${det} · בחינה ${w.est ? '≈' : ''}${fmtD(w.exam)}</small></div></li>`);
   });
+  // rotations outside the department in the horizon
+  const rotG = new Map();
+  C.slotInfo.forEach(si => si.segs.forEach(g => {
+    if (g.type !== 'occ' || g.a.kind === 'other') return;
+    rotList(g.a).forEach(x => {
+      if (!rotOut(x, d)) return; const w = rotWin(x); if (!w) return;
+      const f = Math.max(w.from, g.from), t = Math.min(w.to, g.to);
+      if (t <= f || t <= C.h0 || f >= C.h1 + 1) return;
+      const k = `${x.label}|${x.from}|${x.to}`;
+      if (!rotG.has(k)) rotG.set(k, { x, f, names: [] });
+      rotG.get(k).names.push(nameOf(g.a));
+    });
+  }));
+  if (rotG.size) { sec('רוטציות מחוץ למחלקה'); [...rotG.values()].sort((p, q) => p.f - q.f).forEach(({ x, names }) => items.push(`<li><span class="ico" style="color:var(--rext-ink)">▬</span><div><b>${esc(x.label)}</b> · ${esc(names.join(', '))}<br><small>${fmtD(x.from)}–${fmtD(x.to)} · לא נספר/ת בזמינים</small></div></li>`)); }
   // absences in the horizon
   const absItems = [];
   C.slotInfo.forEach(si => si.segs.forEach(g => {
@@ -1086,8 +1225,13 @@ function renderInsights(C) {
   // the month with most people out (stage exits + absences)
   let peak = C.counts[0]; C.counts.forEach(c => { if (c.out > peak.out + 1e-9) peak = c; });
   if (peak.out > 0.05) {
-    items.push(`<li><span class="ico warn">!</span><div>שיא חוסרים: ${fmtL(peak.m)} – ${fmt1(peak.out)} מתמחים לא במחלקה (בממוצע לחודש), ${fmt1(peak.avail)} זמינים<br><small>${fmt1(peak.st)} בשלבים · ${fmt1(peak.ab)} בהיעדרות</small></div></li>`);
+    items.push(`<li><span class="ico warn">!</span><div>שיא חוסרים: ${fmtL(peak.m)} – ${fmt1(peak.out)} מתמחים לא במחלקה (בממוצע לחודש), ${fmt1(peak.avail)} זמינים<br><small>${fmt1(peak.st)} בשלבים${peak.ro > 0.05 ? ` · ${fmt1(peak.ro)} ברוטציות חוץ` : ''} · ${fmt1(peak.ab)} בהיעדרות</small></div></li>`);
   }
+  // positions: are there enough residents left for the posts?
+  { let worst = C.counts[0]; C.counts.forEach(c => { if (c.gap < worst.gap) worst = c; });
+    const neg = C.counts.filter(c => c.gap < -0.05).length;
+    sec('עמדות');
+    items.push(`<li><span class="ico ${neg ? 'warn' : 'good'}">${neg ? '!' : '✓'}</span><div>${neg ? `ב־${neg} מתוך ${C.n} חודשים חסרים מתמחים לעמדות. הכי חסר: ${fmtL(worst.m)} – ${fmt1(worst.forPosts)} פנויים מול ${fmt1(worst.posts)} עמדות (${sgn(worst.gap)})` : `בכל החודשים יש מספיק מתמחים לעמדות · המרווח הקטן ביותר: ${fmtL(worst.m)} (${sgn(worst.gap)})`}<br><small>פנויים לעמדות = זמינים במחלקה פחות ${fmt1(deductOf(d))} ביום (3 אחרי תורנות + קופ״ח) · עמדות לפי ▦ עמדות</small></div></li>`); }
   // candidates vs windows
   sec('מועמדים');
   const waiting = d.candidates.filter(c => !hireOf(c.id));
@@ -1127,15 +1271,15 @@ function renderInsights(C) {
 /* ---------- forms ---------- */
 function fieldHtml(f) {
   if (f.type === 'info') return `<div class="fld info">${f.html}</div>`;
-  if (f.type === 'row') return `<div class="row2">${f.fields.map(fieldHtml).join('')}</div>`;
+  if (f.type === 'row') return `<div class="${f.cls || 'row2'}">${f.fields.map(fieldHtml).join('')}</div>`;
   if (f.type === 'checkbox') return `<label class="fld chk"><input type="checkbox" name="${f.key}" ${f.value ? 'checked' : ''}> ${esc(f.label)}</label>`;
-  if (f.type === 'textarea') return `<label class="fld"><span>${esc(f.label)}</span><textarea name="${f.key}" rows="2">${esc(f.value)}</textarea></label>`;
+  if (f.type === 'textarea') return `<label class="fld"><span>${esc(f.label)}</span><textarea name="${f.key}" rows="${f.rows || 2}" placeholder="${esc(f.placeholder || '')}">${esc(f.value)}</textarea></label>`;
   if (f.type === 'select') return `<label class="fld"><span>${esc(f.label)}</span><select name="${f.key}">${f.options.map(o => `<option value="${esc(o.value)}" ${o.value === f.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
   return `<label class="fld"><span>${esc(f.label)}</span><input type="${f.type || 'text'}" name="${f.key}" value="${esc(f.value ?? '')}" ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''} ${f.step != null ? `step="${f.step}"` : ''} placeholder="${esc(f.placeholder || '')}">${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</label>`;
 }
 function flatFields(fields) { return fields.flatMap(f => f.type === 'row' ? f.fields : [f]); }
-function openForm({ title, sub, fields, actions }) {
-  const dlg = $('#dlg');
+function openForm({ title, sub, fields, actions, wide }) {
+  const dlg = $('#dlg'); dlg.classList.toggle('wide', !!wide);
   dlg.innerHTML = `<form class="frm" method="dialog"><h3>${esc(title)}</h3>${sub ? `<p class="muted">${sub}</p>` : ''}${fields.map(fieldHtml).join('')}<div class="acts">${actions.map((a, i) => `${a.spacer ? '<span class="grow"></span>' : ''}<button type="${a.primary ? 'submit' : 'button'}" class="${a.primary ? 'primary' : ''} ${a.danger ? 'danger' : ''}" data-ai="${i}">${esc(a.label)}</button>`).join('')}</div></form>`;
   const form = dlg.querySelector('form');
   const flat = flatFields(fields);
@@ -1164,6 +1308,11 @@ function absInfo(a) {
   return [{ type: 'info', html: `<b>היעדרויות:</b> ${xs.map(x => `${esc(absLabel(x))} ${fmtD(x.from)}–${fmtD(x.to || x.from)}${x.extend ? ' (מאריך)' : ''}`).join(' · ')}`
     + `${ext ? `<br>הסיום נדחה ב־${ext} ימים → ${fmtD(effEndD(a))}` : ''}<br><small>לעריכה: לחצו על פס ההיעדרות בבורד</small>` }];
 }
+function rotInfo(a) {
+  const xs = rotList(a).slice().sort((p, q) => String(p.from).localeCompare(String(q.from)));
+  if (!xs.length) return [];
+  return [{ type: 'info', html: `<b>רוטציות:</b> ${xs.map(x => `${esc(x.label)} ${fmtD(x.from)}–${fmtD(x.to)}${rotOut(x, D()) ? ' (בחוץ)' : ''}`).join(' · ')}<br><small>לעריכה: לחצו על הפס הדק של הרוטציה בבורד</small>` }];
+}
 function editAssignment(aid) {
   const f = findAssign(aid); if (!f) return;
   const { s, a } = f;
@@ -1179,6 +1328,7 @@ function editAssignment(aid) {
           { key: 'end', label: 'יום אחרון (אופציונלי)', type: 'date', value: a.end || '', hint: 'ריק = ממשיך/ה מעבר לאופק' } ] },
         ...(tgt ? [{ key: 'keepRepl', label: `חילוף עם ${nameOf(tgt.a)} (בטלו כדי להפוך לשיבוץ רגיל בתקן)`, type: 'checkbox', value: true }] : []),
         ...absInfo(a),
+        ...rotInfo(a),
         { key: 'notes', label: 'הערות', type: 'textarea', value: a.notes || '' }
       ],
       actions: [
@@ -1190,6 +1340,7 @@ function editAssignment(aid) {
           } },
         CANCEL,
         { label: '＋ היעדרות', spacer: true, onClick: () => { setTimeout(() => newAbsenceFor(a.id), 0); } },
+        { label: '＋ רוטציה', onClick: () => { setTimeout(() => editRotation(a.id, null), 0); } },
         { label: 'החזרה למאגר', danger: true, spacer: true, onClick: () => unassign(a.candidateId) }
       ]
     });
@@ -1208,10 +1359,14 @@ function editAssignment(aid) {
         { key: 'end', label: 'יום אחרון בתקן', type: 'date', value: a.end || '', hint: 'ריק = מעבר לאופק / לא ידוע' } ] },
       { key: 'estimated', label: 'תאריך הסיום משוער', type: 'checkbox', value: a.estimated },
       { type: 'row', fields: [
-        { key: 'stA', label: 'בחינת שלב א׳', type: 'date', value: sA ? sA.exam : '', hint: `יציאה ${prepOf(D(), 'A')} ח׳ לפני: זמינות ${fmt1(availAOf(D()))} ואז חודש אחרון בחוץ` },
-        { key: 'stB', label: 'בחינת שלב ב׳', type: 'date', value: sB ? sB.exam : '', hint: `יציאה ${prepOf(D(), 'B')} ח׳ לפני – בחוץ` } ] },
+        { key: 'stA', label: 'בחינת שלב א׳', type: 'date', value: sA ? sA.exam : '', hint: `בחודשי היציאה זמינות ${fmt1(availAOf(D()))}, החודש האחרון בחוץ` },
+        { key: 'stB', label: 'בחינת שלב ב׳', type: 'date', value: sB ? sB.exam : '', hint: 'בחוץ בכל חודשי היציאה' } ] },
+      { type: 'row', fields: [
+        { key: 'pA', label: 'חודשי יציאה לשלב א׳', type: 'number', value: sA && +sA.prep > 0 ? +sA.prep : '', min: 1, max: 12, step: 1, hint: `ריק = ${prepOf(D(), 'A')}, כמו לכולם (⚙ הגדרות)` },
+        { key: 'pB', label: 'חודשי יציאה לשלב ב׳', type: 'number', value: sB && +sB.prep > 0 ? +sB.prep : '', min: 1, max: 12, step: 1, hint: `ריק = ${prepOf(D(), 'B')}, כמו לכולם (⚙ הגדרות)` } ] },
       { key: 'kind', label: 'סוג', type: 'select', value: a.kind, options: [{ value: 'resident', label: 'מתמחה' }, { value: 'other', label: 'מאויש ע״י לא־מתמחה' }] },
       ...absInfo(a),
+      ...rotInfo(a),
       { key: 'notes', label: 'הערות', type: 'textarea', value: a.notes || '' }
     ],
     actions: [
@@ -1220,13 +1375,15 @@ function editAssignment(aid) {
           if (![['began', 'תחילה'], ['end', 'סיום'], ['stA', 'שלב א׳'], ['stB', 'שלב ב׳']].every(([k, l]) => dateOk(v[k], l))) return false;
           commit(() => {
             const stages = [];
-            if (v.stA) stages.push({ type: 'A', exam: v.stA, est: sA && sA.exam === v.stA ? sA.est : false });
-            if (v.stB) stages.push({ type: 'B', exam: v.stB, est: sB && sB.exam === v.stB ? sB.est : false });
+            const own = x => Number.isFinite(x) && x > 0 ? { prep: Math.round(x) } : {};   // empty = the scenario's length
+            if (v.stA) stages.push({ type: 'A', exam: v.stA, est: sA && sA.exam === v.stA ? sA.est : false, ...own(v.pA) });
+            if (v.stB) stages.push({ type: 'B', exam: v.stB, est: sB && sB.exam === v.stB ? sB.est : false, ...own(v.pB) });
             Object.assign(a, { name: v.name, full: v.full, began: v.began || null, end: v.end || null, estimated: v.estimated, kind: v.kind, notes: v.notes, stages });
           });
         } },
       CANCEL,
       { label: '＋ היעדרות', spacer: true, onClick: () => { setTimeout(() => newAbsenceFor(a.id), 0); } },
+      { label: '＋ רוטציה', onClick: () => { setTimeout(() => editRotation(a.id, null), 0); } },
       { label: '⇄ חילוף עם מועמד', onClick: () => { setTimeout(() => replaceDialog(a.id), 0); } },
       { label: 'מחיקה', danger: true, onClick: () => askConfirm('מחיקה מהתקן', `למחוק את ${a.name} מהתקן? (חילוף עם מועמד יכול להיות חלופה)`, 'מחיקה', () => commit(() => { s.assignments = s.assignments.filter(x => x.id !== a.id); }, 'האיוש נמחק')) }
     ]
@@ -1361,6 +1518,139 @@ function askName(title, value, cb) {
   openForm({ title, fields: [{ key: 'name', label: 'שם', value }], actions: [{ label: 'אישור', primary: true, onClick: v => { if (!v.name) { toast('נדרש שם'); return false; } if (v.name !== value && store.scenarios[v.name]) { toast('כבר קיים תרחיש בשם הזה'); return false; } cb(v.name); } }, CANCEL] });
 }
 
+/* ---------- rotations & positions ---------- */
+function editRotation(aid, rid) {
+  const f = findAssign(aid); if (!f) return;
+  const a = f.a, x = rid ? rotList(a).find(r => r.id === rid) : null;
+  if (rid && !x) return;
+  const m = ui.sel != null ? ui.sel : toIdx(D().horizonStart);
+  const v0 = x || { label: '', from: monthStartD(m), to: monthEndD(m + 2), type: 'in' };
+  openForm({
+    title: `${x ? 'רוטציה' : 'רוטציה חדשה'} · ${nameOf(a)}`,
+    sub: 'רוטציה במחלקה – נספר/ת כזמין/ה. רוטציית חוץ – מחוץ למחלקה, לא נספר/ת בזמינים.',
+    fields: [
+      { key: 'label', label: 'רוטציה', value: v0.label, placeholder: 'למשל: כף יד · ט.נ · ספורט (חוץ)' },
+      { type: 'row', fields: [
+        { key: 'from', label: 'מתאריך', type: 'date', value: v0.from || '' },
+        { key: 'to', label: 'עד תאריך', type: 'date', value: v0.to || '' } ] },
+      { key: 'type', label: 'סוג', type: 'select', value: v0.type, options: [
+        { value: 'in', label: 'רוטציה במחלקה – זמין/ה' },
+        { value: 'ext', label: 'רוטציית חוץ – מחוץ למחלקה' } ] }
+    ],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => {
+          if (!v.label) { toast('נדרש שם לרוטציה'); return false; }
+          if (!v.from) { toast('נדרש תאריך התחלה'); return false; }
+          if (!dateOk(v.from, 'מתאריך') || !dateOk(v.to, 'עד')) return false;
+          const to = v.to || v.from;
+          if (to < v.from) { toast('תאריך הסיום לפני ההתחלה'); return false; }
+          const type = !x && v.type === 'in' && rotType(v.label) === 'ext' ? 'ext' : v.type;   // a new "ט.נ" / "(חוץ)" is outside by its name
+          commit(() => {
+            if (!Array.isArray(a.rotations)) a.rotations = [];
+            const it = { id: x ? x.id : uid(), label: heQ(v.label), from: v.from, to, type };
+            if (x) Object.assign(x, it); else a.rotations.push(it);
+          });
+        } },
+      CANCEL,
+      ...(x ? [{ label: 'מחיקה', danger: true, spacer: true, onClick: () => commit(() => { a.rotations = rotList(a).filter(r => r.id !== x.id); }, 'הרוטציה נמחקה') }] : [])
+    ]
+  });
+}
+/* paste from the program sheet: the row with Q1 2027… marks the quarter columns, names come before them */
+const QRX = /^Q([1-4])\s*(\d{4})$/;
+function splitTable(txt) {
+  const lines = String(txt || '').replace(/\r/g, '').split('\n');
+  const unq = c => { c = c.trim(); return c.length > 1 && c[0] === '"' && c[c.length - 1] === '"' ? c.slice(1, -1).replace(/""/g, '"') : c; };
+  if (lines.some(l => l.includes('\t'))) return lines.map(l => l.split('\t').map(unq));
+  return lines.map(l => {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < l.length; i++) {
+      const ch = l[i];
+      if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+      else if (ch === '"' && cur === '') q = true;
+      else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim()); return out;
+  });
+}
+function rotItemsFromCells(cells) {
+  const items = [];
+  cells.sort((a, b) => (a.y * 4 + a.q) - (b.y * 4 + b.q)).forEach(({ y, q, label }) => {
+    let lb = heQ(label);
+    if (!lb || /^(מחלקה|שלב|סיום|לבדוק)/.test(lb) || /^[\d.\/\s-]+$/.test(lb)) return;
+    let from = `${y}-${pad(q * 3 - 2)}-01`, to = lastDayOf(`${y}-${pad(q * 3)}`);
+    const rg = lb.match(/(\d{1,2})\.(\d{2})\s*[-–]\s*(\d{1,2})\.(\d{2})/);
+    if (rg) { from = `20${rg[2]}-${pad(+rg[1])}-01`; to = lastDayOf(`20${rg[4]}-${pad(+rg[3])}`); lb = lb.replace(rg[0], '').trim(); }
+    const type = rotType(lb), prev = items[items.length - 1];
+    if (type === 'sci') return;   // basic science is part of the Stage B exit (user 24.12.26)
+    if (prev && prev.label === lb && prev.type === type && daysBetween(prev.to, from) === 1) prev.to = to;
+    else items.push({ id: uid(), label: lb, from, to, type });
+  });
+  return items;
+}
+function parseProgramSheet(txt) {
+  const t = splitTable(txt);
+  const hi = t.findIndex(r => r.filter(c => QRX.test(c)).length >= 4);
+  if (hi < 0) return [];
+  const qcol = []; t[hi].forEach((c, j) => { const m = c.match(QRX); if (m) qcol.push({ j, y: +m[2], q: +m[1] }); });
+  const firstQ = Math.min(...qcol.map(x => x.j)), rows = [];
+  t.slice(hi + 1).forEach(r => {
+    const name = r.slice(0, firstQ).find(c => /[א-ת]/.test(c) && !/^\d/.test(c));
+    if (!name) return;
+    rows.push({ name, items: rotItemsFromCells(qcol.map(x => ({ y: x.y, q: x.q, label: r[x.j] || '' }))) });
+  });
+  return rows;
+}
+function applyRotations(rows) {
+  const norm = s => heQ(s).replace(/[׳']/g, "'").replace(/[״"]/g, '"');
+  const people = [];
+  D().slots.forEach(s => s.assignments.forEach(a => { if (a.kind === 'other') return; const c = a.kind === 'hire' ? cand(a.candidateId) : null; people.push({ a, full: norm(c ? c.full : a.full), nm: norm(nameOf(a)) }); }));
+  const hit = [], miss = [];
+  rows.forEach(row => {
+    if (!row.items.length) return;      // nothing in the sheet for this person – leave the board as it is
+    const k = norm(row.name), kk = ` ${k} `;
+    const p = people.find(p => p.full && p.full === k) || people.filter(p => p.nm && kk.includes(` ${p.nm} `)).sort((x, y) => y.nm.length - x.nm.length)[0];
+    if (p) hit.push({ p, items: row.items }); else miss.push(row.name);
+  });
+  if (!hit.length) { toast('לא זוהו בטבלה מתמחים מהבורד'); return false; }
+  commit(d => { hit.forEach(({ p, items }) => { p.a.rotations = items.map(x => ({ ...x })); }); d.rotSrc = new Date().toLocaleDateString('he-IL'); },
+    `עודכנו הרוטציות של ${hit.length} מתמחים${miss.length ? ` · לא בבורד: ${miss.join(', ')}` : ''}`);
+}
+function importRotations() {
+  openForm({
+    title: 'עדכון רוטציות מ״תוכנית התמחות״', wide: true,
+    sub: `בגיליון: סמנו את הטבלה – משורת הרבעונים (Q1 2027 …) ועד המתמחה האחרון, כולל עמודת השמות – העתיקו והדביקו כאן. לכל מתמחה שמופיע בטבלה הרוטציות מוחלפות בגרסה מהגיליון; ״מחלקה״, שלב א׳/ב׳ ומדעי יסוד לא נכנסים. הרוטציות בבורד כרגע: ${esc(D().rotSrc || 'העתק מ־' + ROT_SRC)}.`,
+    fields: [{ key: 'txt', label: 'הדביקו כאן', type: 'textarea', rows: 8, value: '', placeholder: 'Q3 2020  Q4 2020  …' }],
+    actions: [{ label: 'עדכון', primary: true, onClick: v => { const rows = parseProgramSheet(v.txt); if (!rows.length) { toast('לא נמצאה שורת רבעונים (Q1 2027 …) בטקסט שהודבק'); return false; } return applyRotations(rows); } }, CANCEL]
+  });
+}
+function editPosts(list, ded) {
+  const d = D(), ps = (list || postsOf(d)).map(p => ({ ...p }));
+  const fld = (i, k, label, extra) => ({ key: `${k}${i}`, label: i ? '' : label, ...extra });
+  const rows = ps.map((p, i) => ({ type: 'row', cls: 'row4', fields: [
+    fld(i, 'n', 'עמדה', { value: p.name || '' }),
+    fld(i, 'p', 'ביום (א׳–ה׳)', { type: 'number', value: p.per ?? 0, min: 0, step: 0.1 }),
+    fld(i, 'f', 'מתאריך (רשות)', { type: 'date', value: p.from || '' }),
+    fld(i, 't', 'עד תאריך (רשות)', { type: 'date', value: p.to || '' }) ] }));
+  const read = v => ps.map((p, i) => ({ id: p.id || uid(), name: v[`n${i}`] || '', per: Number.isFinite(v[`p${i}`]) ? Math.max(0, v[`p${i}`]) : 0, from: v[`f${i}`] || null, to: v[`t${i}`] || null, notes: p.notes || '' }));
+  openForm({
+    title: 'עמדות ביום', wide: true,
+    sub: 'כמה עמדות צריך לאייש ביום עבודה (א׳–ה׳), בלי קופ״ח – הוא בניכוי היומי. שורה עם תאריכים חלה רק בתקופה הזו, למשל חדר ניתוח נוסף מתאריך מסוים. מחיקת השם מוחקת את השורה.',
+    fields: [{ key: 'deduct', label: 'ניכוי יומי מהזמינים', type: 'number', value: ded ?? deductOf(d), min: 0, step: 0.5, hint: '4 = 3 אחרי תורנות + 1 בקופ״ח' }, ...rows],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => {
+          const out = read(v).filter(p => p.name);
+          if (!out.every(p => dateOk(p.from, p.name) && dateOk(p.to, p.name))) return false;
+          if (out.some(p => p.from && p.to && p.to < p.from)) { toast('יש שורה שבה ״עד תאריך״ לפני ״מתאריך״'); return false; }
+          commit(d => { d.posts = out; d.deduct = Number.isFinite(v.deduct) ? Math.max(0, v.deduct) : DEFAULT_DEDUCT; });
+        } },
+      CANCEL,
+      { label: '＋ עמדה', spacer: true, onClick: v => { const cur = read(v); cur.push({ id: uid(), name: '', per: 1, from: null, to: null, notes: '' }); setTimeout(() => editPosts(cur, v.deduct), 0); } },
+      { label: 'ברירת מחדל מהסידורים', onClick: () => askConfirm('עמדות – ברירת מחדל', 'להחזיר את העמדות לספירה מהסידורים השבועיים (9.4 ביום) ואת הניכוי ל־4?', 'החזרה', () => commit(d => { d.posts = defaultPosts(); d.deduct = DEFAULT_DEDUCT; }, 'העמדות הוחזרו לברירת המחדל')) }
+    ]
+  });
+}
 /* ---------- toolbar actions ---------- */
 const ACTIONS = {
   'add-cand': () => editCandidate(null, true),
@@ -1376,9 +1666,11 @@ const ACTIONS = {
       { key: 'prepA', label: 'יציאה לשלב א׳ (חודשים)', type: 'number', value: prepOf(D(), 'A'), min: 1, max: 12 },
       { key: 'prepB', label: 'יציאה לשלב ב׳ (חודשים)', type: 'number', value: prepOf(D(), 'B'), min: 1, max: 12 } ] },
       { key: 'availA', label: 'זמינות בחודשי ההכנה לשלב א׳ (0–1)', type: 'number', value: availAOf(D()), min: 0, max: 1, step: 0.05, hint: '0.7 = נספר/ת כ־70% מתקן בחודשים האלה' },
-      { type: 'info', html: '<b>שלב א׳:</b> בכל חודשי היציאה חוץ מהאחרון המתמחה זמין/ה חלקית, לפי הערך שלמעלה; החודש האחרון לפני הבחינה – מחוץ ללו״ז.<br><b>שלב ב׳:</b> מחוץ ללו״ז בכל התקופה.<br>תאריכי הבחינות משוערים (≈) – סוף הרבעון שמסומן ב״תוכנית התמחות״. אפשר לעדכן לכל מתמחה בלחיצה על הפס שלו.' }],
+      { type: 'info', html: '<b>שלב א׳:</b> בכל חודשי היציאה חוץ מהאחרון המתמחה זמין/ה חלקית, לפי הערך שלמעלה; החודש האחרון לפני הבחינה – מחוץ ללו״ז.<br><b>שלב ב׳:</b> מחוץ ללו״ז בכל התקופה.<br>תאריכי הבחינות משוערים (≈) – סוף הרבעון שמסומן ב״תוכנית התמחות״. אפשר לעדכן לכל מתמחה בלחיצה על הפס שלו.<br><b>רוטציות:</b> רוטציה במחלקה – זמין/ה; רוטציית חוץ (ט.נ, ״חוץ״, אלקטיב) – מחוץ למחלקה. מדעי יסוד לא נכנסים – הם חלק מהיציאה לשלב ב׳.' }],
     actions: [{ label: 'שמירה', primary: true, onClick: v => commit(d => { d.prepA = Math.max(1, v.prepA || 4); d.prepB = Math.max(1, v.prepB || 6); d.availA = Number.isFinite(v.availA) ? Math.min(1, Math.max(0, v.availA)) : 0.7; }) }, CANCEL]
   }),
+  'posts': () => editPosts(),
+  'rot-import': () => importRotations(),
   'undo': undo,
   'sel-prev': () => { const C = calc(); if (ui.sel > C.h0) { ui.sel--; render(); } },
   'sel-next': () => { const C = calc(); if (ui.sel < C.h1) { ui.sel++; render(); } },
@@ -1420,6 +1712,7 @@ $('#file').addEventListener('change', e => {
 $('#scn').addEventListener('change', e => { store.current = e.target.value; save(false); render(); });
 $('#hStart').addEventListener('change', e => { if (e.target.value) commit(d => { d.horizonStart = e.target.value; }); });
 $('#hLen').addEventListener('change', e => commit(d => { d.horizonMonths = +e.target.value; }));
+$('#showRot').addEventListener('change', e => { ui.showRot = e.target.checked; try { localStorage.setItem(STORE_KEY + '-rot', ui.showRot ? '1' : '0'); } catch (x) {} render(); });
 
 /* ---------- clicks ---------- */
 let suppressClick = false;
@@ -1432,6 +1725,7 @@ document.addEventListener('click', e => {
   if ((el = e.target.closest('[data-month]'))) { ui.sel = +el.dataset.month; render(); return; }
   if ((el = e.target.closest('[data-abs]'))) { const [aid, xid] = el.dataset.abs.split('|'); editAbsence(aid, xid); return; }
   if ((el = e.target.closest('[data-abs-type]'))) { toast(`גררו את "${absLabel({ type: el.dataset.absType })}" לשורה של מתמחה, לחודש שבו זה מתחיל`); return; }
+  if ((el = e.target.closest('[data-rot]'))) { const [aid, rid] = el.dataset.rot.split('|'); editRotation(aid, rid); return; }
   if ((el = e.target.closest('[data-occ]'))) { editAssignment(el.dataset.occ); return; }
   if ((el = e.target.closest('[data-vac]'))) { quickAssign(el.dataset.vac, +el.dataset.from); return; }
   if ((el = e.target.closest('[data-cool]'))) { editSlot(el.dataset.cool); return; }
