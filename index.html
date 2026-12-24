@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>בורד תקנים וקליטה להתמחות 2027</title>
+<meta name="claude:search" content="לוח תכנון תקנים וקליטת מתמחים לפי חודשים ותאריכים: שורה לכל תקן עם פסי זמן של מתמחים, צינון, חלונות פנויים, יציאה לשלבי בחינה והיעדרויות. גוררים מועמדים לחלון פנוי או לחילוף ראש בראש, ומונים מתחת ללוח מראים כמה מתמחים בתקן וכמה זמינים בכל חודש. דומה לתרשים גאנט או ללוח שיבוצים.">
+<style id="app-style">
+:root{
+  color-scheme: light;
+  --page:#f5f5f3; --surface:#ffffff; --surface-2:#f7f7f6;
+  --ink:#191919; --ink-2:#666666; --ink-3:#8c8c8c;
+  --grid:#ededed; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --res-fill:#e3e9f0; --res-ink:#1f2d3b; --res-end:#9fb1c5;
+  --other-fill:#ebe6dc; --other-ink:#4a4334;
+  --cool-bg:#fbf4e1; --cool-stripe:#f0dfb0; --cool-ink:#7a5c10;
+  --vac-bg:#eefaf0; --vac-edge:#0aac23; --vac-ink:#006c10;
+  --stA-bg:#ece8fc; --stA-edge:#b3a5f2; --stA-ink:#4a32b8;
+  --stB-bg:#d6ccfa; --stB-edge:#6a4ce2; --stB-ink:#33208f;
+  --away:#5b3fd0;
+  --abs-bg:#fde8f0; --abs-edge:#d6457f; --abs-ink:#8f1d4c;
+  --crit:#dc3c3d; --warn:#b77900; --good:#006c10;
+  --sel:#257de0; --sel-wash:rgba(37,125,224,.08);
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; --c8:#ec4647;
+  --lw:170px; --lane:34px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --surface-2:#212121;
+    --ink:#efefef; --ink-2:#9c9c9c; --ink-3:#7a7a7a;
+    --grid:#2a2a2a; --axis:#474747; --border:rgba(255,255,255,.10);
+    --res-fill:#263240; --res-ink:#dce6f1; --res-end:#4d6580;
+    --other-fill:#35302a; --other-ink:#e7ddc8;
+    --cool-bg:#2b2412; --cool-stripe:#463a16; --cool-ink:#f0c76a;
+    --vac-bg:#0f2417; --vac-edge:#0aac23; --vac-ink:#53c556;
+    --stA-bg:#2a2350; --stA-edge:#5b4bb0; --stA-ink:#cfc6fa;
+    --stB-bg:#3b2f78; --stB-edge:#9887ef; --stB-ink:#ece8ff;
+    --away:#a898f3;
+    --abs-bg:#3a1828; --abs-edge:#e24d8b; --abs-ink:#ffc2da;
+    --crit:#eb6263; --warn:#f2b445; --good:#53c556;
+    --sel:#338ced; --sel-wash:rgba(51,140,237,.12);
+    --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+  }
+}
+:root[data-theme=dark]{
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --surface-2:#212121;
+    --ink:#efefef; --ink-2:#9c9c9c; --ink-3:#7a7a7a;
+    --grid:#2a2a2a; --axis:#474747; --border:rgba(255,255,255,.10);
+    --res-fill:#263240; --res-ink:#dce6f1; --res-end:#4d6580;
+    --other-fill:#35302a; --other-ink:#e7ddc8;
+    --cool-bg:#2b2412; --cool-stripe:#463a16; --cool-ink:#f0c76a;
+    --vac-bg:#0f2417; --vac-edge:#0aac23; --vac-ink:#53c556;
+    --stA-bg:#2a2350; --stA-edge:#5b4bb0; --stA-ink:#cfc6fa;
+    --stB-bg:#3b2f78; --stB-edge:#9887ef; --stB-ink:#ece8ff;
+    --away:#a898f3;
+    --abs-bg:#3a1828; --abs-edge:#e24d8b; --abs-ink:#ffc2da;
+    --crit:#eb6263; --warn:#f2b445; --good:#53c556;
+    --sel:#338ced; --sel-wash:rgba(51,140,237,.12);
+    --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; --c8:#eb6263;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--ink);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--border);background:var(--surface);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap}
+button:hover{background:var(--surface-2)}
+button.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.danger{color:var(--crit)}
+select,input[type=month],input[type=date],input[type=text],input[type=number],textarea{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:5px 8px;font-size:13px}
+.muted{color:var(--ink-2)}
+.tiny{font-size:11px;color:var(--ink-3)}
+
+header.top{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+header h1{font-size:18px;margin:0;font-weight:700}
+header .sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-inline-start:auto}
+.toolbar label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-2)}
+.sep{width:1px;height:22px;background:var(--border);margin-inline:4px}
+.sync{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis;cursor:default}.sync:empty{display:none}.sync.ok{color:var(--good)}.sync.wait{color:var(--ink-2)}.sync.view{color:var(--warn)}.sync.bad{color:var(--crit)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px 20px 0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.kpi .l{font-size:12px;color:var(--ink-2)}
+.kpi .v{font-size:26px;font-weight:700;line-height:1.25;direction:ltr;text-align:right}
+.kpi .s{font-size:12px;color:var(--ink-2)}
+.kpi .s.warn{color:var(--warn)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14px 20px 28px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink-2)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:12px;border-radius:3px;display:inline-block}
+.sw.res{background:var(--res-fill)} .sw.other{background:var(--other-fill)}
+.sw.cool{background:repeating-linear-gradient(45deg,var(--cool-bg) 0 4px,var(--cool-stripe) 4px 6px)}
+.sw.vac{background:var(--vac-bg);border:1.5px dashed var(--vac-edge)}
+.sw.stA{background:var(--stA-bg);border:1px solid var(--stA-edge)}
+.sw.stA.half{background:color-mix(in srgb,var(--stA-bg) 45%,transparent);border-style:dashed}
+.sw.stB{background:var(--stB-bg);border:1px solid var(--stB-edge)}
+.sw.hire{background:linear-gradient(90deg,var(--c1) 0 25%,var(--c2) 25% 50%,var(--c3) 50% 75%,var(--c4) 75%)}
+.sw.repl{background:var(--c1);outline:1.5px dashed #fff;outline-offset:-3px}
+.sw.gone{background:repeating-linear-gradient(135deg,var(--res-fill) 0 4px,transparent 4px 7px);border:1px dashed var(--res-end)}
+.sw.abs{background:repeating-linear-gradient(135deg,var(--abs-bg) 0 4px,color-mix(in srgb,var(--abs-edge) 30%,var(--abs-bg)) 4px 6px);border:1px solid var(--abs-edge)}
+.legend .tools{margin-inline-start:auto;display:flex;gap:6px}
+
+.board{overflow:auto;max-height:calc(100vh - 200px);border-radius:0 0 12px 12px}
+.g{min-width:calc(var(--lw) + var(--n) * var(--cw))}
+.g-row{display:grid;grid-template-columns:var(--lw) 1fr}
+.g-label{position:sticky;inset-inline-start:0;z-index:6;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 10px;border-inline-end:1px solid var(--border);border-bottom:1px solid var(--grid);cursor:pointer;user-select:none;min-width:0}
+.g-label:hover{background:var(--surface-2)}
+.g-label .nmw{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.g-label .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-label .ls{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.badge{flex:0 0 auto;min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;background:var(--res-fill);color:var(--res-ink);padding:0 5px}
+.badge.other{background:var(--other-fill);color:var(--other-ink)}
+.badge.empty,.badge.hire{background:var(--vac-bg);color:var(--vac-ink)}
+.g-label.drop-target{box-shadow:inset 0 -3px 0 var(--sel)}
+.g-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--lanes,1),var(--lane));padding:3px 0;border-bottom:1px solid var(--grid);position:relative}
+.g-cell{grid-row:1/-1;border-inline-start:1px solid var(--grid);margin:-3px 0}
+.g-cell.yr{border-inline-start:1.5px solid var(--axis)}
+.g-cell.sel{background:var(--sel-wash)}
+.g-cell.ghost{z-index:5;background:color-mix(in srgb,var(--vac-edge) 22%,transparent);outline:2px solid var(--vac-edge);outline-offset:-2px;border-radius:6px}
+.g-cell.ghost.rep{background:color-mix(in srgb,var(--sel) 20%,transparent);outline-color:var(--sel)}
+.g-cell.ghost.absg{background:color-mix(in srgb,var(--abs-edge) 20%,transparent);outline-color:var(--abs-edge);border-radius:0}
+.g-row.drop-bad .g-track{background:color-mix(in srgb,var(--crit) 7%,transparent)}
+
+.g-head{position:sticky;z-index:8;background:var(--surface)}
+.g-years{top:0}
+.g-months{top:26px}
+.g-head .g-label,.g-foot .g-label{cursor:default;font-size:12px;color:var(--ink-2);font-weight:600;z-index:9}
+.g-head .g-label:hover,.g-foot .g-label:hover{background:var(--surface)}
+.g-head .g-label{min-height:26px}
+.g-head .g-track,.g-foot .g-track{grid-template-rows:auto;padding:0;min-height:26px}
+.g-year{grid-row:1;font-size:12px;font-weight:700;color:var(--ink-2);padding:5px 8px;border-inline-start:1.5px solid var(--axis)}
+.g-month{grid-row:1;border:0;border-inline-start:1px solid var(--grid);border-radius:0;background:transparent;font-size:12px;color:var(--ink-2);padding:4px 0}
+.g-month:hover{background:var(--sel-wash)}
+.g-month.sel{color:var(--sel);font-weight:700;box-shadow:inset 0 -2px 0 var(--sel);background:var(--sel-wash)}
+.g-month.yr{border-inline-start:1.5px solid var(--axis)}
+
+.bar{--h:28px;--gs:2px;--ge:2px;position:absolute;top:calc(3px + var(--L,0) * var(--lane) + (var(--lane) - var(--h)) / 2);height:var(--h);inset-inline-start:calc(var(--x,0) * 1% + var(--gs));width:max(3px,calc(var(--w,0) * 1% - var(--gs) - var(--ge)));border-radius:6px;display:flex;align-items:center;gap:5px;padding:0 8px;font-size:12.5px;z-index:2;min-width:0;cursor:pointer;overflow:hidden}
+.bar .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bar .tx b{font-weight:650}
+.bar .dt{opacity:.8;font-variant-numeric:tabular-nums}
+.bar.open-s{--gs:0px;border-start-start-radius:0;border-end-start-radius:0}
+.bar.open-e{--ge:0px;border-start-end-radius:0;border-end-end-radius:0}
+.bar.res{background:var(--res-fill);color:var(--res-ink)}
+.bar.res.ends{box-shadow:inset -3px 0 0 var(--res-end);justify-content:flex-end}
+.bar.other{background:var(--other-fill);color:var(--other-ink)}
+.bar.other.ends{justify-content:flex-end}
+.bar.est::before{content:"";position:absolute;inset-inline-end:-1px;top:2px;bottom:2px;border-inline-end:2px dashed currentColor;opacity:.55}
+.bar.cool{background:repeating-linear-gradient(45deg,var(--cool-bg) 0 6px,var(--cool-stripe) 6px 8px);color:var(--cool-ink);font-size:12px}
+.bar.vac{background:var(--vac-bg);border:1.5px dashed var(--vac-edge);color:var(--vac-ink);font-weight:600}
+.bar.vac:hover{background:color-mix(in srgb,var(--vac-edge) 16%,var(--vac-bg))}
+.bar.stage{--h:20px;--gs:3px;--ge:3px;z-index:3;border-radius:5px;font-size:11.5px;font-weight:600;padding:0 6px}
+.bar.stage.sA{background:var(--stA-bg);color:var(--stA-ink);border:1px solid var(--stA-edge)}
+.bar.stage.sB{background:var(--stB-bg);color:var(--stB-ink);border:1px solid var(--stB-edge)}
+.bar.stage.sA.half{background:color-mix(in srgb,var(--stA-bg) 45%,transparent);border-style:dashed;--ge:0px;border-start-end-radius:0;border-end-end-radius:0}
+.bar.stage.tail{--gs:0px;border-start-start-radius:0;border-end-start-radius:0}
+.bar.stage .ex{margin-inline-start:auto;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.bar.hire{background:var(--cc);color:var(--on,#fff);cursor:grab;box-shadow:0 0 0 2px var(--surface)}
+.bar.hire.repl{outline:1.5px dashed color-mix(in srgb,var(--on,#fff) 80%,transparent);outline-offset:-4px}
+.bar.hire .x{border:0;background:transparent;color:inherit;padding:0 2px;font-size:13px;opacity:.75;margin-inline-start:auto}
+.bar.hire .x:hover{opacity:1}
+.bar.conflict{outline:2px solid var(--crit)!important;outline-offset:-1px!important}
+.bar .warn-i{color:var(--crit);font-weight:700}
+.bar.hire .warn-i{color:inherit}
+.bar:hover{z-index:4}
+.bar.stage:hover{z-index:5}
+.h-end{position:absolute;inset-inline-end:0;top:0;bottom:0;width:12px;cursor:ew-resize;z-index:4}
+.h-end::after{content:"";position:absolute;inset-inline-end:3px;top:7px;bottom:7px;width:3px;border-radius:2px;background:currentColor;opacity:0;transition:opacity .15s}
+.bar:hover .h-end::after{opacity:.5}
+body.dragging .bar.vac{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{background:color-mix(in srgb,var(--vac-edge) 24%,var(--vac-bg))}}
+body.resizing,body.resizing *{cursor:ew-resize!important;user-select:none}
+
+.g-foot{position:sticky;z-index:7;background:var(--surface)}
+.g-foot .g-label,.g-foot .g-track{min-height:24px}
+.g-foot.f1 .g-label,.g-foot.f1 .g-track{border-top:1px solid var(--axis)}
+.g-foot.f1{bottom:120px}.g-foot.f2{bottom:96px}.g-foot.f3{bottom:72px}.g-foot.f4{bottom:48px}.g-foot.f5{bottom:24px}.g-foot.f6{bottom:0}
+.g-count.absn{color:var(--abs-ink)}
+.g-count{direction:ltr;grid-row:1;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;border-inline-start:1px solid var(--grid);font-weight:600}
+.g-count.zero{color:var(--ink-3);font-weight:400}
+.g-count.down{color:var(--warn)}
+.g-count.up{color:var(--good)}
+.g-count.away{color:var(--away)}
+.g-count.avail{font-weight:800}
+.g-count.sel{background:var(--sel-wash)}
+.g.narrow .g-month,.g.narrow .g-count{font-size:11px}.g.narrow .g-year{padding:5px 4px}
+
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:70px;max-height:calc(100vh - 84px);overflow:auto}
+.panel{padding:12px 14px}
+.panel h3{margin:0;font-size:14px}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ph .muted{font-size:12px}
+.ph button{margin-inline-start:auto;padding:3px 9px}
+.pool{display:flex;flex-direction:column;gap:7px;min-height:40px;border-radius:10px;padding:2px}
+.pool.drop-zone{outline:2px dashed var(--sel);outline-offset:3px}
+.cand{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--border);border-inline-start:5px solid var(--cc);border-radius:10px;background:var(--surface);cursor:grab;user-select:none}
+.cand:hover{background:var(--surface-2)}
+.cand.over{box-shadow:0 -3px 0 var(--sel)}
+.cand .rank{font-size:11px;font-weight:700;color:var(--ink-2);min-width:14px;text-align:center}
+.cand .ci{display:flex;flex-direction:column;min-width:0;flex:1}
+.cand .ci b{font-size:14px}
+.cand .ci small{font-size:11.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;margin-top:2px}
+.st.ok{color:var(--good)} .st.wait{color:var(--warn)} .st.bad{color:var(--crit)} .st.rep{color:var(--sel)}
+.drop-hint{font-size:11.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.cand .cn{display:flex;align-items:baseline;gap:6px}
+.stars{font-size:11px;color:var(--warn);letter-spacing:-1px}
+.abs-pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink-2)}
+.abs-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:1px dashed var(--abs-edge);background:var(--abs-bg);color:var(--abs-ink);font-weight:600;cursor:grab;user-select:none}
+.abs-chip:hover{border-style:solid}
+.bar.abs{--h:18px;--gs:3px;--ge:3px;z-index:4;border-radius:5px;font-size:11px;font-weight:650;padding:0 6px;color:var(--abs-ink);border:1px solid var(--abs-edge);background:repeating-linear-gradient(135deg,var(--abs-bg) 0 6px,color-mix(in srgb,var(--abs-edge) 22%,var(--abs-bg)) 6px 8px);cursor:grab}
+.bar.abs:hover{z-index:6}
+.bar.ext{--h:22px;z-index:3;background:color-mix(in srgb,var(--surface) 55%,transparent);border:1.5px dashed var(--res-end);color:var(--res-ink);font-size:11px;font-weight:700;justify-content:center;padding:0 2px}
+.bar.gone{--h:20px;opacity:.55;background:repeating-linear-gradient(135deg,var(--res-fill) 0 5px,transparent 5px 9px);color:var(--res-ink);border:1px dashed var(--res-end);font-size:11.5px}
+.bar.gone.other{background:repeating-linear-gradient(135deg,var(--other-fill) 0 5px,transparent 5px 9px);color:var(--other-ink)}
+.bar.gone:hover{opacity:.9}
+.bar.hire.swap{outline:1.5px dashed color-mix(in srgb,var(--on,#fff) 80%,transparent);outline-offset:-4px}
+.g-row.drop-abs .g-track{background:color-mix(in srgb,var(--abs-edge) 8%,transparent)}
+
+.snap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
+.snap-grid div{background:var(--surface-2);border-radius:8px;padding:6px 2px;text-align:center}
+.snap-grid b{display:block;font-size:19px;direction:ltr}
+.snap-grid span{font-size:10.5px;color:var(--ink-2)}
+.snap-grid .aw b{color:var(--away)}
+.snap-grid .ab b{color:var(--abs-ink)}
+.snap-nav{display:flex;gap:4px;margin-inline-start:auto}
+.snap-nav button{padding:2px 8px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.list li{display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.list .ico{flex:0 0 18px;text-align:center;font-weight:700}
+.list small{color:var(--ink-2);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:3px;border:1px solid var(--border)}
+.pill .d{width:8px;height:8px;border-radius:4px;background:var(--cc)}
+.pill.wait{color:var(--warn)}
+.ico.good{color:var(--good)} .ico.warn{color:var(--warn)} .ico.bad{color:var(--crit)} .ico.info{color:var(--sel)} .ico.away{color:var(--away)}
+.snap-lines{font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.snap-lines b{font-weight:600}
+.sec-t{font-size:11.5px;font-weight:700;color:var(--ink-3);margin:6px 0 -2px}
+
+dialog{border:1px solid var(--border);border-radius:14px;padding:0;background:var(--surface);color:var(--ink);width:min(460px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+.frm{padding:16px 18px;display:flex;flex-direction:column;gap:10px;max-height:86vh;overflow:auto}
+.frm h3{margin:0;font-size:16px}
+.frm p{margin:0;font-size:12.5px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-2)}
+.fld input,.fld textarea,.fld select{color:var(--ink);font-size:14px}
+.fld small{color:var(--ink-3);font-size:11.5px}
+.fld.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.fld.info{color:var(--ink);font-size:13px;background:var(--surface-2);padding:8px 10px;border-radius:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.acts .grow{flex:1}
+
+#tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:4px 8px;border-radius:6px;display:none;white-space:nowrap}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+
+@media (max-width:1150px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+@media print{
+  @page{size:A3 landscape;margin:8mm}
+  header .toolbar,.sync,.legend .tools,.abs-pal,.h-end,.bar .x,.ph button,.drop-hint,.snap-nav{display:none!important}
+  header.top,.g-head,.g-foot,.g-label{position:static}
+  body{background:#fff}
+  .board,.side{max-height:none;overflow:visible}
+  .layout{grid-template-columns:1fr}
+  .side{position:static;flex-direction:row;flex-wrap:wrap}
+  .side .card{flex:1 1 300px;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div>
+    <h1>בורד תקנים וקליטה להתמחות</h1>
+    <div class="sub">גררו מועמד לחלון ירוק (תקן פנוי) או על פס של מתמחה (חילוף ראש בראש) · גררו היעדרות לשורה של מתמחה · לחצו על פס לעריכה ולתאריכים מדויקים · גררו קצה פס לשינוי סיום · Ctrl+Z לביטול</div>
+  </div>
+  <div class="toolbar">
+    <span class="sync" id="sync" aria-live="polite"></span>
+    <label>תרחיש <select id="scn"></select></label>
+    <button data-act="dup" title="יצירת עותק של התרחיש הנוכחי לבדיקת 'מה אם'">שכפל</button>
+    <button data-act="ren">שנה שם</button>
+    <button data-act="delscn">מחק</button>
+    <span class="sep"></span>
+    <label>אופק מ־ <input type="month" id="hStart"></label>
+    <label>למשך <select id="hLen" aria-label="אורך האופק בשנים"></select></label>
+    <button data-act="settings" title="משכי יציאה לשלב א׳ / ב׳">⚙ הגדרות</button>
+    <span class="sep"></span>
+    <button data-act="undo" title="Ctrl+Z">↶ בטל</button>
+    <button data-act="export" title="שמירת כל התרחישים לקובץ JSON">ייצוא</button>
+    <button data-act="import">ייבוא</button>
+    <button data-act="print">הדפסה</button>
+    <button data-act="reset" class="danger">איפוס</button>
+  </div>
+</header>
+<section class="kpis" id="kpis"></section>
+<div class="layout" id="layout">
+  <main class="card">
+    <div class="legend">
+      <span class="lg"><span class="sw res"></span>מתמחה</span>
+      <span class="lg"><span class="sw stA half"></span>שלב א׳ – חצי מתמחה</span><span class="lg"><span class="sw stA"></span>שלב א׳ – חודש אחרון בחוץ</span>
+      <span class="lg"><span class="sw stB"></span>שלב ב׳ – בחוץ</span>
+      <span class="lg"><span class="sw other"></span>מאויש ע״י לא־מתמחה</span>
+      <span class="lg"><span class="sw cool"></span>צינון</span>
+      <span class="lg"><span class="sw vac"></span>פנוי לקליטה</span>
+      <span class="lg"><span class="sw hire"></span>מועמד בתקן פנוי</span>
+      <span class="lg"><span class="sw repl"></span>חילוף ראש בראש</span>
+      <span class="lg"><span class="sw gone"></span>הוחלף (לא נספר)</span>
+      <span class="lg"><span class="sw abs"></span>היעדרות</span>
+      <span class="lg"><b style="color:var(--crit)">⚠</b>התנגשות</span>
+      <span class="tools"><button data-act="add-slot" style="padding:3px 9px">＋ תקן</button></span>
+    </div>
+    <div class="abs-pal" id="absPal"></div>
+    <div class="board" id="board"></div>
+  </main>
+  <aside class="side">
+    <section class="card panel" id="poolPanel"></section>
+    <section class="card panel" id="snapPanel"></section>
+    <section class="card panel" id="insPanel"></section>
+  </aside>
+</div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden="">
+<div id="tip"></div>
+<div id="toast"></div>
+<script id="board-data" type="application/json">{"v":6,"savedAt":"2026-12-20T07:27:44.976Z","store":{"current":"תרחיש בסיס","scenarios":{"תרחיש בסיס":{"v":6,"horizonStart":"2027-01","horizonMonths":24,"prepA":4,"prepB":6,"slots":[{"id":"1lzfaw7x","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"jyxshb0v","kind":"resident","name":"עמרי","full":"עמרי אשכנזי","began":null,"start":null,"end":null,"estimated":false,"notes":"סיים סטאז׳ 09/26 · לא מופיע עדיין בתוכנית ההתמחות","stages":[],"absences":[]}]},{"id":"sozj16p5","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"xif9mc68","kind":"resident","name":"צדוק","full":"צדוק יונה","began":"2026-10-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"2exw19eo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"h83kj7cp","kind":"resident","name":"בן","full":"בן גולדשטיין","began":"2026-08-01","start":null,"end":null,"estimated":false,"notes":"","stages":[],"absences":[]}]},{"id":"5lwanswt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"emgtxfsl","kind":"resident","name":"גל","full":"גל פרומרמן","began":"2026-02-01","start":null,"end":"2032-01-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2031-03-31","est":true}],"absences":[]}]},{"id":"3mf6hb1n","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t9bljwqq","kind":"resident","name":"איתי","full":"איתי רון","began":"2025-11-01","start":null,"end":"2031-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2029-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"5s3hjso6","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"rb5bybnf","kind":"resident","name":"עדי","full":"עדי שלום","began":"2025-07-01","start":null,"end":"2031-06-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-12-31","est":true}],"absences":[]}]},{"id":"r5w8u2ni","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"8b1wlio7","kind":"resident","name":"הייניג","full":"עופר הייניג","began":"2025-02-01","start":null,"end":"2031-01-31","estimated":false,"notes":"מדעי יסוד 12/26–05/27","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true}],"absences":[{"id":"6yej8j73","type":"sci","from":"2027-01-01","to":"2027-06-30","extend":false,"notes":""}]}]},{"id":"g2qdp0ze","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"03p90jjh","kind":"resident","name":"ותד","full":"מוחמד ותד","began":"2025-01-01","start":null,"end":"2030-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2028-06-30","est":true},{"type":"B","exam":"2030-03-31","est":true}],"absences":[]}]},{"id":"ttp0y4wo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"6d9x8wx9","kind":"resident","name":"נעם","full":"נעם נגל","began":"2024-01-01","start":null,"end":"2029-12-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"u3dyxhev","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"9834zk0o","kind":"resident","name":"דור","full":"דור גלבוע","began":"2023-12-01","start":null,"end":"2029-10-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"vpkrqljl","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"t3f59cpq","kind":"resident","name":"מיכל","full":"מיכל סעידיאן","began":"2023-10-13","start":null,"end":"2029-04-12","estimated":true,"notes":"לבדוק דחייה בהתאם למשך חופשת הלידה","stages":[{"type":"A","exam":"2027-06-08","est":false},{"type":"B","exam":"2028-11-30","est":false}],"absences":[{"id":"h7c1ei8u","type":"mat","from":"2027-01-01","to":"2027-05-08","extend":true,"notes":""}]}]},{"id":"qr1gn6vt","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"vw85gq5e","kind":"resident","name":"יונתן","full":"יונתן אדר","began":"2023-10-01","start":null,"end":"2029-09-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2029-03-31","est":true}],"absences":[]}]},{"id":"q0oi2g00","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fnnmunmq","kind":"resident","name":"שלבי","full":"מוחמד שלבי","began":"2023-06-01","start":null,"end":"2029-05-31","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"8hn5zfgo","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"3ue8fkpr","kind":"resident","name":"יואב","full":"יואב קומאי","began":"2023-05-01","start":null,"end":"2029-04-30","estimated":false,"notes":"","stages":[{"type":"A","exam":"2026-06-30","est":true},{"type":"B","exam":"2028-11-30","est":false}],"absences":[]}]},{"id":"rjrx0zgj","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"tncal0li","kind":"resident","name":"אילן","full":"אילן מיצ׳ניק","began":"2022-11-01","start":null,"end":"2028-11-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"5b8nm9if","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"fdm7qz8l","kind":"resident","name":"נג׳יב","full":"נג׳יב שקר","began":"2022-10-01","start":null,"end":"2028-10-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2025-06-30","est":true},{"type":"B","exam":"2027-11-30","est":false}],"absences":[]}]},{"id":"n8dff4j7","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"p750zqn0","kind":"resident","name":"בן סירה","full":"יובל בן סירה","began":"2022-04-01","start":null,"end":"2028-04-01","estimated":false,"notes":"","stages":[{"type":"A","exam":"2024-09-30","est":true},{"type":"B","exam":"2027-03-24","est":false}],"absences":[]}]},{"id":"cgcds3id","name":"","cooling":3,"openFrom":null,"assignments":[{"id":"n2tjudgf","kind":"resident","name":"סלאח","full":"סלאח חטיב","began":"2021-03-01","start":null,"end":"2027-02-28","estimated":false,"notes":"פברואר 2027 – חודש אחרון","stages":[{"type":"A","exam":"2024-06-30","est":true},{"type":"B","exam":"2026-03-31","est":true}],"absences":[]}]},{"id":"ea9wbjku","name":"תקן עיסא","cooling":3,"openFrom":null,"assignments":[{"id":"rr5tmu84","kind":"other","name":"עיסא","full":"אחמד עיסא","began":"2020-08-01","start":null,"end":"2027-06-30","estimated":true,"notes":"סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)","stages":[],"absences":[]}]}],"candidates":[{"id":"jt0dkx25","name":"דני","full":"דניאל ברומשטיין","rating":5,"availableFrom":"2027-04-01","target":"2027-04-01","notes":"עוזר רופא בשמיר · מעורב במחקר · סטאז׳ שמיר עד 31.3.27 · אלקטיב 11/26","colorIdx":0},{"id":"4dastlj9","name":"טופיק","full":"טאופיק סרסור","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"תורן חוץ בבילינסון · מעורב במחקר · סטאז׳ בילינסון עד 04/26 · אלקטיב 03/26","colorIdx":1},{"id":"rxhmky0c","name":"נתן","full":"נתן שם טוב","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 09/26 · אלקטיב 09/26","colorIdx":2},{"id":"4b5w24l8","name":"אלון","full":"אלון ברנע","rating":4,"availableFrom":null,"target":"2027-04-01","notes":"סטאז׳ איכילוב עד 11/26 · אלקטיב 10/26","colorIdx":3}]}}},"site":"github-pages"}</script>
+<script>
+'use strict';
+/* ---------- constants & helpers ---------- */
+const STORE_KEY = 'hotc-staffing-board-v1';
+const DATA_VERSION = 6;
+const TITLE = 'בורד תקנים וקליטה להתמחות 2027';
+const MONTHS   = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const MONTHS_S = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+const STAGE_NAME = { A: 'שלב א׳', B: 'שלב ב׳' };
+/* order as given: newest → most senior */
+const RESIDENTS = ['עמרי','צדוק','בן','גל','איתי','עדי','הייניג','ותד','נעם','דור','מיכל','יונתן','שלבי','יואב','אילן','נג׳יב','בן סירה','סלאח'];
+/* from "תוכנית התמחות" (tab "מעודכן 26.5.26"): exact start / end dates as written there.
+   A / B = month that ends the quarter marked "שלב א" / "שלב ב" – the exam date is estimated as its last day. */
+const PROGRAM = {
+  'סלאח':    { full: 'סלאח חטיב',     began: '2021-03-01', end: '2027-02-28', A: '2024-06', B: '2026-03' },
+  'בן סירה': { full: 'יובל בן סירה',  began: '2022-04-01', end: '2028-04-01', A: '2024-09', B: '2027-03' },
+  'נג׳יב':   { full: 'נג׳יב שקר',     began: '2022-10-01', end: '2028-10-01', A: '2025-06', B: '2027-12' },
+  'אילן':    { full: 'אילן מיצ׳ניק',  began: '2022-11-01', end: '2028-11-01', A: '2025-06', B: '2027-12' },
+  'יואב':    { full: 'יואב קומאי',    began: '2023-05-01', end: '2029-04-30', A: '2026-06', B: '2028-12' },
+  'שלבי':    { full: 'מוחמד שלבי',    began: '2023-06-01', end: '2029-05-31', A: '2026-06', B: '2028-12' },
+  'יונתן':   { full: 'יונתן אדר',     began: '2023-10-01', end: '2029-09-30', A: '2026-06', B: '2029-03' },
+  'מיכל':    { full: 'מיכל סעידיאן',  began: '2023-10-13', end: '2029-04-12', A: '2027-06', B: '2028-12', est: true, note: 'לבדוק דחייה בהתאם למשך חופשת הלידה' },
+  'דור':     { full: 'דור גלבוע',     began: '2023-12-01', end: '2029-10-31', A: '2027-06', B: '2029-03' },
+  'נעם':     { full: 'נעם נגל',       began: '2024-01-01', end: '2029-12-31', A: '2027-06', B: '2029-03' },
+  'ותד':     { full: 'מוחמד ותד',     began: '2025-01-01', end: '2031-12-31', A: '2028-06', B: '2030-03' },
+  'הייניג':  { full: 'עופר הייניג',   began: '2025-02-01', end: '2031-01-31', A: '2028-06', B: '2030-03', note: 'מדעי יסוד 12/26–05/27' },
+  'עדי':     { full: 'עדי שלום',      began: '2025-07-01', end: '2031-06-30', A: '2028-06', B: '2030-12' },
+  'איתי':    { full: 'איתי רון',      began: '2025-11-01', end: '2031-11-01', A: '2029-06', B: '2030-12' },
+  'גל':      { full: 'גל פרומרמן',    began: '2026-02-01', end: '2032-01-31', A: '2029-06', B: '2031-03' },
+  'בן':      { full: 'בן גולדשטיין',  began: '2026-08-01' },
+  'צדוק':    { full: 'צדוק יונה',     began: '2026-10-01' },
+  'עמרי':    { full: 'עמרי אשכנזי',   note: 'סיים סטאז׳ 09/26 · לא מופיע עדיין בתוכנית ההתמחות' }
+};
+/* from "מעקב מועמדים להתמחות" (no ID / phone / email kept here) */
+const CANDIDATES = [
+  { name: 'דני',   full: 'דניאל ברומשטיין', rating: 5, availableFrom: '2027-04-01', target: '2027-04-01', notes: 'עוזר רופא בשמיר · מעורב במחקר · סטאז׳ שמיר עד 31.3.27 · אלקטיב 11/26' },
+  { name: 'טופיק', full: 'טאופיק סרסור',    rating: 4, availableFrom: null,         target: '2027-04-01', notes: 'תורן חוץ בבילינסון · מעורב במחקר · סטאז׳ בילינסון עד 04/26 · אלקטיב 03/26' },
+  { name: 'נתן',   full: 'נתן שם טוב',      rating: 4, availableFrom: null,         target: '2027-04-01', notes: 'סטאז׳ איכילוב עד 09/26 · אלקטיב 09/26' },
+  { name: 'אלון',  full: 'אלון ברנע',       rating: 4, availableFrom: null,         target: '2027-04-01', notes: 'סטאז׳ איכילוב עד 11/26 · אלקטיב 10/26' }
+];
+function buildCandidates() { return CANDIDATES.map((c, i) => ({ id: uid(), ...c, colorIdx: i })); }
+/* things that take someone out of the department schedule. dur = default months when dropped;
+   extend = residency end moves later by the absence length (default for that type, editable per absence) */
+const ABS_TYPES = {
+  vac:  { label: 'חופשה',              dur: 1, extend: false },
+  mat:  { label: 'הריון / חופשת לידה', dur: 4, extend: true },
+  mil:  { label: 'מילואים',            dur: 1, extend: false },
+  sick: { label: 'מחלה',               dur: 1, extend: false },
+  sci:  { label: 'מחקר / מדעי יסוד',   dur: 6, extend: false },
+  rot:  { label: 'רוטציה חיצונית',     dur: 3, extend: false },
+  oth:  { label: 'אחר',                dur: 1, extend: false }
+};
+const absLabel = x => (ABS_TYPES[x.type] || ABS_TYPES.oth).label;
+const HORIZONS = [1, 2, 3, 4, 5, 6];
+const yearsLabel = y => y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : `${y} שנים`;
+const N_COLORS = 8;
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const pad = n => String(n).padStart(2, '0');
+/* month index = year*12 + month-1 (the board's columns) */
+const toIdx = s => { if (!s) return null; const [y, m] = String(s).split('-').map(Number); return (y && m) ? y * 12 + m - 1 : null; };
+const toStr = i => (i == null || !isFinite(i)) ? null : `${Math.floor(i / 12)}-${pad(i % 12 + 1)}`;
+const fmt  = i => `${pad(i % 12 + 1)}/${pad(Math.floor(i / 12) % 100)}`;
+const fmtL = i => `${MONTHS[i % 12]} ${Math.floor(i / 12)}`;
+/* exact dates ('YYYY-MM-DD'). Time t is measured in months: the start of day d of a month is y*12+m-1+(d-1)/days */
+const DIM = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const dParts = s => { const p = String(s || '').split('-').map(Number); return p[0] && p[1] ? { y: p[0], m: p[1], d: p[2] || 0 } : null; };
+const lastDayOf = s => { const p = dParts(s); return p ? `${p.y}-${pad(p.m)}-${pad(DIM(p.y, p.m))}` : null; };
+const monthStartD = i => `${Math.floor(i / 12)}-${pad(i % 12 + 1)}-01`;
+const monthEndD = i => lastDayOf(toStr(i));
+const tS = s => { const p = dParts(s); return p ? p.y * 12 + p.m - 1 + ((p.d || 1) - 1) / DIM(p.y, p.m) : null; };
+const tE = s => { const p = dParts(s); if (!p) return null; const dd = DIM(p.y, p.m); return p.y * 12 + p.m - 1 + (p.d || dd) / dd; };
+const dOfT = t => { const mi = Math.floor(t + 1e-9), y = Math.floor(mi / 12), m = mi % 12 + 1, dd = DIM(y, m); return `${y}-${pad(m)}-${pad(Math.min(dd, Math.floor((t - mi) * dd + 1e-6) + 1))}`; };
+const ymd = s => { const p = dParts(s); return [p.y, p.m - 1, p.d || 1]; };
+const addDaysD = (s, k) => { const dt = new Date(Date.UTC(...ymd(s)) + k * 864e5); return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`; };
+const addMonthsD = (s, k) => { const p = dParts(s), mi = p.y * 12 + p.m - 1 + k, y = Math.floor(mi / 12), m = mi % 12 + 1, eom = p.d && p.d === DIM(p.y, p.m); return `${y}-${pad(m)}-${pad(eom ? DIM(y, m) : Math.min(p.d || 1, DIM(y, m)))}`; };
+const daysBetween = (a, b) => Math.round((Date.UTC(...ymd(b)) - Date.UTC(...ymd(a))) / 864e5);
+const fmtD = s => { const p = dParts(s); return p ? `${p.d || 1}.${p.m}.${pad(p.y % 100)}` : ''; };
+const fmtT = t => isFinite(t) ? fmtD(dOfT(t)) : '';            // a start time
+const fmtE = t => isFinite(t) ? fmtD(dOfT(t - 1e-6)) : '';     // an end time (shows the last day)
+const fmtN = x => { const r = Math.round(x * 2) / 2; return Number.isInteger(r) ? String(r) : `${Math.floor(r)}½`; };
+const fmt1 = x => String(Math.round(x * 10) / 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const candColor = c => `--cc:var(--c${(c.colorIdx % N_COLORS) + 1});--on:${(c.colorIdx % N_COLORS) === 3 ? '#0b0b0b' : '#ffffff'}`;
+
+/* ---------- default data & migration ---------- */
+function programStages(p) {
+  const st = [];
+  if (p && p.A) st.push({ type: 'A', exam: lastDayOf(p.A), est: true });
+  if (p && p.B) st.push({ type: 'B', exam: lastDayOf(p.B), est: true });
+  return st;
+}
+function residentAssignment(n) {
+  const p = PROGRAM[n] || {};
+  return { id: uid(), kind: 'resident', name: n, full: p.full || '', began: p.began || null, start: null,
+    end: p.end || null, estimated: !!p.est,
+    notes: n === 'סלאח' ? 'פברואר 2027 – חודש אחרון' : (p.note || ''), stages: programStages(p), absences: [] };
+}
+function defaultScenario() {
+  const slots = RESIDENTS.map(n => ({ id: uid(), name: '', cooling: 3, openFrom: null, assignments: [residentAssignment(n)] }));
+  slots.push({ id: uid(), name: 'תקן עיסא', cooling: 3, openFrom: null,
+    assignments: [{ id: uid(), kind: 'other', name: 'עיסא', full: 'אחמד עיסא', began: '2020-08-01', start: null, end: '2027-06-30', estimated: true,
+      notes: 'סיים התמחות 1.12.26 · יוני 2027 – חודש אחרון בתקן (משוער)', stages: [], absences: [] }] });
+  return { v: DATA_VERSION, horizonStart: '2027-01', horizonMonths: 24, prepA: 4, prepB: 6, slots, candidates: buildCandidates() };
+}
+function migrate(st) {
+  Object.values(st.scenarios).forEach(sc => {
+    if ((sc.v || 1) < 2) migrateV2(sc);
+    if (sc.v < 3) migrateV3(sc);
+    if (sc.v < 4) migrateV4(sc);
+    if (sc.v < 5) migrateV5(sc);
+    if (sc.v < 6) migrateV6(sc);
+  });
+  return st;
+}
+function migrateV6(sc) {
+  // months → exact dates (start-type fields → 1st of the month, end-type fields → last day), exact program dates,
+  // horizon in whole years
+  const OLD_END = { 'בן סירה': '2028-03', 'נג׳יב': '2028-09', 'אילן': '2028-10', 'איתי': '2031-10' };
+  const isM = s => typeof s === 'string' && /^\d{4}-\d{2}$/.test(s);
+  const first = s => isM(s) ? s + '-01' : (s || null), last = s => isM(s) ? lastDayOf(s) : (s || null);
+  sc.slots.forEach(s => {
+    s.openFrom = first(s.openFrom);
+    s.assignments.forEach(a => {
+      const p = a.kind === 'resident' ? PROGRAM[a.name] : null;
+      if (p && p.began && isM(a.began) && a.began === p.began.slice(0, 7)) a.began = p.began;
+      if (p && p.end && isM(a.end) && (a.end === p.end.slice(0, 7) || a.end === OLD_END[a.name])) a.end = p.end;
+      if (a.kind === 'resident' && a.name === 'מיכל' && /^סיום 12\.4\.29/.test(a.notes || '')) a.notes = PROGRAM['מיכל'].note;
+      a.began = first(a.began); a.start = first(a.start); a.end = last(a.end);
+      (a.stages || []).forEach(x => { x.exam = last(x.exam); });
+      if (!Array.isArray(a.absences)) a.absences = [];
+      a.absences.forEach(x => { x.from = first(x.from); x.to = last(x.to || x.from); });
+    });
+  });
+  sc.candidates.forEach(c => { c.availableFrom = first(c.availableFrom); c.target = first(c.target); });
+  sc.horizonMonths = Math.min(72, Math.max(12, Math.ceil((+sc.horizonMonths || 24) / 12) * 12));
+  sc.v = 6;
+}
+function migrateV5(sc) {
+  // user (2026-12-09): Heinig's basic-science period does not take him off the schedule – drop the absence v4 added for it
+  sc.slots.forEach(s => s.assignments.forEach(a => {
+    if (Array.isArray(a.absences)) a.absences = a.absences.filter(x => !(x.type === 'sci' && x.notes === 'מתוך תוכנית ההתמחות'));
+  }));
+  sc.v = 5;
+}
+function migrateV4(sc) {
+  // electives "watch list" removed; replacements become head-to-head swaps; absences added
+  const hired = new Set(sc.slots.flatMap(s => s.assignments.filter(a => a.kind === 'hire').map(a => a.candidateId)));
+  sc.candidates = sc.candidates.filter(c => !c.watch || hired.has(c.id));
+  sc.candidates.forEach(c => { delete c.watch; });
+  sc.slots.forEach(s => s.assignments.forEach(a => { if (!Array.isArray(a.absences)) a.absences = []; }));
+  sc.v = 4;
+}
+function migrateV3(sc) {
+  sc.slots.forEach(s => s.assignments.forEach(a => {
+    const p = PROGRAM[a.name];
+    if (a.kind === 'resident' && p) { if (!a.full) a.full = p.full; if (!a.notes && p.note) a.notes = p.note; }
+  }));
+  const oldNotes = ['', 'אלקטיביסט ספטמבר 2026', 'תורן חוץ'];
+  CANDIDATES.forEach(src => {
+    const c = sc.candidates.find(x => x.name === src.name);
+    if (!c) return;
+    if (!c.full || /^[A-Za-z]/.test(c.full)) c.full = src.full;
+    if (c.rating == null) c.rating = src.rating;
+    if (!c.availableFrom && src.availableFrom) c.availableFrom = src.availableFrom;
+    if (!c.target) c.target = src.target;
+    if (oldNotes.includes(c.notes || '')) c.notes = src.notes;
+  });
+  sc.v = 3;
+}
+function migrateV2(sc) {
+  sc.slots.forEach(s => s.assignments.forEach(a => {
+    if (a.kind === 'other' && a.name === 'עיסא' && !a.full) { a.full = 'אחמד עיסא'; a.began = '2020-08'; }
+    if (a.kind !== 'resident') return;
+    const p = PROGRAM[a.name]; if (!p) { a.stages = a.stages || []; return; }
+    if (!a.full) a.full = p.full;
+    if (!a.began) a.began = p.began;
+    if (!a.end && p.end) { a.end = p.end; a.estimated = !!p.est; }
+    if (p.note && !a.notes) a.notes = p.note;
+    if (!a.stages) a.stages = programStages(p);
+  }));
+  if (+sc.horizonMonths === 12) sc.horizonMonths = 24;
+  if (sc.prepA == null) sc.prepA = 4;
+  if (sc.prepB == null) sc.prepB = 6;
+  sc.v = 2;
+}
+
+/* ---------- store, persistence, undo, autosave ---------- */
+/* The same file runs two ways: opened locally (file://) it autosaves in this browser;
+   published as a claude.ai link it autosaves into the page itself, so everyone with the link sees the latest board. */
+const APP_SRC = document.currentScript ? document.currentScript.textContent : '';
+const SKELETON = ['top', 'kpis', 'layout', 'dlg', 'file', 'tip', 'toast'].map(id => { const el = document.getElementById(id); return el ? el.outerHTML : ''; }).join('\n');
+const STYLE_SRC = (document.getElementById('app-style') || {}).textContent || '';
+const SEARCH_META = (document.querySelector('meta[name="claude:search"]') || {}).content || '';
+const IN_ARTIFACT = false;   /* GitHub Pages copy: a read-only snapshot of the shared board */
+const STATIC_SITE = true;
+/* never publish a page that could not be rebuilt completely */
+const CAN_BUILD = APP_SRC.length > 20000 && STYLE_SRC.length > 5000 && /id="layout"/.test(SKELETON) && /id="top"/.test(SKELETON) && /id="dlg"/.test(SKELETON);
+const EMB = (() => { try { const t = ((document.getElementById('board-data') || {}).textContent || '').trim(); const p = t ? JSON.parse(t) : null; return p && p.store && p.store.scenarios ? p : null; } catch (e) { return null; } })();
+const UI_KEEP = (() => { try { const u = JSON.parse(sessionStorage.getItem('hotc-ui') || 'null'); sessionStorage.removeItem('hotc-ui'); return u && Date.now() - u.at < 120000 ? u : null; } catch (e) { return null; } })();
+let store = load();
+let undoStack = (UI_KEEP && Array.isArray(UI_KEEP.undo)) ? UI_KEEP.undo : [];
+const ui = { sel: UI_KEEP && UI_KEEP.sel != null ? UI_KEEP.sel : null };
+function load() {
+  let s = null;
+  if (!IN_ARTIFACT && !STATIC_SITE) { try { const x = JSON.parse(localStorage.getItem(STORE_KEY)); if (x && x.scenarios && x.current && x.scenarios[x.current]) s = x; } catch (e) {} }
+  if (!s && EMB) s = JSON.parse(JSON.stringify(EMB.store));
+  if (!s || !s.scenarios || !Object.keys(s.scenarios).length) return { current: 'תרחיש בסיס', scenarios: { 'תרחיש בסיס': defaultScenario() } };
+  let cur = null; try { cur = localStorage.getItem(STORE_KEY + '-cur'); } catch (e) {}
+  if (UI_KEEP && UI_KEEP.current) cur = UI_KEEP.current;
+  if (cur && s.scenarios[cur]) s.current = cur;
+  if (!s.scenarios[s.current]) s.current = Object.keys(s.scenarios)[0];
+  return migrate(s);
+}
+/* every change is saved automatically: locally in this browser, or (shared link) published for everyone */
+function save(share = true) {
+  try { localStorage.setItem(STORE_KEY + '-cur', store.current); if (!IN_ARTIFACT && !STATIC_SITE) localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  if (share) schedulePublish();
+}
+const D = () => store.scenarios[store.current];
+function commit(fn, msg) {
+  undoStack.push(JSON.stringify(store));
+  if (undoStack.length > 100) undoStack.shift();
+  fn(D());
+  save(); render();
+  if (msg) toast(msg);
+}
+function undo() {
+  if (!undoStack.length) { toast('אין מה לבטל'); return; }
+  store = JSON.parse(undoStack.pop()); save(); render(); toast('הפעולה האחרונה בוטלה');
+}
+let ART = null, pubT = null, dirty = false, syncState = '', savedAt = EMB && EMB.savedAt ? new Date(EMB.savedAt) : null;
+function setSync(s) {
+  syncState = s;
+  const el = document.getElementById('sync'); if (!el) return;
+  const when = savedAt && !isNaN(savedAt) ? ` · ${savedAt.toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' })} ${savedAt.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}` : '';
+  const T = {
+    static: ['wait', `עותק לצפייה${when ? ' · עודכן' + when.slice(2) : ''}`, 'זה עותק לצפייה של הבורד. אפשר לשחק איתו, אבל השינויים לא נשמרים – בטעינה מחדש חוזרים לגרסה המפורסמת.'],
+    local: ['ok', 'נשמר אוטומטית בדפדפן הזה', 'כל שינוי נשמר מיד בדפדפן הזה. לשיתוף – הקישור המשותף.'],
+    connecting: ['wait', 'מתחבר לשמירה…', 'השינויים יישמרו לכולם ברגע שהחיבור יאושר.'],
+    pending: ['wait', 'שומר…', 'השינוי יישמר לכולם בעוד רגע.'],
+    saving: ['wait', 'שומר לכולם…', ''],
+    saved: ['ok', `נשמר לכולם ✓${when}`, 'כל שינוי נשמר אוטומטית ומופיע לכל מי שפותח את הקישור.'],
+    view: ['view', 'תצוגה בלבד – שינויים לא נשמרים', 'אפשר לשחק עם הבורד, אבל רק לבעלים ולעורכים השינויים נשמרים לכולם.'],
+    error: ['bad', 'השמירה נכשלה – תנסה שוב בשינוי הבא', '']
+  }[s] || ['', '', ''];
+  el.className = `sync ${T[0]}`; el.textContent = T[1]; el.title = T[2];
+}
+function connectArtifact(tries = 0) {
+  if (!CAN_BUILD) { setSync('view'); return; }
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { if (tries < 20) setTimeout(() => connectArtifact(tries + 1), 500); else setSync('view'); return; }
+  c.use('artifact').then(a => { ART = a || null; if (!ART) { setSync('view'); return; } if (dirty) schedulePublish(); else setSync('saved'); }, () => setSync('view'));
+}
+function schedulePublish() {
+  if (!IN_ARTIFACT) { setSync(STATIC_SITE ? 'static' : 'local'); return; }
+  dirty = true;
+  if (!ART) { if (syncState !== 'connecting') setSync('view'); return; }
+  setSync('pending'); clearTimeout(pubT); pubT = setTimeout(flushPublish, 1800);
+}
+async function flushPublish() {
+  if (!ART || !dirty) return;
+  if ($('#dlg').open || dragging || rz) { clearTimeout(pubT); pubT = setTimeout(flushPublish, 1500); return; }
+  dirty = false; setSync('saving'); keepUi();
+  try { await ART.publish(buildHtml()); savedAt = new Date(); setSync('saved'); }
+  catch (e) {
+    const code = `${(e && (e.code || e.reason || e.name)) || ''} ${(e && e.message) || ''}`;
+    if (/not_granted|not_writer/.test(code)) { ART = null; setSync('view'); }
+    else if (/conflict/.test(code)) setSync('saving');      // every view reloads to the winning version
+    else { dirty = true; setSync('error'); }
+  }
+}
+function keepUi() {
+  try { const b = $('#board'); sessionStorage.setItem('hotc-ui', JSON.stringify({ at: Date.now(), sel: ui.sel, current: store.current, bl: b.scrollLeft, bt: b.scrollTop, wy: window.scrollY, undo: undoStack.slice(-12) })); } catch (e) {}
+}
+function buildHtml() {
+  const json = JSON.stringify({ v: DATA_VERSION, savedAt: new Date().toISOString(), store }).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + `<title>${esc(TITLE)}</title>\n<meta name="claude:search" content="${esc(SEARCH_META)}">\n<style id="app-style">${STYLE_SRC}</style>\n</head>\n<body>\n${SKELETON}\n`
+    + `<script id="board-data" type="application/json">${json}<\/script>\n<script>${APP_SRC}<\/script>\n</body>\n</html>\n`;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty && ART) { clearTimeout(pubT); flushPublish(); } });
+
+/* ---------- model ---------- */
+const startOf = a => a.start ? tS(a.start) : -Infinity;
+const endOf   = a => a.end ? tE(a.end) : Infinity;
+const byStart = (a, b) => (a.start ? tS(a.start) : -1e9) - (b.start ? tS(b.start) : -1e9);
+const isRepl  = a => a.kind === 'hire' && !!a.replaces;
+function cand(id) { return D().candidates.find(c => c.id === id); }
+function nameOf(a) { if (a.kind === 'hire') { const c = cand(a.candidateId); return c ? c.name : '(מועמד שנמחק)'; } return a.name; }
+function findAssign(id) { for (const s of D().slots) { const a = s.assignments.find(x => x.id === id); if (a) return { s, a }; } return null; }
+function slotLabel(s) { if (s.name) return s.name; const f = s.assignments.filter(a => !isRepl(a)).sort(byStart)[0]; return f ? nameOf(f) : 'תקן חדש'; }
+function hireOf(candId) {
+  for (const s of D().slots) for (const a of s.assignments) if (a.kind === 'hire' && a.candidateId === candId) return { s, a };
+  return null;
+}
+function prepOf(d, type) { return type === 'A' ? (Number.isFinite(+d.prepA) ? +d.prepA : 4) : (Number.isFinite(+d.prepB) ? +d.prepB : 6); }
+/* stage exits. Stage A: all months but the last count as half a resident, the last month (up to the exam) fully out.
+   Stage B: fully out for the whole period. */
+function stageWins(a, d) {
+  return (a.stages || []).filter(s => s.exam).map(s => {
+    const p = Math.max(1, prepOf(d, s.type)), from = tS(addDaysD(addMonthsD(s.exam, -p), 1)), to = tE(s.exam);
+    const fullFrom = s.type === 'A' ? Math.max(from, tS(addDaysD(addMonthsD(s.exam, -1), 1))) : from;
+    return { type: s.type, from, to, fullFrom, exam: s.exam, est: s.est !== false };
+  });
+}
+const absList = a => Array.isArray(a.absences) ? a.absences : [];
+function absWin(x) { const f = tS(x.from); if (f == null) return null; return { from: f, to: Math.max(tE(x.to || x.from), tE(x.from)) }; }
+const absDays = x => x.from ? daysBetween(x.from, x.to && x.to >= x.from ? x.to : x.from) + 1 : 0;
+/* days the residency end moves later because of absences marked "extends residency" */
+function extDays(a) { return a.end ? absList(a).filter(x => x.extend && x.from && x.from <= a.end).reduce((s, x) => s + absDays(x), 0) : 0; }
+const effEndD = a => a.end ? addDaysD(a.end, extDays(a)) : null;
+const effEnd = a => a.end ? tE(effEndD(a)) : Infinity;
+/* why (and how much) someone is out of the department: list of time ranges with weight 0.5 / 1 */
+function outReasons(a, d) {
+  const r = [];
+  if (a.kind !== 'other') stageWins(a, d).forEach(w => { r.push({ k: 'st', w, from: w.from, to: w.fullFrom, wt: 0.5 }); r.push({ k: 'st', w, from: w.fullFrom, to: w.to, wt: 1 }); });
+  absList(a).forEach(x => { const w = absWin(x); if (w) r.push({ k: 'abs', x, from: w.from, to: w.to, wt: 1 }); });
+  return r.filter(q => q.to > q.from);
+}
+/* person-months out over [lo,hi): the larger weight wins where reasons overlap */
+function monthOut(rs, lo, hi) {
+  const pts = new Set([lo, hi]);
+  rs.forEach(q => { if (q.from > lo && q.from < hi) pts.add(q.from); if (q.to > lo && q.to < hi) pts.add(q.to); });
+  const xs = [...pts].sort((p, q) => p - q);
+  let out = 0, st = 0, ab = 0;
+  for (let i = 0; i < xs.length - 1; i++) {
+    const a = xs[i], b = xs[i + 1], mid = (a + b) / 2; let w = 0, ws = 0, wa = 0;
+    rs.forEach(q => { if (mid >= q.from && mid < q.to) { w = Math.max(w, q.wt); if (q.k === 'st') ws = Math.max(ws, q.wt); else wa = Math.max(wa, q.wt); } });
+    out += w * (b - a); st += ws * (b - a); ab += wa * (b - a);
+  }
+  return { out, st, ab };
+}
+
+function analyzeSlot(slot, d) {
+  const cool = Number.isFinite(+slot.cooling) ? Math.max(0, +slot.cooling) : 3;
+  const segs = [], conf = new Map(), gone = [];
+  const openFrom = slot.openFrom ? tS(slot.openFrom) : -Infinity;
+  const all = slot.assignments.slice().sort(byStart);
+  // occupants in time order. A replacement is a head-to-head swap: the replaced person's counted time
+  // ends the day before, the candidate takes over the same day – no cooling, no vacancy, no extra head.
+  const items = all.filter(a => !isRepl(a)).map(a => ({ a, s: startOf(a), e: effEnd(a), ext: extDays(a), est: !!a.estimated }));
+  all.filter(isRepl).forEach(r => {
+    const it = { a: r, s: startOf(r), e: effEnd(r), ext: 0, est: false, swapOf: null };
+    const t = items.find(x => x.a.id === r.replaces);
+    if (t && it.s > t.s && it.s < t.e) {
+      gone.push({ a: t.a, from: it.s, to: t.e, by: r, est: t.est });
+      t.e = it.s; t.est = false; t.swapBy = r; it.swapOf = t.a;
+    } else if (t && it.s <= t.s) conf.set(r.id, `החילוף מתחיל לפני ש־${nameOf(t.a)} התחיל/ה`);
+    else if (t && Math.abs(it.s - t.e) < 1e-6) it.swapOf = t.a;
+    items.push(it);
+  });
+  items.sort((x, y) => x.s === y.s ? 0 : x.s - y.s);
+  const coolEnd = e => tS(addMonthsD(dOfT(e), cool));     // e = first free day
+  let prevEnd = null, prevEst = false;
+  items.forEach(it => {
+    const { a, s, e } = it;
+    if (e <= s) conf.set(a.id, 'תאריך הסיום לפני תאריך ההתחלה');
+    if (prevEnd === null) {
+      if (s > -Infinity && openFrom < s) segs.push({ type: 'vac', from: openFrom, to: s });
+      if (s < openFrom) conf.set(a.id, `מתחיל לפני שהתקן נפתח (${fmtT(openFrom)})`);
+    } else if (it.swapOf && Math.abs(s - prevEnd) < 1e-6) {
+      /* head-to-head swap */
+    } else if (prevEnd === Infinity || s < prevEnd - 1e-6) {
+      if (!conf.has(a.id)) conf.set(a.id, 'חופף לאיוש קודם באותו תקן');
+    } else {
+      const ce = coolEnd(prevEnd);
+      if (s < ce - 1e-6) {
+        conf.set(a.id, `מתחיל בתקופת הצינון – התקן פנוי רק מ־${fmtT(ce)}`);
+        if (s > prevEnd) segs.push({ type: 'cool', from: prevEnd, to: s, est: prevEst });
+      } else {
+        if (ce > prevEnd) segs.push({ type: 'cool', from: prevEnd, to: ce, est: prevEst });
+        if (s > ce + 1e-6) segs.push({ type: 'vac', from: ce, to: s, est: prevEst });
+      }
+    }
+    checkAvail(a, s);
+    segs.push({ type: 'occ', from: s, to: e, a, est: it.est, ext: it.ext, swapOf: it.swapOf || null, swapBy: it.swapBy || null });
+    if (prevEnd === null || e >= prevEnd) { prevEnd = e; prevEst = it.est; }
+  });
+  if (prevEnd === null) segs.push({ type: 'vac', from: openFrom, to: Infinity });
+  else if (prevEnd !== Infinity) {
+    const ce = coolEnd(prevEnd);
+    if (ce > prevEnd) segs.push({ type: 'cool', from: prevEnd, to: ce, est: prevEst });
+    segs.push({ type: 'vac', from: ce, to: Infinity, est: prevEst });
+  }
+  function checkAvail(a, s) {
+    if (a.kind !== 'hire' || conf.has(a.id)) return;
+    const c = d.candidates.find(c => c.id === a.candidateId);
+    if (c && c.availableFrom && s < tS(c.availableFrom) - 1e-6) conf.set(a.id, `${c.name} זמין/ה רק מ־${fmtD(c.availableFrom)}`);
+  }
+  return { slot, segs, conf, cool, gone };
+}
+function statusAt(si, t) {
+  let found = null;
+  for (const g of si.segs) if (t >= g.from && t < g.to) { if (g.type === 'occ') return g; if (!found) found = g; }
+  return found || { type: 'none' };
+}
+/* monthly figures are exact to the day: someone present for half of a month counts as 0.5 */
+function calc() {
+  const d = D();
+  const h0 = toIdx(d.horizonStart) ?? toIdx('2027-01');
+  const n = +d.horizonMonths || 24, h1 = h0 + n - 1;
+  const slotInfo = d.slots.map(s => analyzeSlot(s, d));
+  const counts = [];
+  for (let k = 0; k < n; k++) {
+    const m = h0 + k, lo = m, hi = m + 1;
+    const c = { m, res: 0, hire: 0, other: 0, out: 0, st: 0, ab: 0, away: [], abs: [], cool: [], vac: [], swaps: [], starts: [], ends: [] };
+    slotInfo.forEach(si => si.segs.forEach(g => {
+      const ov = Math.min(g.to, hi) - Math.max(g.from, lo); if (ov <= 1e-9) return;
+      if (g.type === 'occ') {
+        const a = g.a;
+        if (g.from >= lo && g.from < hi) c.starts.push({ a, t: g.from });
+        if (g.to > lo && g.to <= hi) c.ends.push({ a, t: g.to, est: g.est, swapBy: g.swapBy });
+        if (g.swapOf) c.swaps.push({ si, a, of: g.swapOf, from: g.from });
+        if (a.kind === 'other') { c.other += ov; return; }
+        c.res += ov; if (a.kind === 'hire') c.hire += ov;
+        const rs = outReasons(a, d); if (!rs.length) return;
+        const lo2 = Math.max(g.from, lo), hi2 = Math.min(g.to, hi), o = monthOut(rs, lo2, hi2);
+        c.out += o.out; c.st += o.st; c.ab += o.ab;
+        if (o.st > 1e-9) { const w = stageWins(a, d).find(w => w.from < hi2 && w.to > lo2); c.away.push({ si, a, w, v: o.st }); }
+        if (o.ab > 1e-9) { const x = absList(a).find(x => { const w = absWin(x); return w && w.from < hi2 && w.to > lo2; }); c.abs.push({ si, a, ab: x, v: o.ab }); }
+      } else if (g.type === 'cool') c.cool.push({ si, v: ov });
+      else if (g.type === 'vac') c.vac.push({ si, v: ov });
+    }));
+    c.avail = c.res - c.out;
+    counts.push(c);
+  }
+  return { d, h0, n, h1, slotInfo, counts };
+}
+function departures(C) {
+  const out = [];
+  C.slotInfo.forEach(si => {
+    const occs = si.segs.filter(g => g.type === 'occ').sort((a, b) => a.from - b.from);
+    occs.forEach(o => {
+      if (!isFinite(o.to) || o.to <= C.h0 - 1 || o.to > C.h1 + 1) return;
+      const next = occs.find(x => x !== o && x.from >= o.to - 1e-6);
+      const cs = si.segs.find(g => g.type === 'cool' && Math.abs(g.from - o.to) < 1e-6);
+      const vs = si.segs.find(g => g.type === 'vac' && g.from >= o.to - 1e-6);
+      out.push({ si, o, end: o.to, swap: !!o.swapBy, cool: cs || null, freeFrom: o.swapBy ? o.to : (vs ? vs.from : o.to), next });
+    });
+  });
+  return out.sort((a, b) => a.end - b.end);
+}
+function openWindows(C) {
+  const out = [];
+  C.slotInfo.forEach(si => si.segs.forEach(g => { if (g.type === 'vac' && g.to > C.h0 && g.from < C.h1 + 1) out.push({ si, g }); }));
+  return out.sort((a, b) => Math.max(a.g.from, C.h0) - Math.max(b.g.from, C.h0));
+}
+/* where would a candidate land if dropped on (slot, month m)? start is a time t */
+function dropPlan(C, slotId, m, candId) {
+  const slot = C.d.slots.find(s => s.id === slotId); if (!slot) return null;
+  const tmp = { ...slot, assignments: slot.assignments.filter(a => !(a.kind === 'hire' && a.candidateId === candId)) };
+  const si = analyzeSlot(tmp, C.d);
+  const st = statusAt(si, m + 0.5);
+  if (st.type === 'occ') {
+    let start = m; if (start <= st.from + 1e-6) start = tS(addDaysD(dOfT(st.from), 1));
+    return start < st.to ? { mode: 'replace', start, replaces: st.a.id, who: nameOf(st.a) } : null;
+  }
+  const vacs = si.segs.filter(g => g.type === 'vac' && g.to > C.h0 && g.from < C.h1 + 1).sort((a, b) => a.from - b.from);
+  let start = null, win = null;
+  for (const v of vacs) { if (v.from < m + 1 && v.to > m) { start = Math.max(m, v.from); win = v; break; } }
+  if (start == null) { const after = vacs.find(v => v.from >= m + 1); if (after) { start = after.from; win = after; } }
+  if (start == null) return null;
+  const c = cand(candId);
+  if (c && c.availableFrom) { const av = tS(c.availableFrom); if (av > start && av < win.to) start = av; }
+  return { mode: 'vac', start };
+}
+
+/* ---------- actions ---------- */
+function assignCandidate(candId, slotId, m) {
+  const C = calc(), c = cand(candId), slot = C.d.slots.find(s => s.id === slotId);
+  if (!c || !slot) return;
+  const plan = dropPlan(C, slotId, m, candId);
+  if (!plan) { toast(`אין חלון קליטה פנוי ב${slotLabel(slot)} אחרי חודש זה – גררו על פס המתמחה כדי לבצע חילוף`); return; }
+  assignAt(candId, slotId, plan);
+}
+/* plan = { mode: 'vac' | 'replace', start: t, replaces?, who? } */
+function assignAt(candId, slotId, plan) {
+  const c = cand(candId), slot = D().slots.find(s => s.id === slotId);
+  if (!c || !slot) return;
+  const start = dOfT(plan.start);
+  commit(d => {
+    d.slots.forEach(s => { s.assignments = s.assignments.filter(a => !(a.kind === 'hire' && a.candidateId === candId)); });
+    d.slots.find(s => s.id === slotId).assignments.push({ id: uid(), kind: 'hire', candidateId: candId, start, end: null,
+      replaces: plan.mode === 'replace' ? plan.replaces : null, estimated: false, notes: '', absences: [] });
+  }, plan.mode === 'replace'
+    ? `חילוף ראש בראש: ${c.name} במקום ${plan.who} מ־${fmtD(start)} · ${plan.who} נשאר/ת בבורד ולא נספר/ת מהתאריך הזה`
+    : `${c.name} שובץ/ה בתקן ${slotLabel(slot)} מ־${fmtD(start)}`);
+}
+function unassign(candId) {
+  const c = cand(candId); if (!hireOf(candId)) return;
+  commit(d => d.slots.forEach(s => { s.assignments = s.assignments.filter(a => !(a.kind === 'hire' && a.candidateId === candId)); }), `${c ? c.name : 'המועמד'} הוחזר/ה למאגר`);
+}
+function moveBefore(arr, id, beforeId) {
+  const i = arr.findIndex(x => x.id === id); if (i < 0) return;
+  const [it] = arr.splice(i, 1);
+  const j = beforeId ? arr.findIndex(x => x.id === beforeId) : -1;
+  if (j < 0) arr.push(it); else arr.splice(j, 0, it);
+}
+/* absences */
+function occupantAt(slotId, t) {
+  const C = calc(), si = C.slotInfo.find(x => x.slot.id === slotId); if (!si) return null;
+  const st = statusAt(si, t); return st.type === 'occ' ? st.a : null;
+}
+function addAbsence(type, slotId, m) {
+  const a0 = occupantAt(slotId, m + 0.5), T = ABS_TYPES[type] || ABS_TYPES.oth;
+  if (!a0) { toast('גררו את ההיעדרות על פס של מתמחה – בחודש שבו הוא/היא בתקן'); return; }
+  const x = { id: uid(), type, from: monthStartD(m), to: monthEndD(m + T.dur - 1), extend: T.extend, notes: '' };
+  commit(() => { const f = findAssign(a0.id); if (!Array.isArray(f.a.absences)) f.a.absences = []; f.a.absences.push(x); },
+    `${T.label} – ${nameOf(a0)} ${fmtD(x.from)}–${fmtD(x.to)}${T.extend ? ' · מאריך את ההתמחות' : ''} · לחצו על הפס לעריכת התאריכים`);
+}
+/* shift by whole months, keeping the day of month and the length */
+function moveAbsence(aid, absId, dm) {
+  if (!dm) return;
+  const f = findAssign(aid); if (!f) return;
+  const x = absList(f.a).find(y => y.id === absId); if (!x) return;
+  const len = daysBetween(x.from, x.to && x.to >= x.from ? x.to : x.from);
+  const from = addMonthsD(x.from, dm), to = addDaysD(from, len);
+  commit(() => { x.from = from; x.to = to; }, `${absLabel(x)} – ${nameOf(f.a)}: ${fmtD(from)}–${fmtD(to)}`);
+}
+function newAbsenceFor(aid) {
+  const f = findAssign(aid); if (!f) return;
+  const C = calc(), m = Math.max(C.h0, ui.sel || C.h0);
+  const x = { id: uid(), type: 'vac', from: monthStartD(m), to: monthEndD(m), extend: false, notes: '' };
+  commit(() => { if (!Array.isArray(f.a.absences)) f.a.absences = []; f.a.absences.push(x); });
+  setTimeout(() => editAbsence(aid, x.id), 0);
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  const C = calc();
+  if (ui.sel == null || ui.sel < C.h0 || ui.sel > C.h1) ui.sel = C.h0;
+  renderControls(C); renderKpis(C); renderAbsPal(); renderGantt(C); renderPool(C); renderSnap(C); renderInsights(C);
+}
+function renderAbsPal() {
+  $('#absPal').innerHTML = `<b style="color:var(--ink)">היעדרויות:</b><span>גררו לשורה של מתמחה, לחודש שבו זה מתחיל (תאריכים מדויקים – בלחיצה על הפס)</span>`
+    + Object.entries(ABS_TYPES).map(([k, t]) => `<span class="abs-chip" draggable="true" data-abs-type="${k}" title="${esc(`${t.label} · ברירת מחדל ${t.dur} ח׳${t.extend ? ' · מאריך את ההתמחות' : ''} · אפשר לשנות אחרי השיבוץ`)}">${esc(t.label)}</span>`).join('');
+}
+function renderControls(C) {
+  $('#scn').innerHTML = Object.keys(store.scenarios).map(n => `<option ${n === store.current ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('#hStart').value = C.d.horizonStart;
+  $('#hLen').innerHTML = HORIZONS.map(y => `<option value="${y * 12}" ${y * 12 === C.n ? 'selected' : ''}>${yearsLabel(y)}</option>`).join('');
+}
+function renderKpis(C) {
+  const first = C.counts[0], last = C.counts[C.n - 1];
+  const wins = openWindows(C);
+  const total = C.d.candidates.length, assigned = C.d.candidates.filter(c => hireOf(c.id)).length;
+  const freeWins = wins.filter(w => w.g.to === Infinity);
+  let minC = C.counts[0]; C.counts.forEach(c => { if (c.avail < minC.avail - 1e-9) minC = c; });
+  const dd = last.res - first.res;
+  $('#kpis').innerHTML = [
+    kpi(`מתמחים ב־${fmt(C.h0)}`, fmtN(first.res), `${C.d.slots.length} תקנים${first.other > 0.05 ? ` · ${fmt1(first.other)} מאויש ע״י לא־מתמחה` : ''}`),
+    kpi('חלונות קליטה באופק', wins.length, wins.length ? wins.map(w => `${slotLabel(w.si.slot)} ${fmtT(Math.max(w.g.from, C.h0))}`).join(' · ') : 'אין תקנים שנפתחים'),
+    kpi('מועמדים משובצים', `${assigned}/${total}`, `${total - assigned} ממתינים · ${freeWins.length} חלונות פתוחים`, total - assigned > freeWins.length ? 'warn' : ''),
+    kpi('מינימום זמינים במחלקה', fmtN(minC.avail), `${fmtL(minC.m)} · ${fmt1(minC.st)} בשלבים${minC.ab > 0.05 ? ` · ${fmt1(minC.ab)} בהיעדרות` : ''}`, minC.out > 0.05 ? 'warn' : ''),
+    kpi(`מתמחים ב־${fmt(C.h1)}`, fmtN(last.res), dd > 0.25 ? `${fmt1(dd)} יותר מתחילת האופק` : dd < -0.25 ? `${fmt1(-dd)} פחות מתחילת האופק` : 'ללא שינוי נטו')
+  ].join('');
+  function kpi(l, v, s, cls = '') { return `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="s ${cls}">${esc(s)}</div></div>`; }
+}
+function renderGantt(C) {
+  const { h0, n, h1, d } = C, H = h1 + 1;
+  const cw = n <= 12 ? 62 : n <= 24 ? 48 : n <= 36 ? 38 : n <= 48 ? 30 : n <= 60 ? 24 : 20;
+  const narrow = cw < 34;
+  const cells = () => Array.from({ length: n }, (_, k) => `<div class="g-cell ${(h0 + k) % 12 === 0 ? 'yr' : ''} ${h0 + k === ui.sel ? 'sel' : ''}" data-k="${k}" style="grid-column:${k + 1}"></div>`).join('');
+  const clip = (from, to) => { const f = Math.max(from, h0), t = Math.min(to, H); if (!(t - f > 1e-9)) return null; return { from: f, to: t, w: t - f, openS: from < h0 - 1e-9, openE: to > H + 1e-9, pos: `--x:${((f - h0) / n * 100).toFixed(3)};--w:${((t - f) / n * 100).toFixed(3)}` }; };
+  const oc = p => `${p.openS ? 'open-s' : ''} ${p.openE ? 'open-e' : ''}`;
+  let h = `<div class="g ${narrow ? 'narrow' : ''}" style="--n:${n};--cw:${cw}px">`;
+  h += `<div class="g-row g-head g-years"><div class="g-label">תקן</div><div class="g-track">`;
+  for (let i = 0; i < n;) { const y = Math.floor((h0 + i) / 12); let j = i; while (j < n && Math.floor((h0 + j) / 12) === y) j++; h += `<div class="g-year" style="grid-column:${i + 1}/${j + 1}">${y}</div>`; i = j; }
+  h += `</div></div>`;
+  h += `<div class="g-row g-head g-months"><div class="g-label">שנת התמחות · שם</div><div class="g-track">`;
+  for (let k = 0; k < n; k++) { const m = h0 + k; h += `<button class="g-month ${m % 12 === 0 ? 'yr' : ''} ${m === ui.sel ? 'sel' : ''}" data-month="${m}" style="grid-column:${k + 1}" title="${fmtL(m)} – לחצו לצילום מצב">${narrow ? m % 12 + 1 : MONTHS_S[m % 12]}</button>`; }
+  h += `</div></div>`;
+
+  C.slotInfo.forEach(si => {
+    const s = si.slot, first = s.assignments.filter(a => !isRepl(a)).sort(byStart)[0];
+    const kind = first ? first.kind : 'empty';
+    const yr = first && first.began ? Math.floor((h0 - tS(first.began)) / 12) + 1 : null;
+    const badge = kind === 'resident' ? (yr != null ? yr : '·') : kind === 'other' ? '·' : kind === 'hire' ? '★' : '+';
+    const badgeTitle = kind === 'resident' && yr != null ? `שנת התמחות ${yr} ב־${fmtL(h0)} (התחיל/ה ${fmtD(first.began)})` : '';
+    let sub = '';
+    if (first && first.kind !== 'hire') { const x = extDays(first); sub = [first.began ? `מ־${fmtD(first.began)}` : '', first.end ? `סיום ${first.estimated ? '≈' : ''}${fmtD(effEndD(first))}${x ? ` (+${x} י׳)` : ''}` : ''].filter(Boolean).join(' · '); }
+    if (si.cool !== 3) sub += `${sub ? ' · ' : ''}צינון ${si.cool}`;
+    const lanes = si.gone.length ? 2 : 1;
+    h += `<div class="g-row" data-row="${s.id}"><div class="g-label" draggable="true" data-slot-label="${s.id}" title="${esc((first && first.full ? first.full + ' · ' : '') + 'לחצו לעריכת התקן · גררו לשינוי סדר')}">`
+       + `<span class="badge ${kind}" title="${esc(badgeTitle)}">${badge}</span><span class="nmw"><span class="nm">${esc(slotLabel(s))}</span>${sub ? `<span class="ls">${esc(sub)}</span>` : ''}</span></div>`
+       + `<div class="g-track" data-track="${s.id}" style="--lanes:${lanes}">${cells()}`;
+
+    si.segs.forEach(g => {
+      const p = clip(g.from, g.to); if (!p) return;
+      if (g.type === 'occ') {
+        const a = g.a, bad = si.conf.get(a.id), nm = nameOf(a);
+        const span = `${isFinite(g.from) ? 'מ־' + fmtT(g.from) : ''}${isFinite(g.from) && isFinite(g.to) ? ' ' : ''}${isFinite(g.to) ? 'עד ' + (g.est ? '≈' : '') + fmtE(g.to) : ''}`;
+        const title = `${a.full || nm}${span ? ' · ' + span : ''}${a.notes ? ' · ' + a.notes : ''}${bad ? ' · ⚠ ' + bad : ''}`;
+        const handle = `<span class="h-end" data-end-handle="${a.id}" title="גררו לשינוי תאריך הסיום (לסוף חודש · תאריך מדויק בלחיצה על הפס)"></span>`;
+        if (a.kind === 'hire') {
+          const c = cand(a.candidateId) || { colorIdx: 7 };
+          const sw = g.swapOf ? ` ⇄ ${esc(nameOf(g.swapOf))}` : '';
+          h += `<div class="bar hire ${g.swapOf ? 'swap' : ''} ${oc(p)} ${bad ? 'conflict' : ''}" draggable="true" data-occ="${a.id}" data-hire="${a.candidateId}" style="--L:0;${p.pos};${candColor(c)}" title="${esc((g.swapOf ? `חילוף ראש בראש עם ${nameOf(g.swapOf)} · ` : '') + title)}">`
+             + `${bad ? '<span class="warn-i">⚠</span>' : ''}<span class="tx"><b>${esc(nm)}</b>${sw} <span class="dt">${esc(span)}</span></span><button class="x" data-unassign="${a.candidateId}" title="החזרה למאגר">✕</button>${handle}</div>`;
+        } else {
+          const showEnd = isFinite(g.to) && !p.openE;
+          const swTx = g.swapBy ? ` · ⇄ ${esc(nameOf(g.swapBy))}` : '';
+          h += `<div class="bar ${a.kind === 'other' ? 'other' : 'res'} ${showEnd ? 'ends' : ''} ${oc(p)} ${bad ? 'conflict' : ''} ${g.est ? 'est' : ''}" data-occ="${a.id}" style="--L:0;${p.pos}" title="${esc(title + (g.swapBy ? ` · חילוף עם ${nameOf(g.swapBy)} מ־${fmtT(g.to)}` : '') + (g.ext ? ` · כולל הארכה של ${g.ext} ימים` : ''))}">`
+             + `${bad ? '<span class="warn-i">⚠</span>' : ''}<span class="tx">${showEnd || isFinite(g.from) && !p.openS || bad ? `<b>${esc(nm)}</b> <span class="dt">${esc(span)}</span>${swTx}` : ''}</span>${g.swapBy ? '' : handle}</div>`;
+        }
+        // residency extension caused by absences
+        if (g.ext > 0 && isFinite(g.to) && !g.swapBy && a.end) {
+          const xp = clip(tE(a.end), g.to);
+          if (xp) h += `<div class="bar ext ${oc(xp)}" data-occ="${a.id}" style="--L:0;${xp.pos}" title="הארכת התמחות של ${g.ext} ימים בגלל היעדרות (${fmtT(tE(a.end))}–${fmtE(g.to)})"><span class="tx">+${g.ext >= 28 ? fmt1(g.ext / 30.44) + ' ח׳' : g.ext + ' י׳'}</span></div>`;
+        }
+        // stage exits: Stage A = half (lighter) then the last month fully out; Stage B fully out
+        stageWins(a, d).forEach(w => {
+          const parts = w.type === 'A' ? [[w.from, w.fullFrom, true], [w.fullFrom, w.to, false]] : [[w.from, w.to, false]];
+          parts.forEach(([f, t, half]) => {
+            const wp = clip(Math.max(f, g.from), Math.min(t, g.to)); if (!wp) return;
+            const px = wp.w * cw;
+            const tt = `${a.full || nm} · ${STAGE_NAME[w.type]} · ${half ? 'נספר/ת כחצי מתמחה' : 'מחוץ ללו״ז'} ${fmtT(Math.max(f, g.from))}–${fmtE(Math.min(t, g.to))} · בחינה ${w.est ? '≈' : ''}${fmtD(w.exam)} · לחצו לעריכה`;
+            const label = half ? (px >= 64 ? `${STAGE_NAME[w.type]} · ½${px >= 150 ? ' · ' + esc(nm) : ''}` : px >= 22 ? '½' : '')
+              : w.type === 'B' ? (px >= 56 ? `${STAGE_NAME[w.type]}${px >= 170 ? ' · ' + esc(nm) : ''}` : '') : '';
+            const ex = !half && tE(w.exam) <= H + 1e-9 ? (px >= 84 ? `◆ ${w.est ? '≈' : ''}${fmtD(w.exam)}` : px >= 14 ? '◆' : '') : '';
+            h += `<div class="bar stage s${w.type} ${half ? 'half' : w.type === 'A' && w.fullFrom > w.from + 1e-9 ? 'tail' : ''} ${oc(wp)}" data-occ="${a.id}" style="--L:0;${wp.pos}" title="${esc(tt)}"><span class="tx">${label}</span>${ex ? `<span class="ex">${ex}</span>` : ''}</div>`;
+          });
+        });
+        // absences
+        absList(a).forEach(x => {
+          const w = absWin(x); if (!w) return;
+          const ap = clip(Math.max(w.from, g.from), Math.min(w.to, g.to)); if (!ap) return;
+          const px = ap.w * cw;
+          const t = `${nm} · ${absLabel(x)} ${fmtD(x.from)}–${fmtD(x.to || x.from)} (${absDays(x)} ימים)${x.extend ? ' · מאריך את ההתמחות' : ''}${x.notes ? ' · ' + x.notes : ''} · גררו להזזה · לחצו לעריכה`;
+          h += `<div class="bar abs ${oc(ap)}" draggable="true" data-abs="${a.id}|${x.id}" style="--L:0;${ap.pos}" title="${esc(t)}"><span class="tx">${px >= 56 ? esc(absLabel(x)) : px >= 26 ? esc(absLabel(x).slice(0, 3)) : ''}</span><span class="h-end" data-abs-end="${a.id}|${x.id}" title="גררו לשינוי תאריך הסיום"></span></div>`;
+        });
+      } else if (g.type === 'cool') {
+        h += `<div class="bar cool ${oc(p)}" data-cool="${s.id}" style="--L:0;${p.pos}" title="צינון ${fmtT(g.from)}–${fmtE(g.to)}${g.est ? ' (משוער)' : ''} · לחצו לשינוי משך הצינון"><span class="tx">צינון${p.w * cw >= 120 ? ` <span class="dt">${fmtT(g.from)}–${fmtE(g.to)}</span>` : ''}</span></div>`;
+      } else if (g.type === 'vac') {
+        h += `<div class="bar vac ${oc(p)}" data-vac="${s.id}" data-from="${Math.max(g.from, h0)}" style="--L:0;${p.pos}" title="פנוי לקליטה ${isFinite(g.from) ? 'מ־' + fmtT(g.from) : ''}${g.est ? ' (משוער)' : ''} · גררו מועמד לכאן או לחצו לשיבוץ"><span class="tx">＋ פנוי${isFinite(g.from) ? ` מ־${g.est ? '≈' : ''}${fmtT(g.from)}` : ''}</span></div>`;
+      }
+    });
+    // lane 2: the person who was swapped out – stays on the board, not counted
+    si.gone.forEach(gn => {
+      const p = clip(gn.from, gn.to); if (!p) return;
+      const a = gn.a, by = nameOf(gn.by);
+      const span = `${fmtT(gn.from)}–${isFinite(gn.to) ? (gn.est ? '≈' : '') + fmtE(gn.to) : ''}`;
+      h += `<div class="bar gone ${a.kind === 'other' ? 'other' : ''} ${oc(p)}" data-occ="${a.id}" style="--L:1;${p.pos}" title="${esc(`${a.full || nameOf(a)} · הוחלף/ה ע״י ${by} מ־${fmtT(gn.from)} · לא נספר/ת בתקופה ${span} · לחצו לעריכה`)}">`
+         + `<span class="tx">${esc(nameOf(a))} – הוחלף/ה ע״י ${esc(by)} <span class="dt">(לא נספר · ${esc(span)})</span></span><span class="h-end" data-end-handle="${a.id}" title="גררו לשינוי תאריך הסיום לפי התוכנית"></span></div>`;
+    });
+    h += `</div></div>`;
+  });
+
+  const base = C.counts[0].res;
+  const footRow = (cls, label, fn) => `<div class="g-row g-foot ${cls}"><div class="g-label">${label}</div><div class="g-track">${C.counts.map((c, k) => fn(c, k)).join('')}</div></div>`;
+  const selC = c => c.m === ui.sel ? 'sel' : '';
+  const cnt = (cls, c, k, v, title) => `<div class="g-count ${cls} ${v < 0.25 ? 'zero' : ''} ${selC(c)}" style="grid-column:${k + 1}" title="${esc(title)}">${v < 0.25 ? '–' : fmtN(v)}</div>`;
+  h += footRow('f1', 'מתמחים בתקן', (c, k) => {
+    const dir = c.res < base - 0.25 ? 'down' : c.res > base + 0.25 ? 'up' : '';
+    return `<div class="g-count ${dir} ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.res)} מתמחים בתקן${c.hire > 0.05 ? ` (מתוכם ${fmt1(c.hire)} חדשים)` : ''}">${fmtN(c.res)}${narrow ? '' : dir === 'down' ? ' ▼' : dir === 'up' ? ' ▲' : ''}</div>`;
+  });
+  h += footRow('f2', 'ביציאה לשלב א׳/ב׳', (c, k) => cnt('away', c, k, c.st, `${fmtL(c.m)}: ${fmt1(c.st)} · ${c.away.map(x => `${nameOf(x.a)} – ${STAGE_NAME[x.w.type]} ${fmt1(x.v)}`).join(', ')}`));
+  h += footRow('f3', 'בהיעדרות', (c, k) => cnt('absn', c, k, c.ab, `${fmtL(c.m)}: ${fmt1(c.ab)} · ${c.abs.map(x => `${nameOf(x.a)} – ${x.ab ? absLabel(x.ab) : ''} ${fmt1(x.v)}`).join(', ')}`));
+  h += footRow('f4', 'זמינים במחלקה', (c, k) => `<div class="g-count avail ${selC(c)}" style="grid-column:${k + 1}" title="${fmtL(c.m)}: ${fmt1(c.avail)} זמינים (${fmt1(c.res)} בתקן פחות ${fmt1(c.out)} שלא במחלקה)">${fmtN(c.avail)}</div>`);
+  h += footRow('f5', 'בצינון', (c, k) => cnt('', c, k, c.cool.reduce((s, x) => s + x.v, 0), c.cool.map(x => slotLabel(x.si.slot)).join(', ')));
+  h += footRow('f6', 'פנוי לקליטה', (c, k) => cnt('up', c, k, c.vac.reduce((s, x) => s + x.v, 0), c.vac.map(x => slotLabel(x.si.slot)).join(', ')));
+  h += `</div>`;
+  const board = $('#board'), sl = board.scrollLeft, st = board.scrollTop;
+  board.innerHTML = h;
+  board.scrollLeft = sl; board.scrollTop = st;
+}
+function renderPool(C) {
+  const cs = C.d.candidates;
+  const stars = r => r ? `<span class="stars" title="דירוג ${r}/5">${'★'.repeat(r)}${'☆'.repeat(5 - r)}</span>` : '';
+  let h = `<div class="ph"><h3>מועמדים</h3><span class="muted">סדר עדיפות – גררו לשינוי</span><button data-act="add-cand" title="הוספת מועמד">＋ מועמד</button></div><div class="pool" id="pool">`;
+  cs.forEach((c, i) => {
+    const hr = hireOf(c.id);
+    let st;
+    if (hr) {
+      const si = C.slotInfo.find(x => x.slot.id === hr.s.id), bad = si && si.conf.get(hr.a.id);
+      const tgt = hr.a.replaces && findAssign(hr.a.replaces);
+      st = bad ? `<span class="st bad">⚠ ${esc(bad)}</span>`
+        : tgt ? `<span class="st rep">⇄ חילוף עם ${esc(nameOf(tgt.a))} · מ־${fmtD(hr.a.start)}</span>`
+        : `<span class="st ok">✓ ${esc(slotLabel(hr.s))} · מ־${fmtD(hr.a.start)}</span>`;
+    } else st = `<span class="st wait">◷ ממתין/ה לתקן${c.availableFrom ? ` · זמין/ה מ־${fmtD(c.availableFrom)}` : ''}${c.target ? ` · יעד בגיליון ${fmtD(c.target)}` : ''}</span>`;
+    h += `<div class="cand" draggable="true" data-cand="${c.id}" style="${candColor(c)}" title="${esc((c.notes ? c.notes + ' · ' : '') + 'גררו אל חלון קליטה או על פס של מתמחה · לחצו לעריכה')}">`
+       + `<span class="rank">${i + 1}</span><div class="ci"><span class="cn"><b>${esc(c.name)}</b>${stars(c.rating)}</span>${c.full ? `<small>${esc(c.full)}</small>` : ''}${c.notes ? `<small>${esc(c.notes)}</small>` : ''}${st}</div></div>`;
+  });
+  h += `</div>`;
+  h += `<div class="drop-hint">ירוק = תקן פנוי (לפי כללי הצינון). על פס של מתמחה = חילוף ראש בראש מאותו חודש: המועמד/ת נספר/ת במקומו/ה, והמתמחה נשאר/ת בבורד כפס מקווקו שלא נספר. תאריך מדויק – בלחיצה על הפס.<br>גררו פס של מועמד מהבורד לכאן כדי להחזירו למאגר.</div>`;
+  $('#poolPanel').innerHTML = h;
+}
+function renderSnap(C) {
+  const c = C.counts[ui.sel - C.h0];
+  const lines = [];
+  const vsum = xs => xs.reduce((s, x) => s + x.v, 0);
+  if (c.starts.length) lines.push(`<div><b>נכנסים:</b> ${c.starts.map(x => `${esc(nameOf(x.a))} (${fmtT(x.t)})`).join(', ')}</div>`);
+  if (c.ends.length) lines.push(`<div><b>יום אחרון:</b> ${c.ends.map(x => `${esc(nameOf(x.a))} (${x.est ? '≈' : ''}${fmtE(x.t)})`).join(', ')}</div>`);
+  if (c.away.length) lines.push(`<div><b>ביציאה לשלב:</b> ${c.away.map(x => `${esc(nameOf(x.a))} (${x.w.type === 'A' ? 'א׳' : 'ב׳'} · ${fmt1(x.v)})`).join(', ')}</div>`);
+  if (c.abs.length) lines.push(`<div><b>בהיעדרות:</b> ${c.abs.map(x => `${esc(nameOf(x.a))} (${esc(x.ab ? absLabel(x.ab) : '')} · ${fmt1(x.v)})`).join(', ')}</div>`);
+  if (c.swaps.length) lines.push(`<div><b>חילוף ראש בראש:</b> ${c.swaps.map(x => `${esc(nameOf(x.a))} במקום ${esc(nameOf(x.of))} (מ־${fmtT(x.from)})`).join(', ')}</div>`);
+  if (c.cool.length) lines.push(`<div><b>בצינון:</b> ${c.cool.map(x => esc(slotLabel(x.si.slot))).join(', ')}</div>`);
+  if (c.vac.length) lines.push(`<div><b>פנוי לקליטה:</b> ${c.vac.map(x => esc(slotLabel(x.si.slot))).join(', ')}</div>`);
+  if (!lines.length) lines.push(`<div class="muted">אין שינויים בחודש זה.</div>`);
+  $('#snapPanel').innerHTML = `<div class="ph"><h3>צילום מצב · ${fmtL(ui.sel)}</h3><span class="snap-nav"><button data-act="sel-prev" title="חודש קודם">→</button><button data-act="sel-next" title="חודש הבא">←</button></span></div>`
+    + `<div class="snap-grid"><div><b>${fmtN(c.res)}</b><span>בתקן</span></div><div class="aw"><b>${fmtN(c.st)}</b><span>שלבים</span></div><div class="ab"><b>${fmtN(c.ab)}</b><span>היעדרות</span></div><div><b>${fmtN(c.avail)}</b><span>זמינים</span></div><div><b>${fmtN(vsum(c.vac))}</b><span>פנויים</span></div></div>`
+    + `<div class="snap-lines">${lines.join('')}</div><p class="tiny" style="margin:8px 0 0">ממוצע לחודש לפי ימים. שלב א׳: חצי מתמחה בחודשי ההכנה, ובחודש האחרון מחוץ ללו״ז.</p>`;
+}
+function renderInsights(C) {
+  const d = C.d, items = [];
+  const sec = t => items.push(`<li class="sec-t">${t}</li>`);
+  // departures
+  const deps = departures(C);
+  if (deps.length) sec('תקנים שמתפנים');
+  deps.forEach(dp => {
+    const nm = nameOf(dp.o.a), lbl = slotLabel(dp.si.slot);
+    const coolTxt = dp.cool ? `צינון ${fmtT(dp.cool.from)}–${fmtE(dp.cool.to)} · ` : '';
+    const extTxt = dp.o.ext ? ` · כולל הארכה של ${dp.o.ext} ימים` : '';
+    let nxt;
+    if (dp.next) {
+      const a = dp.next.a;
+      if (a.kind === 'hire') { const c = cand(a.candidateId) || { colorIdx: 7 }; nxt = `<span class="pill" style="${candColor(c)}"><span class="d"></span>${esc(nameOf(a))}${dp.swap ? ' ⇄' : ''} מ־${fmtT(dp.next.from)}</span>`; }
+      else nxt = `<span class="pill">${esc(nameOf(a))} מ־${fmtT(dp.next.from)}</span>`;
+    } else nxt = dp.freeFrom < C.h1 + 1 ? `<span class="pill wait">◷ טרם שובץ</span>` : `<span class="pill wait">נפתח אחרי סוף האופק</span>`;
+    if (dp.swap) items.push(`<li><span class="ico info">⇄</span><div><b>${esc(lbl === nm ? 'תקן ' + nm : lbl)}</b> – חילוף ראש בראש: ${esc(nameOf(dp.o.swapBy))} במקום ${esc(nm)} מ־${fmtT(dp.end)}<br><small>בלי צינון ובלי תוספת למצבה · ${esc(nm)} נשאר/ת בבורד ולא נספר/ת</small><br>${nxt}</div></li>`);
+    else items.push(`<li><span class="ico info">↪</span><div><b>${esc(lbl === nm ? 'תקן ' + nm : lbl)}</b> – ${esc(nm)} ${dp.o.est ? 'צפוי/ה לסיים' : 'מסיים/ת'} ב־${fmtE(dp.end)}${dp.o.est ? ' (משוער)' : ''}${extTxt}<br><small>${coolTxt}פנוי לקליטה מ־${fmtT(dp.freeFrom)}</small><br>${nxt}</div></li>`);
+  });
+  // stage exits grouped by stage + exam date
+  const groups = new Map();
+  C.slotInfo.forEach(si => si.segs.forEach(g => {
+    if (g.type !== 'occ' || g.a.kind === 'other') return;
+    stageWins(g.a, d).forEach(w => {
+      if (w.to <= Math.max(C.h0, g.from) || w.from >= Math.min(C.h1 + 1, g.to)) return;
+      const k = w.type + w.exam;
+      if (!groups.has(k)) groups.set(k, { w, names: [] });
+      groups.get(k).names.push(nameOf(g.a));
+    });
+  }));
+  const gl = [...groups.values()].sort((a, b) => a.w.from - b.w.from);
+  if (gl.length) sec(`יציאה לשלבים (א׳: ${prepOf(d, 'A')} ח׳ – חצי מתמחה ואז חודש אחרון בחוץ · ב׳: ${prepOf(d, 'B')} ח׳ בחוץ)`);
+  gl.forEach(({ w, names }) => {
+    const det = w.type === 'A' ? `חצי מ־${fmtT(w.from)} · בחוץ מ־${fmtT(w.fullFrom)}` : `בחוץ מ־${fmtT(w.from)}`;
+    items.push(`<li><span class="ico away">◆</span><div><b>${STAGE_NAME[w.type]}</b> · ${esc(names.join(', '))}<br><small>${det} · בחינה ${w.est ? '≈' : ''}${fmtD(w.exam)}</small></div></li>`);
+  });
+  // absences in the horizon
+  const absItems = [];
+  C.slotInfo.forEach(si => si.segs.forEach(g => {
+    if (g.type !== 'occ' || g.a.kind === 'other') return;
+    absList(g.a).forEach(x => {
+      const w = absWin(x); if (!w) return;
+      const f = Math.max(w.from, g.from), t = Math.min(w.to, g.to);
+      if (t <= f || t <= C.h0 || f >= C.h1 + 1) return;
+      absItems.push({ f, html: `<li><span class="ico" style="color:var(--abs-ink)">◼</span><div><b>${esc(absLabel(x))}</b> · ${esc(nameOf(g.a))}<br><small>${fmtD(x.from)}–${fmtD(x.to || x.from)} (${absDays(x)} ימים)${x.extend ? ` · מאריך את ההתמחות${isFinite(g.to) && !g.swapBy ? ` – סיום ${fmtE(g.to)}` : ''}` : ''}${x.notes ? ' · ' + esc(x.notes) : ''}</small></div></li>` });
+    });
+  }));
+  if (absItems.length) { sec('היעדרויות'); absItems.sort((p, q) => p.f - q.f).forEach(x => items.push(x.html)); }
+  // the month with most people out (stage exits + absences)
+  let peak = C.counts[0]; C.counts.forEach(c => { if (c.out > peak.out + 1e-9) peak = c; });
+  if (peak.out > 0.05) {
+    items.push(`<li><span class="ico warn">!</span><div>שיא חוסרים: ${fmtL(peak.m)} – ${fmt1(peak.out)} מתמחים לא במחלקה (בממוצע לחודש), ${fmt1(peak.avail)} זמינים<br><small>${fmt1(peak.st)} בשלבים · ${fmt1(peak.ab)} בהיעדרות</small></div></li>`);
+  }
+  // candidates vs windows
+  sec('מועמדים');
+  const waiting = d.candidates.filter(c => !hireOf(c.id));
+  d.candidates.forEach(c => {
+    const hr = hireOf(c.id);
+    if (!c.target || !hr) return;
+    if (hr.a.start > c.target) items.push(`<li><span class="ico warn">!</span><div>${esc(c.name)} סומן/ה בגיליון כמועמד/ת לתקן ב־${fmtD(c.target)}, ומשובץ/ת כאן רק מ־${fmtD(hr.a.start)}</div></li>`);
+  });
+  const free = openWindows(C).filter(w => w.g.to === Infinity);
+  if (waiting.length) {
+    const short = waiting.length - free.length;
+    items.push(`<li><span class="ico ${short > 0 ? 'warn' : 'good'}">${short > 0 ? '!' : '✓'}</span><div>${waiting.length} ממתינים (${waiting.map(c => esc(c.name)).join(', ')}) מול ${free.length} חלונות קליטה פתוחים באופק${short > 0 ? `<br><small>${short} יישארו ללא תקן אם לא ייפתח תקן נוסף או חילוף</small>` : ''}</div></li>`);
+  } else if (d.candidates.length) {
+    items.push(`<li><span class="ico good">✓</span><div>כל המועמדים שובצו${free.length ? ` · נותרו ${free.length} חלונות פתוחים` : ''}</div></li>`);
+  }
+  // conflicts
+  const confs = [];
+  C.slotInfo.forEach(si => si.conf.forEach((msg, aid) => {
+    const a = si.slot.assignments.find(x => x.id === aid);
+    confs.push(`<li><span class="ico bad">⚠</span><div><b>${esc(slotLabel(si.slot))}</b> – ${esc(a ? nameOf(a) : '')}: ${esc(msg)}</div></li>`);
+  }));
+  if (confs.length) { sec('התנגשויות'); items.push(...confs); }
+  // headcount dips
+  const base = C.counts[0].res, dips = [];
+  for (let i = 0; i < C.n;) {
+    if (C.counts[i].res < base - 0.25) {
+      let j = i; while (j + 1 < C.n && C.counts[j + 1].res < base - 0.25) j++;
+      const mn = Math.min(...C.counts.slice(i, j + 1).map(c => c.res));
+      dips.push(`<li><span class="ico warn">▼</span><div>${i === j ? fmtL(C.h0 + i) : `${fmt(C.h0 + i)}–${fmt(C.h0 + j)}`}: עד ${fmt1(mn)} מתמחים בתקן (${fmt1(base - mn)} פחות מתחילת האופק)</div></li>`);
+      i = j + 1;
+    } else i++;
+  }
+  if (dips.length) { sec('מצבה'); items.push(...dips); }
+  $('#insPanel').innerHTML = `<div class="ph"><h3>תובנות ולוח אירועים</h3></div><ul class="list">${items.join('') || '<li class="muted">אין אירועים באופק.</li>'}</ul>`;
+}
+
+/* ---------- forms ---------- */
+function fieldHtml(f) {
+  if (f.type === 'info') return `<div class="fld info">${f.html}</div>`;
+  if (f.type === 'row') return `<div class="row2">${f.fields.map(fieldHtml).join('')}</div>`;
+  if (f.type === 'checkbox') return `<label class="fld chk"><input type="checkbox" name="${f.key}" ${f.value ? 'checked' : ''}> ${esc(f.label)}</label>`;
+  if (f.type === 'textarea') return `<label class="fld"><span>${esc(f.label)}</span><textarea name="${f.key}" rows="2">${esc(f.value)}</textarea></label>`;
+  if (f.type === 'select') return `<label class="fld"><span>${esc(f.label)}</span><select name="${f.key}">${f.options.map(o => `<option value="${esc(o.value)}" ${o.value === f.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
+  return `<label class="fld"><span>${esc(f.label)}</span><input type="${f.type || 'text'}" name="${f.key}" value="${esc(f.value ?? '')}" ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''} placeholder="${esc(f.placeholder || '')}">${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</label>`;
+}
+function flatFields(fields) { return fields.flatMap(f => f.type === 'row' ? f.fields : [f]); }
+function openForm({ title, sub, fields, actions }) {
+  const dlg = $('#dlg');
+  dlg.innerHTML = `<form class="frm" method="dialog"><h3>${esc(title)}</h3>${sub ? `<p class="muted">${sub}</p>` : ''}${fields.map(fieldHtml).join('')}<div class="acts">${actions.map((a, i) => `${a.spacer ? '<span class="grow"></span>' : ''}<button type="${a.primary ? 'submit' : 'button'}" class="${a.primary ? 'primary' : ''} ${a.danger ? 'danger' : ''}" data-ai="${i}">${esc(a.label)}</button>`).join('')}</div></form>`;
+  const form = dlg.querySelector('form');
+  const flat = flatFields(fields);
+  const values = () => { const o = {}; flat.forEach(f => { const el = form.elements[f.key]; if (!el) return; o[f.key] = f.type === 'checkbox' ? el.checked : f.type === 'number' ? Number(el.value) : el.value.trim(); }); return o; };
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-ai]'); if (!b) return;
+    e.preventDefault();
+    const a = actions[+b.dataset.ai];
+    if (a.onClick && a.onClick(values()) === false) return;
+    dlg.close();
+  });
+  dlg.showModal();
+  const first = form.querySelector('input:not([type=checkbox]),select,textarea'); if (first) first.focus();
+}
+const CANCEL = { label: 'ביטול' };
+/* in-page confirmation (browser pop-ups are blocked inside the shared link) */
+function askConfirm(title, text, okLabel, fn) {
+  setTimeout(() => openForm({ title, sub: esc(text), fields: [], actions: [{ label: okLabel, danger: true, onClick: () => { fn(); } }, CANCEL] }), 0);
+}
+const dateOk = (v, label) => { if (v && !dParts(v)) { toast(`${label}: תאריך לא תקין`); return false; } return true; };
+
+function absInfo(a) {
+  const xs = absList(a).slice().sort((p, q) => String(p.from).localeCompare(String(q.from)));
+  if (!xs.length) return [];
+  const ext = extDays(a);
+  return [{ type: 'info', html: `<b>היעדרויות:</b> ${xs.map(x => `${esc(absLabel(x))} ${fmtD(x.from)}–${fmtD(x.to || x.from)}${x.extend ? ' (מאריך)' : ''}`).join(' · ')}`
+    + `${ext ? `<br>הסיום נדחה ב־${ext} ימים → ${fmtD(effEndD(a))}` : ''}<br><small>לעריכה: לחצו על פס ההיעדרות בבורד</small>` }];
+}
+function editAssignment(aid) {
+  const f = findAssign(aid); if (!f) return;
+  const { s, a } = f;
+  if (a.kind === 'hire') {
+    const c = cand(a.candidateId);
+    const tgt = a.replaces && findAssign(a.replaces);
+    openForm({
+      title: `שיבוץ: ${c ? c.name : ''} → ${tgt ? 'חילוף עם ' + nameOf(tgt.a) : slotLabel(s)}`,
+      sub: tgt ? `חילוף ראש בראש: מהתאריך שנבחר ${esc(c ? c.name : '')} נספר/ת בתקן במקום ${esc(nameOf(tgt.a))}, ש/נשאר/ת בבורד כפס מקווקו שלא נספר.` : '',
+      fields: [
+        { type: 'row', fields: [
+          { key: 'start', label: 'תחילת התמחות', type: 'date', value: a.start || '' },
+          { key: 'end', label: 'יום אחרון (אופציונלי)', type: 'date', value: a.end || '', hint: 'ריק = ממשיך/ה מעבר לאופק' } ] },
+        ...(tgt ? [{ key: 'keepRepl', label: `חילוף עם ${nameOf(tgt.a)} (בטלו כדי להפוך לשיבוץ רגיל בתקן)`, type: 'checkbox', value: true }] : []),
+        ...absInfo(a),
+        { key: 'notes', label: 'הערות', type: 'textarea', value: a.notes || '' }
+      ],
+      actions: [
+        { label: 'שמירה', primary: true, onClick: v => {
+            if (!dateOk(v.start, 'תחילה') || !dateOk(v.end, 'סיום')) return false;
+            const st = v.start || a.start;
+            if (v.end && st && v.end < st) { toast('היום האחרון לפני תאריך ההתחלה'); return false; }
+            commit(() => { a.start = st; a.end = v.end || null; a.notes = v.notes; if (tgt && v.keepRepl === false) a.replaces = null; });
+          } },
+        CANCEL,
+        { label: '＋ היעדרות', spacer: true, onClick: () => { setTimeout(() => newAbsenceFor(a.id), 0); } },
+        { label: 'החזרה למאגר', danger: true, spacer: true, onClick: () => unassign(a.candidateId) }
+      ]
+    });
+    return;
+  }
+  const sA = (a.stages || []).find(x => x.type === 'A'), sB = (a.stages || []).find(x => x.type === 'B');
+  openForm({
+    title: `${a.kind === 'other' ? 'איוש' : 'מתמחה'}: ${a.name}`,
+    sub: `תקן: ${esc(slotLabel(s))}${a.full ? ' · ' + esc(a.full) : ''}`,
+    fields: [
+      { type: 'row', fields: [
+        { key: 'name', label: 'שם (בבורד)', value: a.name },
+        { key: 'full', label: 'שם מלא', value: a.full || '' } ] },
+      { type: 'row', fields: [
+        { key: 'began', label: 'תחילת התמחות', type: 'date', value: a.began || '' },
+        { key: 'end', label: 'יום אחרון בתקן', type: 'date', value: a.end || '', hint: 'ריק = מעבר לאופק / לא ידוע' } ] },
+      { key: 'estimated', label: 'תאריך הסיום משוער', type: 'checkbox', value: a.estimated },
+      { type: 'row', fields: [
+        { key: 'stA', label: 'בחינת שלב א׳', type: 'date', value: sA ? sA.exam : '', hint: `יציאה ${prepOf(D(), 'A')} ח׳ לפני: חצי ואז חודש אחרון בחוץ` },
+        { key: 'stB', label: 'בחינת שלב ב׳', type: 'date', value: sB ? sB.exam : '', hint: `יציאה ${prepOf(D(), 'B')} ח׳ לפני – בחוץ` } ] },
+      { key: 'kind', label: 'סוג', type: 'select', value: a.kind, options: [{ value: 'resident', label: 'מתמחה' }, { value: 'other', label: 'מאויש ע״י לא־מתמחה' }] },
+      ...absInfo(a),
+      { key: 'notes', label: 'הערות', type: 'textarea', value: a.notes || '' }
+    ],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => {
+          if (!v.name) { toast('נדרש שם'); return false; }
+          if (![['began', 'תחילה'], ['end', 'סיום'], ['stA', 'שלב א׳'], ['stB', 'שלב ב׳']].every(([k, l]) => dateOk(v[k], l))) return false;
+          commit(() => {
+            const stages = [];
+            if (v.stA) stages.push({ type: 'A', exam: v.stA, est: sA && sA.exam === v.stA ? sA.est : false });
+            if (v.stB) stages.push({ type: 'B', exam: v.stB, est: sB && sB.exam === v.stB ? sB.est : false });
+            Object.assign(a, { name: v.name, full: v.full, began: v.began || null, end: v.end || null, estimated: v.estimated, kind: v.kind, notes: v.notes, stages });
+          });
+        } },
+      CANCEL,
+      { label: '＋ היעדרות', spacer: true, onClick: () => { setTimeout(() => newAbsenceFor(a.id), 0); } },
+      { label: '⇄ חילוף עם מועמד', onClick: () => { setTimeout(() => replaceDialog(a.id), 0); } },
+      { label: 'מחיקה', danger: true, onClick: () => askConfirm('מחיקה מהתקן', `למחוק את ${a.name} מהתקן? (חילוף עם מועמד יכול להיות חלופה)`, 'מחיקה', () => commit(() => { s.assignments = s.assignments.filter(x => x.id !== a.id); }, 'האיוש נמחק')) }
+    ]
+  });
+}
+function replaceDialog(aid) {
+  const f = findAssign(aid); if (!f) return;
+  const C = calc(), cs = C.d.candidates;
+  if (!cs.length) { toast('אין מועמדים במאגר'); return; }
+  const sorted = cs.slice().sort((a, b) => (hireOf(a.id) ? 1 : 0) - (hireOf(b.id) ? 1 : 0));
+  const def = Math.max(C.h0, ui.sel || C.h0);
+  openForm({
+    title: `חילוף ראש בראש עם ${f.a.name}`,
+    sub: `מהתאריך שנבחר המועמד/ת נספר/ת בתקן במקום ${esc(f.a.name)} (בלי צינון ובלי תוספת למצבה). ${esc(f.a.name)} נשאר/ת בבורד כפס מקווקו שלא נספר.`,
+    fields: [
+      { key: 'cand', label: 'מועמד', type: 'select', value: sorted[0].id, options: sorted.map(c => { const hr = hireOf(c.id); return { value: c.id, label: c.name + (hr ? ' (משובץ כרגע – יועבר)' : '') }; }) },
+      { key: 'start', label: 'מתאריך', type: 'date', value: monthStartD(def) }
+    ],
+    actions: [{ label: 'שיבוץ', primary: true, onClick: v => {
+      const t = v.start && dParts(v.start) ? tS(v.start) : null;
+      if (t == null) { toast('נדרש תאריך'); return false; }
+      const s0 = startOf(f.a), e0 = effEnd(f.a);
+      if (t <= s0) { toast(`${f.a.name} מתחיל/ה ב־${fmtT(s0)} – החילוף צריך להיות אחרי`); return false; }
+      if (t >= e0) { toast(`היום האחרון של ${f.a.name} הוא ${fmtE(e0)} – החילוף צריך להיות לפני, או שבצו בחלון הפנוי`); return false; }
+      assignAt(v.cand, f.s.id, { mode: 'replace', start: t, replaces: f.a.id, who: f.a.name });
+    } }, CANCEL]
+  });
+}
+function editAbsence(aid, absId) {
+  const f = findAssign(aid); if (!f) return;
+  const x = absList(f.a).find(y => y.id === absId); if (!x) return;
+  const ext = extDays(f.a);
+  openForm({
+    title: `${absLabel(x)} · ${nameOf(f.a)}`,
+    sub: `תקן: ${esc(slotLabel(f.s))} · בתאריכים האלה ${esc(nameOf(f.a))} נספר/ת בתקן אבל לא בזמינים במחלקה.`,
+    fields: [
+      { key: 'type', label: 'סוג', type: 'select', value: x.type, options: Object.entries(ABS_TYPES).map(([k, t]) => ({ value: k, label: t.label })) },
+      { type: 'row', fields: [
+        { key: 'from', label: 'מתאריך', type: 'date', value: x.from },
+        { key: 'to', label: 'עד תאריך (כולל)', type: 'date', value: x.to || x.from } ] },
+      { key: 'extend', label: 'מאריך את ההתמחות – הסיום והתפנות התקן נדחים באותו משך', type: 'checkbox', value: !!x.extend },
+      { type: 'info', html: `משך: ${absDays(x)} ימים${f.a.end ? ` · סיום לפי התוכנית: ${fmtD(f.a.end)}${ext ? ` · כרגע נדחה ל־${fmtD(effEndD(f.a))} (+${ext} ימים)` : ''}` : ''}` },
+      { key: 'notes', label: 'הערות', type: 'textarea', value: x.notes || '' }
+    ],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => {
+          if (!v.from || !dParts(v.from)) { toast('נדרש תאריך התחלה'); return false; }
+          if (!dateOk(v.to, 'סיום')) return false;
+          const to = v.to && v.to >= v.from ? v.to : v.from;
+          commit(() => { Object.assign(x, { type: v.type, from: v.from, to, extend: v.extend, notes: v.notes }); });
+        } },
+      CANCEL,
+      { label: 'מחיקה', danger: true, spacer: true, onClick: () => commit(() => { f.a.absences = absList(f.a).filter(y => y.id !== absId); }, 'ההיעדרות נמחקה') }
+    ]
+  });
+}
+function editSlot(slotId) {
+  const s = D().slots.find(x => x.id === slotId); if (!s) return;
+  openForm({
+    title: `תקן: ${slotLabel(s)}`,
+    fields: [
+      { key: 'name', label: 'שם התקן', value: s.name, placeholder: slotLabel({ ...s, name: '' }), hint: 'ריק = לפי שם המאייש הראשון' },
+      { type: 'row', fields: [
+        { key: 'cooling', label: 'צינון (חודשים)', type: 'number', value: s.cooling ?? 3, min: 0, max: 24 },
+        { key: 'openFrom', label: 'נפתח מ־ (תקן חדש)', type: 'date', value: s.openFrom || '', hint: 'ריק = קיים לפני האופק' } ] }
+    ],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => { if (!dateOk(v.openFrom, 'נפתח מ־')) return false; commit(() => { s.name = v.name; s.cooling = Number.isFinite(v.cooling) ? Math.max(0, v.cooling) : 3; s.openFrom = v.openFrom || null; }); } },
+      CANCEL,
+      { label: '＋ איוש ידני', spacer: true, onClick: () => {
+          const C = calc(), si = C.slotInfo.find(x => x.slot.id === s.id);
+          const v = si.segs.find(g => g.type === 'vac' && g.to >= C.h0);
+          const st = dOfT(v ? Math.max(v.from, C.h0) : C.h0);
+          const na = { id: uid(), kind: 'resident', name: 'מתמחה חדש', full: '', began: st, start: st, end: null, estimated: false, notes: '', stages: [], absences: [] };
+          commit(() => { s.assignments.push(na); });
+          setTimeout(() => editAssignment(na.id), 0);
+        } },
+      { label: 'מחיקת תקן', danger: true, onClick: () => askConfirm('מחיקת תקן', `למחוק את התקן "${slotLabel(s)}" וכל האיושים בו?`, 'מחיקה', () => commit(d => { d.slots = d.slots.filter(x => x.id !== s.id); }, 'התקן נמחק')) }
+    ]
+  });
+}
+function editCandidate(candId, isNew) {
+  const c = isNew ? { id: uid(), name: '', full: '', availableFrom: null, target: null, rating: 0, notes: '', colorIdx: nextColor() } : cand(candId);
+  if (!c) return;
+  const hr = !isNew && hireOf(c.id);
+  const tgt = hr && hr.a.replaces && findAssign(hr.a.replaces);
+  openForm({
+    title: isNew ? 'מועמד חדש' : `מועמד: ${c.name}`,
+    sub: hr ? (tgt ? `משובץ/ת במקום ${esc(nameOf(tgt.a))} מ־${fmtD(hr.a.start)}` : `משובץ/ת בתקן ${esc(slotLabel(hr.s))} מ־${fmtD(hr.a.start)}`) : '',
+    fields: [
+      { type: 'row', fields: [
+        { key: 'name', label: 'שם (בבורד)', value: c.name },
+        { key: 'full', label: 'שם מלא', value: c.full } ] },
+      { type: 'row', fields: [
+        { key: 'availableFrom', label: 'זמין/ה להתחיל מ־', type: 'date', value: c.availableFrom || '', hint: 'שיבוץ מוקדם יותר = התנגשות' },
+        { key: 'target', label: 'יעד לתקן (מהגיליון)', type: 'date', value: c.target || '' } ] },
+      { key: 'rating', label: 'דירוג', type: 'select', value: String(c.rating || 0), options: [0, 1, 2, 3, 4, 5].map(r => ({ value: String(r), label: r ? '★'.repeat(r) : 'ללא' })) },
+      { key: 'notes', label: 'הערות', type: 'textarea', value: c.notes }
+    ],
+    actions: [
+      { label: 'שמירה', primary: true, onClick: v => {
+          if (!v.name) { toast('נדרש שם'); return false; }
+          if (!dateOk(v.availableFrom, 'זמין/ה מ־') || !dateOk(v.target, 'יעד')) return false;
+          commit(d => { const t = isNew ? c : d.candidates.find(x => x.id === c.id); Object.assign(t, { name: v.name, full: v.full, availableFrom: v.availableFrom || null, target: v.target || null, rating: +v.rating || 0, notes: v.notes }); if (isNew) d.candidates.push(t); }, isNew ? `${v.name} נוסף/ה למאגר` : '');
+        } },
+      CANCEL,
+      ...(hr ? [{ label: 'החזרה למאגר', spacer: true, onClick: () => unassign(c.id) }] : []),
+      ...(isNew ? [] : [{ label: 'מחיקה', danger: true, spacer: !hr, onClick: () => askConfirm('מחיקת מועמד', `למחוק את ${c.name} מהמאגר ומהבורד?`, 'מחיקה', () => commit(d => { d.candidates = d.candidates.filter(x => x.id !== c.id); d.slots.forEach(s => { s.assignments = s.assignments.filter(a => !(a.kind === 'hire' && a.candidateId === c.id)); }); }, `${c.name} נמחק/ה`)) }])
+    ]
+  });
+}
+function nextColor() { const used = new Set(D().candidates.map(c => c.colorIdx % N_COLORS)); for (let i = 0; i < N_COLORS; i++) if (!used.has(i)) return i; return D().candidates.length % N_COLORS; }
+/* from = time (start of the free window or of the clicked month) */
+function quickAssign(slotId, from) {
+  const s = D().slots.find(x => x.id === slotId), cs = D().candidates;
+  if (!cs.length) { toast('אין מועמדים במאגר'); return; }
+  const sorted = cs.slice().sort((a, b) => (hireOf(a.id) ? 1 : 0) - (hireOf(b.id) ? 1 : 0));
+  openForm({
+    title: `שיבוץ לתקן ${slotLabel(s)}`,
+    sub: `חלון קליטה החל מ־${fmtT(from)}`,
+    fields: [
+      { key: 'cand', label: 'מועמד', type: 'select', value: sorted[0].id, options: sorted.map(c => { const hr = hireOf(c.id); return { value: c.id, label: c.name + (hr ? ` (כרגע ב${slotLabel(hr.s)})` : '') + (c.availableFrom ? ` · זמין/ה מ־${fmtD(c.availableFrom)}` : '') }; }) },
+      { key: 'start', label: 'תחילת התמחות', type: 'date', value: dOfT(from) }
+    ],
+    actions: [{ label: 'שיבוץ', primary: true, onClick: v => {
+      if (!v.start || !dParts(v.start)) { toast('נדרש תאריך'); return false; }
+      assignAt(v.cand, slotId, { mode: 'vac', start: tS(v.start) });
+    } }, CANCEL]
+  });
+}
+function askName(title, value, cb) {
+  openForm({ title, fields: [{ key: 'name', label: 'שם', value }], actions: [{ label: 'אישור', primary: true, onClick: v => { if (!v.name) { toast('נדרש שם'); return false; } if (v.name !== value && store.scenarios[v.name]) { toast('כבר קיים תרחיש בשם הזה'); return false; } cb(v.name); } }, CANCEL] });
+}
+
+/* ---------- toolbar actions ---------- */
+const ACTIONS = {
+  'add-cand': () => editCandidate(null, true),
+  'add-slot': () => {
+    const C = calc(), ns = { id: uid(), name: 'תקן חדש', cooling: 3, openFrom: monthStartD(C.h0), assignments: [] };
+    commit(d => d.slots.push(ns), 'נוסף תקן חדש בתחתית הבורד');
+    setTimeout(() => editSlot(ns.id), 0);
+  },
+  'settings': () => openForm({
+    title: 'הגדרות',
+    sub: 'משך היציאה לפני כל בחינה, עד יום הבחינה. חל על כל המתמחים בתרחיש הנוכחי.',
+    fields: [{ type: 'row', fields: [
+      { key: 'prepA', label: 'יציאה לשלב א׳ (חודשים)', type: 'number', value: prepOf(D(), 'A'), min: 1, max: 12 },
+      { key: 'prepB', label: 'יציאה לשלב ב׳ (חודשים)', type: 'number', value: prepOf(D(), 'B'), min: 1, max: 12 } ] },
+      { type: 'info', html: '<b>שלב א׳:</b> כל חודשי היציאה חוץ מהאחרון נספרים כחצי מתמחה; החודש האחרון לפני הבחינה – מחוץ ללו״ז.<br><b>שלב ב׳:</b> מחוץ ללו״ז בכל התקופה.<br>תאריכי הבחינות משוערים (≈) – סוף הרבעון שמסומן ב״תוכנית התמחות״. אפשר לעדכן לכל מתמחה בלחיצה על הפס שלו.' }],
+    actions: [{ label: 'שמירה', primary: true, onClick: v => commit(d => { d.prepA = Math.max(1, v.prepA || 4); d.prepB = Math.max(1, v.prepB || 6); }) }, CANCEL]
+  }),
+  'undo': undo,
+  'sel-prev': () => { const C = calc(); if (ui.sel > C.h0) { ui.sel--; render(); } },
+  'sel-next': () => { const C = calc(); if (ui.sel < C.h1) { ui.sel++; render(); } },
+  'dup': () => askName('שכפול תרחיש', `${store.current} – עותק`, name => { undoStack.push(JSON.stringify(store)); store.scenarios[name] = JSON.parse(JSON.stringify(D())); store.current = name; save(); render(); toast(`נוצר תרחיש "${name}"`); }),
+  'ren': () => askName('שינוי שם תרחיש', store.current, name => { if (name === store.current) return; undoStack.push(JSON.stringify(store)); const o = {}; for (const k of Object.keys(store.scenarios)) o[k === store.current ? name : k] = store.scenarios[k]; store.scenarios = o; store.current = name; save(); render(); }),
+  'delscn': () => {
+    if (Object.keys(store.scenarios).length < 2) { toast('זהו התרחיש היחיד'); return; }
+    askConfirm('מחיקת תרחיש', `למחוק את התרחיש "${store.current}"?`, 'מחיקה', () => {
+      undoStack.push(JSON.stringify(store)); delete store.scenarios[store.current]; store.current = Object.keys(store.scenarios)[0]; save(); render(); toast('התרחיש נמחק');
+    });
+  },
+  'export': () => {
+    const txt = JSON.stringify(store, null, 2);
+    if (IN_ARTIFACT) {   // downloads are blocked inside the shared link – copy instead
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject(new Error('no clipboard')))
+        .then(() => toast('כל הנתונים הועתקו ללוח (JSON) – אפשר להדביק בקובץ ולשמור כגיבוי'), () => toast('ההעתקה ללוח נכשלה'));
+      return;
+    }
+    const blob = new Blob([txt], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `בורד-תקנים-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  'import': () => $('#file').click(),
+  'print': () => window.print(),
+  'reset': () => askConfirm('איפוס הבורד', 'לאפס את כל הבורד (כולל כל התרחישים) לנתוני ההתחלה? אפשר לבטל עם "בטל".', 'איפוס', () => {
+    undoStack.push(JSON.stringify(store)); store = { current: 'תרחיש בסיס', scenarios: { 'תרחיש בסיס': defaultScenario() } }; save(); render(); toast('הבורד אופס');
+  })
+};
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const s = JSON.parse(t);
+    if (!s.scenarios || !s.current || !s.scenarios[s.current]) throw new Error('bad');
+    undoStack.push(JSON.stringify(store)); store = migrate(s); save(); render(); toast('הנתונים נטענו');
+  }).catch(() => toast('הקובץ אינו קובץ בורד תקין')).finally(() => { e.target.value = ''; });
+});
+/* the scenario being viewed is personal – switching does not change the board for others */
+$('#scn').addEventListener('change', e => { store.current = e.target.value; save(false); render(); });
+$('#hStart').addEventListener('change', e => { if (e.target.value) commit(d => { d.horizonStart = e.target.value; }); });
+$('#hLen').addEventListener('change', e => commit(d => { d.horizonMonths = +e.target.value; }));
+
+/* ---------- clicks ---------- */
+let suppressClick = false;
+document.addEventListener('click', e => {
+  if (suppressClick) { suppressClick = false; return; }
+  if (e.target.closest('dialog')) return;
+  let el;
+  if ((el = e.target.closest('[data-unassign]'))) { e.stopPropagation(); unassign(el.dataset.unassign); return; }
+  if ((el = e.target.closest('[data-act]'))) { const f = ACTIONS[el.dataset.act]; if (f) f(el); return; }
+  if ((el = e.target.closest('[data-month]'))) { ui.sel = +el.dataset.month; render(); return; }
+  if ((el = e.target.closest('[data-abs]'))) { const [aid, xid] = el.dataset.abs.split('|'); editAbsence(aid, xid); return; }
+  if ((el = e.target.closest('[data-abs-type]'))) { toast(`גררו את "${absLabel({ type: el.dataset.absType })}" לשורה של מתמחה, לחודש שבו זה מתחיל`); return; }
+  if ((el = e.target.closest('[data-occ]'))) { editAssignment(el.dataset.occ); return; }
+  if ((el = e.target.closest('[data-vac]'))) { quickAssign(el.dataset.vac, +el.dataset.from); return; }
+  if ((el = e.target.closest('[data-cool]'))) { editSlot(el.dataset.cool); return; }
+  if ((el = e.target.closest('[data-slot-label]'))) { editSlot(el.dataset.slotLabel); return; }
+  if ((el = e.target.closest('[data-cand]'))) { editCandidate(el.dataset.cand); return; }
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.closest('input,textarea,dialog')) { e.preventDefault(); undo(); }
+});
+
+/* ---------- drag & drop (drops land on whole months; exact dates are set in the forms) ---------- */
+let dragging = null;
+const tip = $('#tip');
+function showTip(x, y, text) { tip.textContent = text; tip.style.display = 'block'; tip.style.left = (x + 14) + 'px'; tip.style.top = (y + 14) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+function monthFromX(track, x, C) {
+  const r = track.getBoundingClientRect();
+  const k = Math.floor((r.right - x) / (r.width / C.n));
+  return C.h0 + Math.max(0, Math.min(C.n - 1, k));
+}
+function clearMarks() { document.querySelectorAll('.ghost,.drop-bad,.drop-target,.over,.drop-zone,.drop-abs').forEach(el => el.classList.remove('ghost', 'rep', 'absg', 'drop-bad', 'drop-target', 'over', 'drop-zone', 'drop-abs')); }
+function endDrag() { dragging = null; clearMarks(); hideTip(); document.body.classList.remove('dragging'); }
+function absMoved(dg, m) { const from = addMonthsD(dg.from0, m - dg.grab); return { from, to: addDaysD(from, dg.len) }; }
+document.addEventListener('dragstart', e => {
+  const t = e.target; if (!t.closest) return;
+  const hb = t.closest('[data-hire]'), cd = t.closest('[data-cand]'), lb = t.closest('[data-slot-label]');
+  const ab = t.closest('[data-abs]'), at = t.closest('[data-abs-type]');
+  if (at) dragging = { t: 'absnew', id: at.dataset.absType };
+  else if (ab) {
+    const [aid, xid] = ab.dataset.abs.split('|'), f = findAssign(aid), x = f && absList(f.a).find(y => y.id === xid);
+    if (!x) return;
+    const C = calc(), tr = ab.closest('[data-track]');
+    dragging = { t: 'abs', id: ab.dataset.abs, aid, xid, slot: tr.dataset.track, grab: monthFromX(tr, e.clientX, C), from0: x.from, len: daysBetween(x.from, x.to && x.to >= x.from ? x.to : x.from) };
+  }
+  else if (hb) dragging = { t: 'cand', id: hb.dataset.hire, fromBar: true };
+  else if (cd) dragging = { t: 'cand', id: cd.dataset.cand };
+  else if (lb) dragging = { t: 'slot', id: lb.dataset.slotLabel };
+  else return;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', dragging.id);
+  if (dragging.t === 'cand') document.body.classList.add('dragging');
+});
+document.addEventListener('dragend', endDrag);
+document.addEventListener('dragover', e => {
+  if (!dragging) return;
+  const t = e.target.closest ? e.target : e.target.parentElement;
+  if (dragging.t === 'cand') {
+    const tr = t.closest('[data-track]');
+    if (tr) {
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      const C = calc(), m = monthFromX(tr, e.clientX, C), plan = dropPlan(C, tr.dataset.track, m, dragging.id);
+      const nm = cand(dragging.id)?.name ?? '';
+      clearMarks();
+      if (!plan) { tr.closest('.g-row').classList.add('drop-bad'); showTip(e.clientX, e.clientY, 'אין חלון קליטה אחרי חודש זה'); }
+      else {
+        const cell = tr.querySelector(`[data-k="${Math.max(0, Math.floor(plan.start + 1e-9) - C.h0)}"]`);
+        if (cell) { cell.classList.add('ghost'); if (plan.mode === 'replace') cell.classList.add('rep'); }
+        showTip(e.clientX, e.clientY, plan.mode === 'replace' ? `${nm} ⇄ במקום ${plan.who} מ־${fmtT(plan.start)}` : `${nm} → תקן פנוי מ־${fmtT(plan.start)}`);
+      }
+      return;
+    }
+    const pool = t.closest('#poolPanel');
+    if (pool) {
+      e.preventDefault(); clearMarks(); hideTip();
+      const card = t.closest('[data-cand]');
+      if (dragging.fromBar) { $('#pool').classList.add('drop-zone'); showTip(e.clientX, e.clientY, 'החזרה למאגר'); }
+      else if (card && card.dataset.cand !== dragging.id) card.classList.add('over');
+      return;
+    }
+    clearMarks(); hideTip();
+  } else if (dragging.t === 'slot') {
+    const lb = t.closest('[data-slot-label]');
+    if (lb) { e.preventDefault(); clearMarks(); if (lb.dataset.slotLabel !== dragging.id) lb.classList.add('drop-target'); }
+  } else {
+    const tr = t.closest('[data-track]');
+    clearMarks();
+    if (!tr) { hideTip(); return; }
+    const C = calc(), m = monthFromX(tr, e.clientX, C);
+    if (dragging.t === 'abs') {
+      if (tr.dataset.track !== dragging.slot) { showTip(e.clientX, e.clientY, 'הזזה רק בתוך אותה שורה'); return; }
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+      const nx = absMoved(dragging, m);
+      markCells(tr, C, toIdx(nx.from), toIdx(nx.to));
+      showTip(e.clientX, e.clientY, `${fmtD(nx.from)}–${fmtD(nx.to)}`);
+      return;
+    }
+    const a0 = occupantAt(tr.dataset.track, m + 0.5), T = ABS_TYPES[dragging.id] || ABS_TYPES.oth;
+    if (!a0) { tr.closest('.g-row').classList.add('drop-bad'); showTip(e.clientX, e.clientY, 'אין מתמחה בתקן בחודש הזה'); return; }
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    tr.closest('.g-row').classList.add('drop-abs');
+    markCells(tr, C, m, m + T.dur - 1);
+    showTip(e.clientX, e.clientY, `${T.label} · ${nameOf(a0)} · ${fmtD(monthStartD(m))}–${fmtD(monthEndD(m + T.dur - 1))}`);
+  }
+});
+function markCells(tr, C, from, to) {
+  for (let m = Math.max(from, C.h0); m <= Math.min(to, C.h1); m++) { const cell = tr.querySelector(`[data-k="${m - C.h0}"]`); if (cell) cell.classList.add('ghost', 'absg'); }
+}
+document.addEventListener('drop', e => {
+  if (!dragging) return;
+  const t = e.target.closest ? e.target : e.target.parentElement;
+  const dg = dragging;
+  if (dg.t === 'cand') {
+    const tr = t.closest('[data-track]');
+    if (tr) { e.preventDefault(); const C = calc(); const m = monthFromX(tr, e.clientX, C); endDrag(); assignCandidate(dg.id, tr.dataset.track, m); return; }
+    if (t.closest('#poolPanel')) {
+      e.preventDefault(); endDrag();
+      if (dg.fromBar) { unassign(dg.id); return; }
+      const card = t.closest('[data-cand]');
+      if (card && card.dataset.cand !== dg.id) commit(d => moveBefore(d.candidates, dg.id, card.dataset.cand));
+      return;
+    }
+  } else if (dg.t === 'slot') {
+    const lb = t.closest('[data-slot-label]');
+    if (lb && lb.dataset.slotLabel !== dg.id) { e.preventDefault(); endDrag(); commit(d => moveBefore(d.slots, dg.id, lb.dataset.slotLabel)); return; }
+  } else {
+    const tr = t.closest('[data-track]');
+    if (tr) {
+      e.preventDefault(); const C = calc(), m = monthFromX(tr, e.clientX, C); endDrag();
+      if (dg.t === 'absnew') addAbsence(dg.id, tr.dataset.track, m);
+      else if (tr.dataset.track === dg.slot) moveAbsence(dg.aid, dg.xid, m - dg.grab);
+      return;
+    }
+  }
+  endDrag();
+});
+
+/* ---------- resize end-date by dragging the bar edge (to the end of a month) ---------- */
+let rz = null;
+function setBarEnd(bar, C, endT) {
+  const x0 = parseFloat(bar.style.getPropertyValue('--x')) || 0;
+  bar.style.setProperty('--w', Math.max(0.3, (Math.min(endT, C.h0 + C.n) - C.h0) / C.n * 100 - x0).toFixed(3));
+}
+document.addEventListener('pointerdown', e => {
+  const hx = e.target.closest && e.target.closest('[data-abs-end]');
+  if (hx) {
+    e.preventDefault(); e.stopPropagation();
+    const bar = hx.closest('.bar'); bar.draggable = false;
+    const [aid, xid] = hx.dataset.absEnd.split('|'), f = findAssign(aid), x = f && absList(f.a).find(y => y.id === xid);
+    if (!x) return;
+    rz = { abs: x, a: f.a, bar, track: hx.closest('[data-track]'), C: calc(), month: undefined };
+    try { hx.setPointerCapture(e.pointerId); } catch (err) {}
+    document.body.classList.add('resizing');
+    return;
+  }
+  const h = e.target.closest && e.target.closest('[data-end-handle]'); if (!h) return;
+  e.preventDefault(); e.stopPropagation();
+  const bar = h.closest('.bar'); bar.draggable = false;
+  const f = findAssign(h.dataset.endHandle); if (!f) return;
+  rz = { a: f.a, bar, track: h.closest('[data-track]'), C: calc(), month: undefined };
+  try { h.setPointerCapture(e.pointerId); } catch (err) {}
+  document.body.classList.add('resizing');
+});
+document.addEventListener('pointermove', e => {
+  if (!rz) return;
+  const { C, track, bar, a } = rz, r = track.getBoundingClientRect();
+  if (rz.abs) {
+    let m = monthFromX(track, e.clientX, C); const s = toIdx(rz.abs.from);
+    if (m < s) m = s;
+    rz.month = m; setBarEnd(bar, C, m + 1);
+    showTip(e.clientX, e.clientY, `${absLabel(rz.abs)} עד ${fmtD(monthEndD(m))}`);
+    return;
+  }
+  let m = e.clientX < r.left - 14 ? Infinity : monthFromX(track, e.clientX, C);
+  const s = startOf(a);
+  if (isFinite(s) && m < Math.floor(s)) m = Math.floor(s);
+  if (isFinite(m) && m < C.h0) m = C.h0;
+  rz.month = m;
+  setBarEnd(bar, C, isFinite(m) ? m + 1 : Infinity);
+  showTip(e.clientX, e.clientY, isFinite(m) ? `יום אחרון: ${fmtD(monthEndD(m))}` : 'ממשיך מעבר לאופק');
+});
+document.addEventListener('pointerup', () => {
+  if (!rz) return;
+  const { a, month, abs } = rz; rz = null;
+  document.body.classList.remove('resizing'); hideTip();
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
+  if (month === undefined) { render(); return; }
+  if (abs) {
+    const to = monthEndD(month);
+    if (to === abs.to) { render(); return; }
+    commit(() => { abs.to = to < abs.from ? abs.from : to; }, `${absLabel(abs)} – ${nameOf(a)}: ${fmtD(abs.from)}–${fmtD(to)}`);
+    return;
+  }
+  const ext = extDays(a);
+  const newEnd = isFinite(month) ? addDaysD(monthEndD(month), -ext) : null;
+  if (newEnd === a.end) { render(); return; }
+  commit(() => { const f = findAssign(a.id); if (f) f.a.end = newEnd; },
+    `${nameOf(a)}: ${newEnd ? 'יום אחרון ' + fmtD(monthEndD(month)) : 'ממשיך מעבר לאופק'}`);
+});
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3600); }
+
+/* ---------- start ---------- */
+render();
+if (UI_KEEP) { try { const b = $('#board'); b.scrollLeft = UI_KEEP.bl || 0; b.scrollTop = UI_KEEP.bt || 0; window.scrollTo(0, UI_KEEP.wy || 0); } catch (e) {} }
+if (IN_ARTIFACT) {
+  document.querySelectorAll('[data-act="print"]').forEach(b => { b.hidden = true; });
+  const ex = document.querySelector('[data-act="export"]');
+  if (ex) { ex.textContent = 'העתקת נתונים'; ex.title = 'העתקת כל הנתונים (JSON) ללוח – לגיבוי או להעברה לקובץ המקומי'; }
+  setSync('connecting'); connectArtifact();
+} else setSync(STATIC_SITE ? 'static' : 'local');
+</script>
+</body>
+</html>
