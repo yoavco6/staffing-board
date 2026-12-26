@@ -6,6 +6,7 @@ Output: <out_dir>/index.html (read-only public snapshot, not indexed by search e
 Usage: python -I build_site.py <artifact index.html> <out_dir>
 """
 import json, os, re, sys
+from datetime import datetime, timezone
 
 src_path, out_dir = sys.argv[1], sys.argv[2]
 html = open(src_path, encoding='utf-8').read()
@@ -37,6 +38,9 @@ rep("} else setSync('local');",
 rep("    local: ['ok', 'נשמר אוטומטית בדפדפן הזה',",
     "    static: ['wait', `עותק לצפייה${when ? ' · עודכן' + when.slice(2) : ''}`, 'זה עותק לצפייה של הבורד. אפשר לשחק איתו, אבל השינויים לא נשמרים – בטעינה מחדש חוזרים לגרסה המפורסמת.'],\n"
     "    local: ['ok', 'נשמר אוטומטית בדפדפן הזה',")
+# the label shows when this copy was updated, not when the board's data was last edited
+rep("savedAt = EMB && EMB.savedAt ? new Date(EMB.savedAt) : null;",
+    "savedAt = EMB && EMB.builtAt ? new Date(EMB.builtAt) : null;")
 
 # --- data: mark the snapshot ---
 m = re.search(r'(<script id="board-data" type="application/json">)(.*?)(</script>)', html, re.S)
@@ -46,6 +50,7 @@ data = json.loads(m.group(2))
 if not (data.get('store') or {}).get('scenarios'):
     raise SystemExit('embedded board data has no scenarios')
 data['site'] = 'github-pages'
+data['builtAt'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 html = html[:m.start(2)] + blob + html[m.end(2):]
 
@@ -53,4 +58,4 @@ os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(html)
 open(os.path.join(out_dir, '.nojekyll'), 'w').close()
-print('built', os.path.join(out_dir, 'index.html'), len(html), 'chars; data saved at', data.get('savedAt'))
+print('built', os.path.join(out_dir, 'index.html'), len(html), 'chars; data saved at', data.get('savedAt'), '; copy built at', data['builtAt'])
